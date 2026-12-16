@@ -399,8 +399,8 @@ select.fi option{background:#111}
 const CONFIG={
   brand:'The Transcendence',
   subCompany:'',                 // e.g. 'A unit of ...'
-  email:'hello@yourdomain.com',  // replace with your real email
-  phone:'+91 00000 00000',       // replace with your real number
+  email:'mshiv4977@gmail.com',
+  phone:'',
   whatsapp:'',                   // digits only with country code, e.g. '919800000000'
   city:'India',
   leadEndpoint:'https://script.google.com/macros/s/AKfycbw76Wcv0Kq5dRcFpe1ywIM1ZzFa84uJsxRV8xlNhptS6QIF78LJl2GGLfkcb_zeYCI/exec',
@@ -469,7 +469,7 @@ const mq=(arr)=>{const one=`<div>${arr.map((t,i)=>`<span class="${i%2?'':'f'}">$
 $('#mq1').innerHTML=mq(TOOLS1);$('#mq2').innerHTML=mq(TOOLS2);
 $('#ctChips').innerHTML=SERVICES.map((s,i)=>`<label><input type="checkbox" name="services" value="${esc(s.k)}"><span>${esc(s.k)}</span></label>`).join('');
 $('#mlinks').innerHTML=MENU.map(([id,l],i)=>`<li><a href="#${id}" data-go="${id}"><span>${String(i+1).padStart(2,'0')}</span>${esc(l)}</a></li>`).join('');
-$('#ftDl').innerHTML=[['Company',CONFIG.brand+(CONFIG.subCompany?' · '+CONFIG.subCompany:'')],['Email',CONFIG.email],['Phone',CONFIG.phone],['Based in',CONFIG.city],['Services','Websites, 3D, ads, SEO, content, WhatsApp, reports']].map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+$('#ftDl').innerHTML=[['Company',CONFIG.brand+(CONFIG.subCompany?' · '+CONFIG.subCompany:'')],['Email',CONFIG.email],['Phone',CONFIG.phone],['Based in',CONFIG.city],['Services','Websites, 3D, ads, SEO, content, WhatsApp, reports']].filter(([a,b])=>b).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
 $('#ruler').innerHTML=Array.from({length:26},()=>'<i></i>').join('')+'<b id="rulerB"></b>';
 $('#seg').innerHTML=Array.from({length:10},()=>'<i></i>').join('');
 
