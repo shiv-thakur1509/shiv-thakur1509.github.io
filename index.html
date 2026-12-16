@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Transcendence</title>
+<meta name="claude:search" content="The official website of The Transcendence, a website-building and digital marketing agency. Visitors scroll through a rocket launch story: countdown, liftoff through clouds, space, Earth and a landing, while learning about websites, 3D experiences, Google and Meta ads, SEO, social content, WhatsApp marketing and reporting. Dark cinematic 3D scene with smoke that follows the cursor, HUD frame, wide bold type, services accordion, concept work and a contact form. Similar to an award-style agency site or immersive scroll story.">
+<meta name="description" content="The Transcendence builds websites and 3D experiences, and runs the marketing that fills them with customers: Google and Meta ads, SEO, social content, WhatsApp and clear monthly reports.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050506;--ink:#EEEEEC;--mut:#A3A3AA;--line:rgba(255,255,255,.16);--pink:#FF5C9A;--mango:#F2A03D;--glass:rgba(13,13,16,.8)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.dsp{font-family:Archivo,"Arial Black",sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.95;margin:0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#loader{position:fixed;inset:0;z-index:100;background:#030303;display:flex;align-items:center;justify-content:center;transition:opacity .9s ease,visibility .9s}
+#loader.done{opacity:0;visibility:hidden}
+.ld-c{display:flex;flex-direction:column;align-items:center;gap:18px}
+.ld-dot{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 18px #fff;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.6}}
+.ld-msg{margin:0;font-size:12px;color:var(--mut)}
+.ld-num{position:absolute;left:5vw;bottom:9vh;font:800 clamp(40px,6vw,84px)/1 Archivo,sans-serif;font-stretch:125%;font-variant-numeric:tabular-nums}
+.ld-line{position:absolute;left:5vw;right:5vw;bottom:6.5vh;height:1px;background:rgba(255,255,255,.14)}
+.ld-line i{display:block;height:100%;width:0;background:#fff}
+</style>
+<div id="loader" role="status" aria-live="polite"><div class="ld-c"><div class="ld-dot"></div><p class="ld-msg" id="ldMsg">Preparing your launch</p></div><div class="ld-num" id="ldNum">000</div><div class="ld-line"><i id="ldBar"></i></div></div>
+
+<style>
+#bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 80% 60% at 50% 110%,#15151a,transparent 70%),#050506}
+#bg div{position:absolute;inset:0;opacity:0}
+.bg-sky{background:radial-gradient(ellipse 90% 60% at 30% 100%,#5b7fd0 0%,transparent 60%),linear-gradient(180deg,#0f1c46 0%,#243f8c 55%,#3e63b8 100%)}
+.bg-neb{background:radial-gradient(ellipse 50% 45% at 78% 30%,rgba(118,60,190,.55),transparent 70%),radial-gradient(ellipse 45% 40% at 20% 75%,rgba(40,120,110,.35),transparent 70%),radial-gradient(ellipse 60% 50% at 55% 60%,rgba(70,30,120,.4),transparent 72%),#07050f}
+#stage,#fluid{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
+#stage{z-index:1}
+#fluid{z-index:2}
+#clouds{position:fixed;inset:-10vh 0;z-index:3;pointer-events:none;opacity:0;background-color:#e9edf6;background-size:cover;background-position:50% 50%}
+</style>
+<div id="bg" aria-hidden="true"><div class="bg-sky" id="bgSky"></div><div class="bg-neb" id="bgNeb"></div></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<canvas id="fluid" aria-hidden="true"></canvas>
+<div id="clouds" aria-hidden="true"></div>
+
+<style>
+.hud{position:fixed;inset:0;z-index:9;pointer-events:none;color:rgba(255,255,255,.55)}
+.hc{position:absolute;width:56px;height:56px}
+.hc svg,.hn svg{display:block;width:100%;height:100%}
+.hc.tl{left:14px;top:84px}.hc.tr{right:14px;top:84px;transform:scaleX(-1)}.hc.bl{left:14px;bottom:14px;transform:scaleY(-1)}.hc.br{right:14px;bottom:14px;transform:scale(-1,-1)}
+.hl{position:absolute;height:1px;background:rgba(255,255,255,.18)}
+.hl.t{top:84px;left:84px;right:84px}.hl.b{bottom:14px;left:84px;right:84px}
+.hn{position:absolute;left:50%;width:150px;height:16px;margin-left:-75px}
+.hn.t{top:84px}.hn.b{bottom:14px;transform:scaleY(-1)}
+.ruler{position:absolute;right:26px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;align-items:flex-end}
+.ruler i{display:block;width:8px;height:1px;background:rgba(255,255,255,.35)}
+.ruler i:nth-child(5n+1){width:14px;background:rgba(255,255,255,.6)}
+.ruler b{position:absolute;right:20px;width:22px;height:2px;background:var(--pink);transition:top .2s linear}
+.lline{position:absolute;left:24px;top:40%;width:1px;height:20%;background:rgba(255,255,255,.25)}
+.lline i{position:absolute;left:-3px;width:7px;height:7px;border-radius:50%;background:#fff;top:0}
+header.top{position:fixed;inset:0 0 auto 0;z-index:12;height:76px;display:flex;align-items:center;gap:22px;padding:0 30px;background:linear-gradient(180deg,rgba(5,5,6,.75),rgba(5,5,6,0))}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 15px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.02em;white-space:nowrap}
+.logo small{font-size:9px;letter-spacing:.12em;opacity:.7}
+.status{position:fixed;left:32px;top:100px;z-index:12;font-size:10px;color:rgba(255,255,255,.8);pointer-events:none}
+.seg{display:flex;gap:2px;margin-top:4px}.seg i{display:block;width:6px;height:5px;background:rgba(255,255,255,.18)}.seg i.on{background:#fff}
+.tright{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pill{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(10,10,12,.55);backdrop-filter:blur(10px);font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.pill.w{background:#F2F2F0;color:#0A0A0B;border-color:#F2F2F0}
+.plus{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,10,12,.55);backdrop-filter:blur(10px);font-size:22px;line-height:1;cursor:pointer;color:var(--ink);transition:transform .3s}
+.plus[aria-expanded=true]{transform:rotate(45deg)}
+.bnav{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:12;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(10,10,12,.62);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);max-width:calc(100vw - 32px);overflow-x:auto;scrollbar-width:none}
+.bnav button{flex:none;border:0;background:transparent;color:rgba(255,255,255,.55);font:500 10.5px "JetBrains Mono",monospace;letter-spacing:.08em;padding:9px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:34px;transition:background .25s,color .25s}
+.bnav button.on{background:#F2F2F0;color:#0A0A0B}
+#ring{position:fixed;left:0;top:0;z-index:60;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(255,255,255,.6);border-radius:50%;pointer-events:none;transition:width .25s,height .25s,margin .25s,background .25s;mix-blend-mode:difference;display:none}
+#ring.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(255,255,255,.12)}
+@media (pointer:fine){#ring{display:block}}
+@media(max-width:760px){.bnav button{padding:8px 11px}.ft-cta{gap:12px}.status,.ruler,.lline,.hn,.hide-m{display:none}header.top{padding:0 16px;gap:12px}.hc{width:34px;height:34px}.hc.tl,.hc.tr{top:76px}.hl.t{top:76px;left:56px;right:56px}.hl.b{left:56px;right:56px}.bnav{bottom:18px}}
+</style>
+<div class="hud" aria-hidden="true">
+<i class="hc tl"><svg viewBox="0 0 56 56"><path d="M1 56V15L15 1h41" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i>
+<i class="hc tr"><svg viewBox="0 0 56 56"><path d="M1 56V15L15 1h41" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i>
+<i class="hc bl"><svg viewBox="0 0 56 56"><path d="M1 56V15L15 1h41" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i>
+<i class="hc br"><svg viewBox="0 0 56 56"><path d="M1 56V15L15 1h41" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i>
+<i class="hl t"></i><i class="hl b"></i>
+<i class="hn t"><svg viewBox="0 0 150 16"><path d="M0 1h44l12 14h38l12-14h44" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i>
+<i class="hn b"><svg viewBox="0 0 150 16"><path d="M0 1h44l12 14h38l12-14h44" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i>
+<div class="ruler" id="ruler"></div>
+<div class="lline"><i id="lDot"></i></div>
+</div>
+<header class="top">
+<a class="logo" href="#launch" data-go="launch" aria-label="The Transcendence, back to start"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26c0-11 7-18 20-20-2 12-9 19-20 20z" fill="#FF5C9A"/><path d="M6 26 18 14" stroke="#050506" stroke-width="2"/></svg><span><small>THE</small> TRANSCENDENCE</span></a>
+<div class="tright"><button class="pill w hide-m" data-open-contact>Start a project</button><button class="plus" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">+</button></div>
+</header>
+<div class="status mono" aria-hidden="true">TT-01 Active…<div class="seg" id="seg"></div></div>
+<nav class="bnav" aria-label="Sections" id="bnav">
+<button data-go="launch" data-n="visual">VISUAL</button><button data-go="performance" data-n="performance">PERFORMANCE</button><button data-go="real" data-n="why">WHY</button><button data-go="services" data-n="service">SERVICE</button><button data-go="works" data-n="works">WORKS</button><button data-go="contact" data-n="contact">CONTACT</button>
+</nav>
+<div id="ring" aria-hidden="true"></div>
+
+<style>
+main{position:relative;z-index:4}
+.act{position:relative}
+.pinned>.pin{position:sticky;top:0;height:100vh;overflow:hidden}
+[data-t]{opacity:0}
+.shadow{text-shadow:0 1px 14px rgba(0,0,0,.6)}
+#launch{height:480vh}
+.hero-wrap{position:absolute;inset:0}
+.hero-t{position:absolute;left:5.5vw;top:22vh;font-size:clamp(46px,8.4vw,138px);line-height:.92;color:#6d6d72;transition:color 1.6s ease}
+.lit .hero-t{color:#F1F1EE}
+.hero-t span{display:block}
+.hero-side{position:absolute;right:6vw;bottom:15vh;width:min(420px,40vw)}
+.hero-side h2{font-size:clamp(17px,1.5vw,22px);line-height:1.15}
+.hero-side p{margin:12px 0 0;color:#cfcfd2;font-size:15px}
+.start{position:absolute;left:5.5vw;bottom:13vh;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,10,12,.5);backdrop-filter:blur(8px);cursor:pointer;font:600 12px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--ink)}
+.start i{width:6px;height:6px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.count{position:absolute;left:50%;top:15vh;transform:translateX(-50%);width:76px;height:76px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;font:800 30px/1 Archivo,sans-serif;font-stretch:125%;background:rgba(5,5,6,.35)}
+.count.word{width:auto;padding:0 20px;height:40px;border-radius:999px;font:600 11px "JetBrains Mono",monospace;letter-spacing:.16em}
+.ltext{position:absolute;left:5.5vw;top:40vh;max-width:min(560px,80vw);font:700 clamp(22px,2.4vw,34px)/1.25 Inter,sans-serif;letter-spacing:-.01em}
+#sky{height:240vh}
+.join{position:absolute;left:5.5vw;top:34vh;max-width:min(620px,86vw)}
+.join h2{font-size:clamp(36px,5vw,76px)}
+.join p{font-size:17px;color:#e3e7f3;margin:18px 0 0;max-width:46ch}
+#performance{height:220vh}
+.stats{position:absolute;left:5.5vw;top:18vh;bottom:14vh;display:flex;flex-direction:column;justify-content:space-between;width:min(620px,88vw)}
+.stat{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);align-items:center;gap:22px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.stat b{font:800 clamp(54px,6.6vw,100px)/1 Archivo,sans-serif;font-stretch:125%;font-variant-numeric:tabular-nums}
+.stat b sup{font-size:.4em;vertical-align:top;margin-left:4px;color:var(--pink)}
+.stat h3{font-size:clamp(17px,1.6vw,24px)}
+.stat p{margin:6px 0 0;color:var(--mut);font-size:14px}
+#real{height:220vh}
+.real-t{position:absolute;left:0;right:0;top:30vh;text-align:center;font-size:clamp(40px,6.6vw,110px)}
+.real-s{position:absolute;left:0;right:0;top:calc(30vh + clamp(52px,7.6vw,124px));text-align:center;font-size:18px;color:#ddd}
+.real-s small{display:block;color:var(--mut);font-size:14px;margin-top:6px}
+@media(max-width:760px){.hero-side{left:5.5vw;right:auto;width:58vw;bottom:24vh}.hero-side p{font-size:14px}.start{bottom:13vh}.hero-t{top:19vh;font-size:clamp(40px,12vw,64px)}.ltext{max-width:58vw;font-size:21px}.stat{grid-template-columns:minmax(0,1fr);gap:4px}.stats{top:16vh;bottom:13vh;width:72vw}.join{max-width:78vw}}
+</style>
+<main id="main">
+
+<section class="act pinned" id="launch" aria-label="Introduction">
+<div class="pin">
+<div class="hero-wrap" data-t="0,.2" data-mode="hero">
+<h1 class="hero-t shadow"><span>We launch</span><span>your</span><span>brand</span></h1>
+<div class="hero-side shadow"><h2>Your growth starts here.</h2><p>The Transcendence builds websites and 3D experiences, then runs the marketing that fills them with customers.</p></div>
+<button class="start" id="startBtn"><i></i>START LAUNCH</button>
+</div>
+<div class="count" id="count" data-t=".24,.52" aria-hidden="true">3</div>
+<p class="ltext shadow" data-t=".53,.67">Every brand has a starting point.<br>We design yours.</p>
+<p class="ltext shadow" data-t=".68,.8">The journey continues.<br>From the first idea to the first customer.</p>
+</div>
+</section>
+
+<section class="act pinned" id="sky" aria-label="Join the journey">
+<div class="pin"><div class="join shadow" data-t=".24,.8"><h2>Join the journey</h2><p>We plan, design and build websites, then run the ads, content and follow-ups that make them work. From the first screen to the monthly report, every step is designed.</p></div></div>
+</section>
+
+<section class="act pinned" id="performance" aria-label="What you get">
+<div class="pin"><div class="stats" id="stats" data-t=".06,.94"></div></div>
+</section>
+
+<section class="act pinned" id="real" aria-label="We make it real">
+<div class="pin"><h2 class="real-t shadow" data-t=".1,.96" data-mode="blur">We make it real</h2><p class="real-s shadow" data-t=".38,.96">Ideas become websites. Websites become customers.<small>Design, build, launch, measure. Then do it better.</small></p></div>
+</section>
+
+<style>
+.wrap{max-width:1380px;margin:0 auto;padding:0 5.5vw}
+.flow{padding:18vh 0}
+.sec-h{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:9vh}
+.sec-h h2{font-size:clamp(34px,4.6vw,72px)}
+.sec-h p{color:#cfcfd3;margin:0;max-width:44ch;justify-self:end}
+.win{border-radius:14px;background:rgba(12,12,15,.86);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(14px);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.wbar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.wbar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.wbar i:nth-child(2){background:#febc2e}.wbar i:nth-child(3){background:#28c840}
+.wbar span{margin-left:12px;flex:1;height:22px;border-radius:999px;background:rgba(255,255,255,.07);font:11px/22px "JetBrains Mono",monospace;padding:0 12px;color:var(--mut);overflow:hidden;white-space:nowrap}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6vw;align-items:center;min-height:80vh}
+.feat:nth-child(even) .ftx{order:2}
+.ftx .k{font-size:11px;color:var(--pink)}
+.ftx h3{font-size:clamp(26px,3vw,46px);margin:14px 0 0}
+.ftx p{color:#cfcfd3;max-width:42ch;margin:16px 0 0}
+.ftx ul{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font:500 11.5px "JetBrains Mono",monospace;color:#d9d9dc;white-space:nowrap}
+.tag::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.6}
+.cap{font-size:12px;color:var(--mut);margin-top:10px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none;will-change:auto}
+@media(max-width:860px){.ftx{padding:18px;border-radius:14px;background:rgba(5,5,6,.6);backdrop-filter:blur(8px)}.sec-h{grid-template-columns:minmax(0,1fr)}.sec-h p{justify-self:start}.feat{grid-template-columns:minmax(0,1fr);gap:36px;min-height:0;padding:8vh 0}.feat:nth-child(even) .ftx{order:0}}
+</style>
+<section class="act flow" id="system" aria-label="The system behind your growth">
+<div class="wrap">
+<div class="sec-h reveal"><h2 class="shadow">The system behind your growth</h2><p class="shadow">Technology is not a feature for us. It is how we keep every promise: a site that feels alive, numbers you can see, and follow-ups that never slip.</p></div>
+<div id="feats"></div>
+</div>
+</section>
+
+<style>
+#services .list{border-top:1px solid rgba(255,255,255,.14)}
+.svc{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;padding:30px 30px;border-bottom:1px solid rgba(255,255,255,.14);cursor:pointer;transition:background .45s ease,color .45s ease,padding .45s ease;color:#f1f1ee;background:rgba(5,5,6,.35);backdrop-filter:blur(4px)}
+.svc .n{font:800 clamp(38px,4vw,64px)/1 Archivo,sans-serif;font-stretch:125%;color:rgba(255,255,255,.3);transition:color .45s}
+.svc h3{font-size:clamp(22px,2.6vw,40px)}
+.svc .d{font-size:15px;color:#c9c9cd;transition:color .45s}
+.svc .d b{display:block;font-size:16px;color:inherit;margin-bottom:6px}
+.svc .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.svc.on{background:#F2F2F0;color:#0A0A0B;padding:42px 30px}
+.svc.on .n{color:#0A0A0B}.svc.on .d{color:#2a2a2e}.svc.on .tag{color:#2a2a2e;border-color:rgba(0,0,0,.2)}
+.svc .more{font:500 11px "JetBrains Mono",monospace;letter-spacing:.1em;margin-top:14px;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.8}
+@media(max-width:860px){.svc{grid-template-columns:70px minmax(0,1fr);padding:22px 16px}.svc .d{grid-column:1/-1}.svc.on{padding:28px 16px}}
+</style>
+<section class="act flow" id="services" aria-label="Services">
+<div class="wrap">
+<div class="sec-h reveal"><h2 class="shadow">Everything a brand needs</h2><p class="shadow">From the first sketch of your website to the report on your desk every month, one team plans, builds and runs it all.</p></div>
+<div class="list" id="svcList"></div>
+</div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:6vh}
+.step{padding:26px;border-radius:14px;background:rgba(12,12,15,.72);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px)}
+.step .mono{font-size:11px;color:var(--pink)}
+.step h3{font-size:clamp(17px,1.5vw,22px);margin:16px 0 0;line-height:1.1}
+.step p{color:#c9c9cd;font-size:14.5px;margin:12px 0 0}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.how h2{font-size:clamp(34px,4.4vw,68px)}
+.how p{color:#d3d3d6;margin:0;max-width:46ch}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="act flow" id="process" aria-label="How a project starts">
+<div class="wrap">
+<div class="how reveal"><h2 class="shadow">How does a project start?</h2><p class="shadow">Send us a message about the website or campaign you have in mind. We study your business, then plan the route together. No jargon, no long contracts to begin.</p></div>
+<div class="steps" id="steps"></div>
+<div style="margin-top:6vh" class="reveal"><button class="pill w" data-open-contact>Book a free strategy call →</button></div>
+</div>
+</section>
+
+<style>
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4vw 3vw}
+.work:nth-child(even){margin-top:14vh}
+.work h3{font-size:clamp(20px,2vw,30px);margin:22px 0 0}
+.work .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.work .win{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.work:hover .win{transform:translateY(-8px) rotate(-.4deg)}
+.wk{aspect-ratio:16/10;position:relative;overflow:hidden}
+.note{font-size:13px;color:var(--mut)}
+.wlink{display:block;color:inherit;text-decoration:none}
+.wk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.wlink .wk::after{content:"Open site →";position:absolute;right:14px;bottom:14px;padding:8px 14px;border-radius:999px;background:rgba(10,10,12,.8);color:#F2F2F0;font-size:12px;font-weight:600;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.wlink:hover .wk::after{opacity:1;transform:none}
+.work .go{margin-top:18px}
+@media(max-width:760px){.works{grid-template-columns:minmax(0,1fr)}.work:nth-child(even){margin-top:0}}
+</style>
+<section class="act flow" id="works" aria-label="Work">
+<div class="wrap">
+<div class="sec-h reveal"><h2 class="shadow">Work that moves</h2><p class="shadow">Concept projects that show how we approach a launch. Client case studies take their place as they go live.</p></div>
+<div class="works" id="worksList"></div>
+</div>
+</section>
+
+<style>
+#platforms{padding:22vh 0 26vh;overflow:hidden}
+.pl-t{text-align:center;font-size:clamp(34px,5vw,80px);margin-bottom:8vh}
+.marq{display:flex;gap:0;white-space:nowrap;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marq>div{display:flex;flex:none;animation:mq 46s linear infinite}
+.marq.r>div{animation-direction:reverse}
+.marq span{font:800 clamp(28px,3.6vw,56px)/1.3 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55);padding:0 .6em;display:inline-flex;align-items:center;gap:1.2em}
+.marq span::after{content:"";width:.28em;height:.28em;background:var(--pink);transform:rotate(45deg);display:inline-block}
+.marq span.f{color:#f1f1ee;-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.marq{flex-wrap:wrap;white-space:normal;justify-content:center;mask-image:none}.marq>div{flex-wrap:wrap;justify-content:center}.marq>div+div{display:none}}
+</style>
+<section class="act" id="platforms" aria-label="Tools and platforms">
+<h2 class="pl-t shadow reveal">Tools in the journey</h2>
+<div class="marq" id="mq1"></div>
+<div class="marq r" id="mq2" style="margin-top:14px"></div>
+<p class="note" style="text-align:center;margin-top:6vh">Platforms we build on and run campaigns on.</p>
+</section>
+
+</main>
+
+<style>
+#contact{position:relative;z-index:0;min-height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.ft-top{text-align:center;padding:16vh 6vw 0;position:relative;z-index:2}
+.ft-top .ghost{font-size:clamp(34px,5.6vw,92px);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.2);line-height:1;margin-bottom:.02em}
+.ft-top h2{font-size:clamp(34px,5.6vw,92px)}
+.ft-top p{color:#d6d6d9;margin:16px 0 0}
+.ft-cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 150px;margin-top:28px}
+.ground{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:1;background-color:#7a3e22;background-size:cover}
+.ground::before{content:"";position:absolute;left:0;right:0;top:-60px;height:120px;background:linear-gradient(180deg,transparent,rgba(196,120,80,.35) 50%,transparent)}
+.ground::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(20,8,4,.55) 70%,rgba(10,4,2,.85) 100%)}
+.ft-info{position:relative;z-index:3;margin-top:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;padding:0 5.5vw 96px}
+.ft-info .logo{font-size:17px}
+.ft-info dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 18px;margin:20px 0 0;font-size:13px}
+.ft-info dt{color:rgba(255,255,255,.55)}.ft-info dd{margin:0}
+.ft-links{justify-self:end;display:flex;flex-wrap:wrap;gap:6px 22px;align-content:start;font:800 14px/1.6 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase}
+.ft-links a{text-decoration:none}.ft-links a:hover{color:var(--pink)}
+.copy{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:rgba(255,255,255,.55);border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
+@media(max-width:760px){.ft-info{grid-template-columns:minmax(0,1fr);padding-bottom:90px}.ft-links{justify-self:start}.ft-info dl{grid-template-columns:110px minmax(0,1fr)}}
+</style>
+<footer class="act" id="contact" aria-label="Contact">
+<div class="ft-top"><div class="ghost dsp" aria-hidden="true">The next launch</div><h2 class="shadow">Starts now</h2><p class="shadow">Tell us where you want to go. We will plan the route.</p><div class="ft-cta"><button class="pill w" data-open-contact>Start a project →</button><button class="pill" data-go="works">View work →</button></div></div>
+<div class="ground" id="ground"></div>
+<div class="ft-info">
+<div><a class="logo" href="#launch" data-go="launch"><span><small>THE</small> TRANSCENDENCE</span></a>
+<dl id="ftDl"></dl></div>
+<nav class="ft-links" aria-label="Footer"><a href="#services" data-go="services">Services</a><a href="#process" data-go="process">Process</a><a href="#works" data-go="works">Work</a><a href="#platforms" data-go="platforms">Tools</a><a href="#contact" data-open-contact>Contact</a></nav>
+<div class="copy"><span>© 2026 The Transcendence. All rights reserved.</span><span>Websites · 3D · Digital marketing</span></div>
+</div>
+</footer>
+
+<style>
+.ovl{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,5,6,.55);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.ovl.open{opacity:1;visibility:visible}
+.panel{position:relative;width:min(760px,100%);max-height:calc(100vh - 40px);overflow:auto;border-radius:18px;background:rgba(12,12,15,.94);border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 120px rgba(0,0,0,.6);transform:translateY(24px) scale(.98);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.ovl.open .panel{transform:none}
+.x{position:absolute;right:14px;top:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,10,12,.7);cursor:pointer;color:var(--ink);font-size:18px}
+.pv{height:260px;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08);background:radial-gradient(ellipse 70% 80% at 50% 120%,rgba(255,92,154,.18),transparent 70%),#0b0b0e}
+.pb{padding:28px 30px 32px}
+.pb h3{font-size:clamp(26px,3vw,40px)}
+.pb .tl{font-weight:600;font-size:17px;margin:10px 0 0}
+.pb p{color:#cfcfd3;margin:12px 0 0}
+.pb ul.g{margin:18px 0 0;padding-left:18px;color:#e6e6e8}
+.pb ul.g li{margin:6px 0}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.fgrid .w2{grid-column:1/-1}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)}
+.fi{min-height:46px;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);font-size:16px;color:var(--ink);width:100%}
+textarea.fi{min-height:110px;resize:vertical}
+select.fi option{background:#111}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;min-height:38px;align-items:center;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-size:13.5px;color:#d9d9dc;transition:background .2s,color .2s}
+.chips input:checked+span{background:#F2F2F0;color:#0A0A0B;border-color:#F2F2F0}
+.chips input:focus-visible+span{outline:2px solid var(--pink);outline-offset:2px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut)}
+.consent input{width:18px;height:18px;margin-top:2px;accent-color:#FF5C9A;flex:none}
+.err{color:#ff8a7a;font-size:13px;min-height:1.2em;margin:8px 0 0}
+#menu .panel{width:min(980px,100%);padding:70px 6vw 50px;background:rgba(10,10,12,.92)}
+.mlinks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 40px}
+.mlinks a{display:flex;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);text-decoration:none;font:800 clamp(22px,2.8vw,40px)/1.1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase}
+.mlinks a span{font:500 11px "JetBrains Mono",monospace;color:var(--pink)}
+.mlinks a:hover{color:var(--pink)}
+@media(max-width:640px){.fgrid,.mlinks{grid-template-columns:minmax(0,1fr)}.pb{padding:22px 20px 26px}.pv{height:200px}}
+</style>
+<div class="ovl" id="svcModal" role="dialog" aria-modal="true" aria-labelledby="svcTitle"><div class="panel"><button class="x" data-close aria-label="Close">×</button><div class="pv" id="svcVis"></div><div class="pb"><div class="mono note" id="svcNum"></div><h3 id="svcTitle"></h3><p class="tl" id="svcTag"></p><p id="svcDesc"></p><ul class="g" id="svcGet"></ul><div class="tg" id="svcTags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:18px"></div><div style="margin-top:24px"><button class="pill w" id="svcCta">Start this project →</button></div></div></div></div>
+
+<div class="ovl" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="ctTitle"><div class="panel"><button class="x" data-close aria-label="Close">×</button><div class="pb" style="padding-top:34px">
+<div class="mono note">PROJECT ENQUIRY</div><h3 id="ctTitle">Start a project</h3><p>Tell us a little about your business. We reply with ideas, not a sales script.</p>
+<form id="ctForm" novalidate>
+<div class="fgrid">
+<label class="f">Your name<input class="fi" name="name" autocomplete="name" required></label>
+<label class="f">Business name<input class="fi" name="business" autocomplete="organization"></label>
+<label class="f">Phone or WhatsApp<input class="fi" name="phone" type="tel" autocomplete="tel" required></label>
+<label class="f">Email<input class="fi" name="email" type="email" autocomplete="email"></label>
+<fieldset class="w2" style="border:0;padding:0;margin:0"><legend class="note" style="margin-bottom:8px">What do you need?</legend><div class="chips" id="ctChips"></div></fieldset>
+<label class="f">Monthly budget<select class="fi" name="budget"><option value="">Choose one</option><option>Under ₹25,000</option><option>₹25,000 – ₹75,000</option><option>₹75,000 – ₹2,00,000</option><option>Above ₹2,00,000</option><option>Not sure yet</option></select></label>
+<label class="f">City<input class="fi" name="city" autocomplete="address-level2"></label>
+<label class="f w2">Message<textarea class="fi" name="message" placeholder="What are you launching, and what would success look like?"></textarea></label>
+<label class="consent w2"><input type="checkbox" name="consent" required><span>I agree to be contacted about this enquiry. My details are used only to reply.</span></label>
+<input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="gclid"><input type="hidden" name="fbclid"><input type="hidden" name="landing">
+</div>
+<p class="err" id="ctErr" role="alert"></p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px"><button class="pill w" type="submit">Send enquiry →</button></div>
+</form>
+<div id="ctDone" hidden><h3 style="font-size:28px;margin-top:20px">Message received</h3><p>Thank you. We will get back to you shortly.</p><p id="ctWa"></p></div>
+</div></div></div>
+
+<div class="ovl" id="menu" role="dialog" aria-modal="true" aria-label="Menu"><div class="panel"><button class="x" data-close aria-label="Close menu">×</button><ul class="mlinks" id="mlinks"></ul><div style="margin-top:34px;display:flex;flex-wrap:wrap;gap:12px"><button class="pill w" data-open-contact>Start a project</button></div></div></div>
+
+<style>
+.mk{position:absolute;inset:0;padding:18px;display:flex;flex-direction:column;gap:10px;font-size:12px}
+.mk .row{display:flex;gap:10px}
+.mk .kp{flex:1;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:10px 12px}
+.mk .kp b{display:block;font:700 18px/1.1 Inter,sans-serif}
+.mk .kp span{color:var(--mut);font-size:11px}
+.mk .bars{flex:1;display:flex;align-items:flex-end;gap:6px;padding:10px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+.mk .bars i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--pink),rgba(255,92,154,.25))}
+.mk .ln{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.04);font-size:12px}
+.mk .chip{font:500 10px "JetBrains Mono",monospace;padding:3px 8px;border-radius:999px;background:rgba(255,92,154,.18);color:#ffb3cf}
+.mk .chip.g{background:rgba(95,212,154,.16);color:#9ff0c6}.mk .chip.y{background:rgba(242,160,61,.18);color:#ffd29a}
+.cube3{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px 0 0 -55px;transform-style:preserve-3d;animation:spin 9s linear infinite}
+.cube3 i{position:absolute;inset:0;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,92,154,.08)}
+.cube3 i:nth-child(1){transform:translateZ(55px)}.cube3 i:nth-child(2){transform:rotateY(180deg) translateZ(55px)}.cube3 i:nth-child(3){transform:rotateY(90deg) translateZ(55px)}.cube3 i:nth-child(4){transform:rotateY(-90deg) translateZ(55px)}.cube3 i:nth-child(5){transform:rotateX(90deg) translateZ(55px)}.cube3 i:nth-child(6){transform:rotateX(-90deg) translateZ(55px);background:rgba(255,92,154,.35)}
+@keyframes spin{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}
+.persp{perspective:700px}
+.orb{position:absolute;left:50%;top:50%;border:1px dashed rgba(255,255,255,.22);border-radius:50%;transform:translate(-50%,-50%) rotateX(70deg)}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script>
+{
+/* ================= CONFIG: edit these before publishing ================= */
+const CONFIG={
+  brand:'The Transcendence',
+  subCompany:'',                 // e.g. 'A unit of ...'
+  email:'hello@yourdomain.com',  // replace with your real email
+  phone:'+91 00000 00000',       // replace with your real number
+  whatsapp:'',                   // digits only with country code, e.g. '919800000000'
+  city:'India',
+  leadEndpoint:'https://script.google.com/macros/s/AKfycbw76Wcv0Kq5dRcFpe1ywIM1ZzFa84uJsxRV8xlNhptS6QIF78LJl2GGLfkcb_zeYCI/exec',
+  leadSecret:'tb-leads-b1b3c3'
+};
+
+/* ================= content ================= */
+const SERVICES=[
+ {k:'Websites',t:'Websites that turn visitors into enquiries.',d:'We plan, design and build fast, mobile-first websites with clear menus, strong content and enquiry forms that drop every lead straight into your dashboard.',tags:['Design','Development','CMS','Hosting'],get:['Site map, wireframes and design','Mobile-first build with a CMS you can edit','Enquiry and booking forms with lead tracking','Domain, hosting, SSL and monthly maintenance']},
+ {k:'3D Experiences',t:'Brands that move.',d:'Immersive 3D and scroll-story websites, product spins and launch pages that make people stop scrolling and start exploring.',tags:['Three.js','WebGL','Motion','Spline'],get:['Interactive 3D hero scenes','Scroll-driven storytelling pages','3D product viewers','Tuned to run smoothly on phones']},
+ {k:'Performance Ads',t:'Google and Meta ads that earn their budget.',d:'Search, Performance Max, Facebook and Instagram campaigns, set up with proper tracking and tuned every week against your cost per lead.',tags:['Google Ads','Meta Ads','Retargeting','Tracking'],get:['Campaign structure and audience research','Ad copy, creatives and landing pages','Conversion tracking on every enquiry','Weekly optimisation and budget pacing']},
+ {k:'SEO & Local',t:'Be found when customers search.',d:'On-page SEO, helpful content and Google Business Profile care, so you show up in search results and on the map when it matters.',tags:['SEO','Business Profile','Search Console','Reviews'],get:['Technical and on-page SEO','Keyword and content plan','Google Business Profile posts and updates','Review replies and local listings']},
+ {k:'Social & Content',t:'Reels, shoots and a calendar that never stops.',d:'Content calendars, Reels, photoshoots, video and design for Instagram and Facebook, approved by you before anything goes live.',tags:['Reels','Photoshoots','Design','Calendar'],get:['Monthly content calendar','Reels scripting, shooting and editing','Product and brand photoshoots','Captions, design and scheduling']},
+ {k:'WhatsApp & Email',t:'Follow up before the lead goes cold.',d:'WhatsApp Business and email campaigns, instant lead alerts and follow-up flows that bring customers back for repeat purchases.',tags:['WhatsApp','Email','Automation','Loyalty'],get:['Instant lead alerts to your phone','Approved WhatsApp templates and broadcasts','Email newsletters and offers','Repeat-purchase and win-back flows']},
+ {k:'Analytics & Reports',t:'Every rupee, accounted for.',d:'A live dashboard for every client and a clear monthly report: where the ad money went, what it brought back and what happens next.',tags:['GA4','Dashboards','Monthly reports','JARVIS'],get:['Live leads and campaign dashboard','Source tracking from ad to customer','Monthly report in plain language','AI recommendations, approved by you']}
+];
+const STATS=[['7','Services','From website to WhatsApp, one team'],['1','Dashboard','Every lead and rupee, live for each client'],['2','Ad platforms','Google and Meta, tracked to the lead'],['4','Steps','From the first call to the first customer']];
+const STEPS=[['Free strategy call','Tell us about your business, customers and goals. We look at your current website and ads before we meet.'],['Plan and proposal','A clear scope, timeline and price, with only the services you actually need.'],['Build and launch','We design, build and set up tracking, ads and content, and show you everything before it goes live.'],['Grow and report','Weekly tuning, a live dashboard and a monthly report you can read in five minutes.']];
+const FEATS=[
+ {k:'01 · 3D EXPERIENCE',h:'Websites that feel alive',p:'Scroll stories, 3D scenes and motion that make a first visit memorable, built to load fast on a phone.',tags:['Three.js','WebGL','Next.js'],mock:'3d'},
+ {k:'02 · LIVE DASHBOARD',h:'See every lead the moment it lands',p:'Every enquiry from your website, ads and WhatsApp in one place, with the source, the campaign and what it cost.',tags:['Leads','Google Ads','Meta Ads'],mock:'dash'},
+ {k:'03 · JARVIS',h:'An analyst that never sleeps',p:'Our assistant watches your campaigns and suggests what to scale, what to pause and when to post. Nothing changes until we approve it.',tags:['Recommendations','Reports','Alerts'],mock:'ai'}
+];
+const WORKS=[
+ {n:'Lumea Dental Studio',m:'Dental clinic · Website, 3D and online booking',bar:'lumea-dental.concept',img:'work/lumea.jpg',url:'https://claude.ai/artifact/ELx7vb1Yj8LVc6Nu5FPn9n',alt:'Home page of the Lumea Dental Studio concept site, with a glossy 3D tooth beside the headline',tags:['Website','3D tooth','Online booking']},
+ {n:'Wren & Field',m:'Fashion brand · Online store and checkout',bar:'wrenandfield.concept',img:'work/wrenandfield.jpg',url:'https://claude.ai/artifact/61YPoHDDoMU6hjgWxmQMQk',alt:'Home page of the Wren and Field concept fashion store, with large Women and Men panels',tags:['E-commerce','Filters & size guide','Checkout flow']},
+ {n:'KAIRN Workout Club',m:'Fitness studio · Website, trial booking and memberships',bar:'kairn.concept',img:'work/kairn.jpg',url:'https://claude.ai/artifact/A7xkJ1dDMsEoW1WjP8UZax',alt:'Home page of the KAIRN Workout Club concept site, with huge red type on a black hero',tags:['Website','Trial class booking','Clubs map & rates']},
+ {n:'Café Sillage',m:'Coffee bar · Website, menu and events',bar:'cafe-sillage.concept',img:'work/sillage.jpg',url:'https://claude.ai/artifact/TBu6azp7rpKts5YUMtWyNT',alt:'Home page of the Café Sillage concept site, with a tall cream wordmark over a blurred café video',tags:['Website','Music & cursor effects','Menu & events']},
+ {n:'Maren Vale Real Estate',m:'Realtor · Website, home search and neighborhood guides',bar:'marenvale.concept',img:'work/marenvale.jpg',url:'https://claude.ai/artifact/LLCW6X6qzweoE714DjG7xq',alt:'Home page of the Maren Vale real estate concept site, with a home and pool at dusk behind the headline',tags:['Website','Home search & filters','Neighborhood maps']}
+];
+const TOOLS1=['Google Ads','Meta Ads Manager','Instagram','Google Business Profile','WhatsApp Business','YouTube'];
+const TOOLS2=['Google Analytics 4','Search Console','Next.js','Three.js','Shopify','WordPress'];
+const MENU=[['launch','Launch'],['performance','What you get'],['system','Why us'],['services','Services'],['process','Process'],['works','Work'],['platforms','Tools'],['contact','Contact']];
+
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOB=matchMedia('(max-width: 760px)').matches;
+const frame=()=>new Promise(r=>requestAnimationFrame(()=>r()));
+
+/* ================= mockups ================= */
+function mock(kind,seed){
+ if(kind==='3d')return `<div class="mk persp"><div class="orb" style="width:240px;height:240px"></div><div class="orb" style="width:340px;height:340px"></div><div class="cube3"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>`;
+ if(kind==='dash')return `<div class="mk"><div class="row"><div class="kp"><b>48</b><span>Leads this month</span></div><div class="kp"><b>₹1,840</b><span>Cost per lead</span></div><div class="kp"><b>3.2×</b><span>Return on ad spend</span></div></div><div class="bars">${[38,52,44,70,58,86,64,92,74,60,80,96].map(h=>`<i style="height:${h}%"></i>`).join('')}</div><div class="ln"><span>New lead · Implant enquiry</span><span class="chip">Google Ads</span></div><div class="ln"><span>New lead · Trial class</span><span class="chip y">Instagram</span></div></div>`;
+ if(kind==='ai')return `<div class="mk" style="justify-content:center"><div class="ln"><span><b>Scale up</b> · Implants search is under target cost</span><span class="chip g">+20%</span></div><div class="ln"><span><b>Pause</b> · Brand video spent with no leads</span><span class="chip">Stop</span></div><div class="ln"><span><b>Best time</b> · Enquiries peak Sat 18:00–21:00</span><span class="chip y">Schedule</span></div><div class="ln"><span><b>Follow up</b> · 3 leads waiting over 24 hours</span><span class="chip">Call</span></div></div>`;
+ if(kind==='web')return `<div class="mk"><div style="height:46%;border-radius:10px;background:linear-gradient(120deg,#ff5c9a33,#f2a03d22),#141418;display:flex;align-items:flex-end;padding:14px"><div><div style="width:150px;height:12px;border-radius:4px;background:#fff;opacity:.9"></div><div style="width:100px;height:8px;border-radius:4px;background:#fff;opacity:.4;margin-top:8px"></div><div style="width:84px;height:24px;border-radius:999px;background:#ff5c9a;margin-top:12px"></div></div></div><div class="row" style="flex:1">${[0,1,2].map(()=>`<div class="kp" style="display:flex;flex-direction:column;gap:6px"><i style="height:40%;border-radius:6px;background:rgba(255,255,255,.08)"></i><i style="width:70%;height:7px;border-radius:3px;background:rgba(255,255,255,.3)"></i><i style="width:50%;height:6px;border-radius:3px;background:rgba(255,255,255,.15)"></i></div>`).join('')}</div></div>`;
+ if(kind==='ads')return `<div class="mk"><div class="row"><div class="kp"><b>Google</b><span>₹1,02,000 · 50 leads</span></div><div class="kp"><b>Meta</b><span>₹63,500 · 32 leads</span></div></div><div class="bars">${[30,45,40,62,55,72,68,85,80,90].map(h=>`<i style="height:${h}%"></i>`).join('')}</div></div>`;
+ if(kind==='seo')return `<div class="mk"><div class="ln" style="background:rgba(255,255,255,.08)"><span>dentist near me</span><span class="chip">Search</span></div>${['Your clinic · ★ Google Business Profile','Your clinic · Implants and braces','Your clinic · Book an appointment'].map((t,i)=>`<div class="ln"><span><b style="color:${i?'#cfcfd3':'#9ff0c6'}">${i+1}.</b> ${t}</span></div>`).join('')}<div style="flex:1;border-radius:10px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 10px,rgba(255,255,255,.05) 10px 20px);position:relative"><i style="position:absolute;left:58%;top:40%;width:16px;height:16px;border-radius:50% 50% 50% 0;background:#ff5c9a;transform:rotate(-45deg)"></i></div></div>`;
+ if(kind==='social')return `<div class="mk" style="align-items:center;justify-content:center"><div style="width:150px;height:100%;border-radius:20px;border:2px solid rgba(255,255,255,.25);padding:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;align-content:start">${Array.from({length:12},(_,i)=>`<i style="aspect-ratio:9/14;border-radius:4px;background:${['#ff5c9a55','#f2a03d55','#5fd3c455','#ffffff22'][i%4]}"></i>`).join('')}</div></div>`;
+ if(kind==='wa')return `<div class="mk" style="justify-content:center"><div class="ln" style="align-self:flex-start;max-width:78%;background:rgba(255,255,255,.08)">Hi! Is the weekend trial class still open?</div><div class="ln" style="align-self:flex-end;max-width:78%;background:rgba(95,212,154,.18)">Yes, Saturday 7 am. Shall I book you in?</div><div class="ln" style="align-self:flex-start;max-width:60%;background:rgba(255,255,255,.08)">Yes please 🙌</div><div class="ln" style="align-self:center"><span class="chip g">New lead saved · Instagram</span></div></div>`;
+ if(kind==='rep')return `<div class="mk"><div class="row"><div class="kp"><b>₹62,000</b><span>Ad spend</span></div><div class="kp"><b>31</b><span>Leads</span></div><div class="kp"><b>9</b><span>New customers</span></div></div><div class="ln"><span>Google Ads</span><span style="flex:1;margin:0 10px;height:8px;border-radius:9px;background:linear-gradient(90deg,#ff5c9a 68%,rgba(255,255,255,.08) 68%)"></span><span>68%</span></div><div class="ln"><span>Instagram</span><span style="flex:1;margin:0 10px;height:8px;border-radius:9px;background:linear-gradient(90deg,#f2a03d 32%,rgba(255,255,255,.08) 32%)"></span><span>32%</span></div><div class="ln"><span>Plan · Move ₹10,000 to Implants search</span><span class="chip g">Next month</span></div></div>`;
+ return '';
+}
+const SVC_MOCK=['web','3d','ads','seo','social','wa','rep'];
+function workVis(w,i){if(w.img)return `<div class="wk"><img src="${esc(w.img)}" alt="${esc(w.alt||w.n)}" loading="lazy" decoding="async"></div>`;const [a,b,c]=w.c;return `<div class="wk" style="background:${a}"><div style="position:absolute;left:7%;top:12%;width:48%"><div style="height:clamp(10px,1.6vw,18px);width:90%;border-radius:4px;background:${c}"></div><div style="height:clamp(10px,1.6vw,18px);width:60%;border-radius:4px;background:${c};margin-top:8px"></div><div style="height:7px;width:70%;border-radius:4px;background:${c};opacity:.45;margin-top:16px"></div><div style="height:7px;width:55%;border-radius:4px;background:${c};opacity:.3;margin-top:7px"></div><div style="height:clamp(22px,2.6vw,32px);width:42%;border-radius:999px;background:${b};margin-top:18px"></div></div><div style="position:absolute;right:-6%;bottom:-14%;width:52%;aspect-ratio:1;border-radius:${['50%','28px','50% 50% 12px 12px','40%'][i%4]};background:radial-gradient(circle at 35% 30%,${c},${b} 55%,${a} 100%);box-shadow:0 30px 60px rgba(0,0,0,.35)"></div><div style="position:absolute;left:7%;bottom:9%;display:flex;gap:6px">${[0,1,2].map(k=>`<i style="width:clamp(30px,4vw,54px);height:clamp(30px,4vw,54px);border-radius:10px;background:${k?c+'33':b+'66'}"></i>`).join('')}</div></div>`}
+
+/* ================= render content ================= */
+$('#stats').innerHTML=STATS.map(([n,h,p],i)=>`<div class="stat" style="transition-delay:${i*.08}s"><b data-to="${n}">0</b><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('');
+$('#feats').innerHTML=FEATS.map(f=>`<div class="feat"><div class="ftx reveal"><div class="mono k">${f.k}</div><h3 class="shadow">${esc(f.h)}</h3><p class="shadow">${esc(f.p)}</p><ul>${f.tags.map(t=>`<li class="tag">${esc(t)}</li>`).join('')}</ul></div><div class="reveal"><div class="win"><div class="wbar"><i></i><i></i><i></i><span>thetranscendence.com/${f.mock==='3d'?'experience':f.mock==='dash'?'dashboard':'jarvis'}</span></div><div style="position:relative;aspect-ratio:16/10">${mock(f.mock)}</div></div><div class="cap">Illustrative screens.</div></div></div>`).join('');
+$('#svcList').innerHTML=SERVICES.map((s,i)=>`<article class="svc" data-svc="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(s.k)}</h3><div class="d"><b>${esc(s.t)}</b>${esc(s.d)}<div class="tg">${s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><button class="more" data-svc="${i}" aria-haspopup="dialog">VIEW DETAILS →</button></div></article>`).join('');
+$('#steps').innerHTML=STEPS.map(([h,p],i)=>`<div class="step reveal" style="transition-delay:${i*.1}s"><div class="mono">STEP ${String(i+1).padStart(2,'0')}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+$('#worksList').innerHTML=WORKS.map((w,i)=>{const win=`<div class="win"><div class="wbar"><i></i><i></i><i></i><span>${esc(w.bar||w.n.toLowerCase().replace(/\s+/g,'')+'.concept')}</span></div>${workVis(w,i)}</div>`;return `<article class="work reveal">${w.url?`<a class="wlink" href="${esc(w.url)}" tabindex="-1" aria-hidden="true">${win}</a>`:win}<h3 class="shadow">${esc(w.n)}</h3><div class="note" style="margin-top:6px">Concept · ${esc(w.m)}</div><div class="meta">${w.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>${w.url?`<a class="pill w go" href="${esc(w.url)}">Open concept site →</a>`:''}</article>`}).join('');
+const mq=(arr)=>{const one=`<div>${arr.map((t,i)=>`<span class="${i%2?'':'f'}">${esc(t)}</span>`).join('')}</div>`;return one+one.replace('<div>','<div aria-hidden="true">')};
+$('#mq1').innerHTML=mq(TOOLS1);$('#mq2').innerHTML=mq(TOOLS2);
+$('#ctChips').innerHTML=SERVICES.map((s,i)=>`<label><input type="checkbox" name="services" value="${esc(s.k)}"><span>${esc(s.k)}</span></label>`).join('');
+$('#mlinks').innerHTML=MENU.map(([id,l],i)=>`<li><a href="#${id}" data-go="${id}"><span>${String(i+1).padStart(2,'0')}</span>${esc(l)}</a></li>`).join('');
+$('#ftDl').innerHTML=[['Company',CONFIG.brand+(CONFIG.subCompany?' · '+CONFIG.subCompany:'')],['Email',CONFIG.email],['Phone',CONFIG.phone],['Based in',CONFIG.city],['Services','Websites, 3D, ads, SEO, content, WhatsApp, reports']].map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+$('#ruler').innerHTML=Array.from({length:26},()=>'<i></i>').join('')+'<b id="rulerB"></b>';
+$('#seg').innerHTML=Array.from({length:10},()=>'<i></i>').join('');
+
+/* ================= procedural textures ================= */
+function hash3(i,j,k){let n=(Math.imul(i,374761393)+Math.imul(j,668265263)+Math.imul(k,1274126177))|0;n=Math.imul(n^(n>>>13),1274126177);n=n^(n>>>16);return (n>>>0)/4294967296}
+function vn(x,y,z){const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z);let fx=x-X,fy=y-Y,fz=z-Z;fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy);fz=fz*fz*(3-2*fz);
+ const a=hash3(X,Y,Z),b=hash3(X+1,Y,Z),c=hash3(X,Y+1,Z),d=hash3(X+1,Y+1,Z),e=hash3(X,Y,Z+1),f=hash3(X+1,Y,Z+1),g=hash3(X,Y+1,Z+1),h=hash3(X+1,Y+1,Z+1);
+ const x1=a+(b-a)*fx,x2=c+(d-c)*fx,x3=e+(f-e)*fx,x4=g+(h-g)*fx,y1=x1+(x2-x1)*fy,y2=x3+(x4-x3)*fy;return y1+(y2-y1)*fz}
+function fbm(x,y,z,o){let s=0,a=.5,f=1,n=0;for(let i=0;i<o;i++){s+=a*vn(x*f,y*f,z*f);n+=a;a*=.5;f*=2.03}return s/n}
+async function planetTex(w,h,px,onP){const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');const img=ctx.createImageData(w,h),d=img.data;
+ for(let y=0;y<h;y++){const lat=(.5-(y+.5)/h)*Math.PI,cl=Math.cos(lat),sl=Math.sin(lat);for(let x=0;x<w;x++){const lon=(x+.5)/w*Math.PI*2;px(cl*Math.cos(lon),sl,cl*Math.sin(lon),lat,d,(y*w+x)*4)}if(y%20===19){onP(y/h);await frame()}}
+ ctx.putImageData(img,0,0);return c}
+const earthPx=(x,y,z,lat,d,i)=>{const e=fbm(x*2.2+11.3,y*2.2+4.1,z*2.2+7.7,5),m=fbm(x*6+3,y*6+9,z*6+1,3),al=Math.abs(lat),sea=.54;let r,g,b;
+ if(e<sea){const k=e/sea;r=6+k*16;g=22+k*48;b=58+k*92;if(e>sea-.03){const c=(e-sea+.03)/.03;r+=c*18;g+=c*40;b+=c*28}}
+ else{const k=Math.min(1,(e-sea)/.16);r=44+k*62+m*30;g=78+k*26+m*12;b=38+k*14;if(al<.5&&m>.6){const q=clamp((m-.6)/.12);r=lerp(r,158,q);g=lerp(g,132,q);b=lerp(b,90,q)}}
+ if(al>1.2+(m-.5)*.3){const v=214+m*36;r=v;g=v;b=v+6}d[i]=r;d[i+1]=g;d[i+2]=b;d[i+3]=255};
+const cloudPx=(x,y,z,lat,d,i)=>{const n=fbm(x*3+5,y*3.6+2,z*3+9,5);const a=clamp((n-.5)/.18);d[i]=d[i+1]=d[i+2]=255;d[i+3]=a*235};
+const moonPx=(x,y,z,lat,d,i)=>{const n=fbm(x*3+1,y*3+1,z*3+1,5),m=fbm(x*9,y*9,z*9,3);const v=92+n*90+m*30;d[i]=v;d[i+1]=v;d[i+2]=v*1.02;d[i+3]=255};
+function craters(c){const x=c.getContext('2d');let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;for(let k=0;k<130;k++){const cx=rnd()*c.width,cy=c.height*(.12+rnd()*.76),r=2+Math.pow(rnd(),3)*28;const g=x.createRadialGradient(cx,cy,r*.2,cx,cy,r);g.addColorStop(0,'rgba(40,40,44,.45)');g.addColorStop(.75,'rgba(60,60,64,.25)');g.addColorStop(.92,'rgba(230,230,235,.35)');g.addColorStop(1,'rgba(230,230,235,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill()}return c}
+function noiseCanvas(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');const img=x.createImageData(w,h),d=img.data;for(let j=0;j<h;j++)for(let i=0;i<w;i++){fn(i/w,j/h,d,(j*w+i)*4)}x.putImageData(img,0,0);return c}
+
+/* ================= THREE scene ================= */
+let G=null;
+async function initScene(onP){const T=window.THREE;const cv=$('#stage');if(!T)return null;
+ let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){return null}
+ R.setPixelRatio(Math.min(devicePixelRatio||1,MOB?1.5:1.75));R.outputEncoding=T.sRGBEncoding;R.setClearColor(0,0);
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,600);cam.position.set(0,0,20);
+ scene.add(new T.AmbientLight(0xffffff,.38));const sun=new T.DirectionalLight(0xffffff,1.35);sun.position.set(6,4,8);scene.add(sun);const rim=new T.DirectionalLight(0x9fb4ff,.55);rim.position.set(-8,5,-6);scene.add(rim);
+ // stars
+ const sg=new T.BufferGeometry(),N=MOB?1200:2400,pos=new Float32Array(N*3),col=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*360;pos[i*3+1]=(Math.random()-.5)*260;pos[i*3+2]=-40-Math.random()*160;const v=.35+Math.random()*.65;col[i*3]=v;col[i*3+1]=v;col[i*3+2]=v*(.9+Math.random()*.2)}
+ sg.setAttribute('position',new T.BufferAttribute(pos,3));sg.setAttribute('color',new T.BufferAttribute(col,3));const stars=new T.Points(sg,new T.PointsMaterial({size:MOB?1.3:1.6,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:1,depthWrite:false}));scene.add(stars);
+ // rocket
+ const tc=document.createElement('canvas');tc.width=1024;tc.height=2048;const rtex=new T.CanvasTexture(tc);rtex.encoding=T.sRGBEncoding;rtex.anisotropy=4;
+ const drawRocket=()=>{const x=tc.getContext('2d');x.fillStyle='#E9EAEE';x.fillRect(0,0,1024,2048);const gr=x.createLinearGradient(0,0,1024,0);gr.addColorStop(0,'rgba(0,0,0,.05)');gr.addColorStop(.5,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(0,0,0,.05)');x.fillStyle=gr;x.fillRect(0,0,1024,2048);
+  x.strokeStyle='rgba(20,20,24,.10)';x.lineWidth=3;for(let i=1;i<8;i++){x.beginPath();x.moveTo(0,i*256);x.lineTo(1024,i*256);x.stroke()}for(let i=0;i<8;i++){x.beginPath();x.moveTo(i*128+64,0);x.lineTo(i*128+64,2048);x.stroke()}
+  x.fillStyle='#141417';x.fillRect(0,150,1024,40);x.fillRect(0,1760,1024,96);x.fillStyle='#FF5C9A';x.fillRect(0,214,1024,16);
+  x.save();x.translate(512,1010);x.rotate(Math.PI/2);x.fillStyle='#141417';try{x.fontStretch='expanded'}catch(e){}x.font='800 96px Archivo, "Arial Black", Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('THE TRANSCENDENCE',0,0);x.restore();
+  x.save();x.translate(512,1640);x.rotate(Math.PI/2);x.font='700 46px "JetBrains Mono", monospace';x.fillStyle='#141417';x.textAlign='center';x.textBaseline='middle';x.fillText('TT-01',0,0);x.restore();
+  x.fillStyle='#141417';for(let i=0;i<5;i++)x.fillRect(486,300+i*24,52,10);rtex.needsUpdate=true};
+ drawRocket();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawRocket);
+ const white=new T.MeshStandardMaterial({color:0xffffff,roughness:.42,metalness:.12});const dark=new T.MeshStandardMaterial({color:0x17171a,roughness:.5,metalness:.4});
+ const rocket=new T.Group(),inner=new T.Group();rocket.add(inner);
+ const body=new T.Mesh(new T.CylinderGeometry(.55,.55,6,64),new T.MeshStandardMaterial({map:rtex,roughness:.4,metalness:.1}));body.position.y=3.5;body.rotation.y=Math.PI;inner.add(body);
+ const nose=new T.Mesh(new T.ConeGeometry(.55,1.7,64),white);nose.position.y=7.35;inner.add(nose);
+ const tip=new T.Mesh(new T.ConeGeometry(.12,.38,32),dark);tip.position.y=8.06;inner.add(tip);
+ const noz=new T.Mesh(new T.CylinderGeometry(.3,.44,.5,40,1,true),dark);noz.position.y=.25;inner.add(noz);
+ const sh=new T.Shape();sh.moveTo(0,0);sh.lineTo(.62,-.28);sh.lineTo(.66,-1.05);sh.lineTo(0,-1.5);sh.lineTo(0,0);
+ const fg=new T.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:false});for(let k=0;k<4;k++){const f=new T.Mesh(fg,dark);const g=new T.Group();f.position.set(.5,0,-.025);g.add(f);g.position.y=2.05;g.rotation.y=k*Math.PI/2+Math.PI/4;inner.add(g)}
+ // flame
+ const fv='varying vec2 vUv;uniform float uT;void main(){vUv=uv;vec3 p=position;float w=sin(uv.y*18.+uT*34.)*.04*uv.y;p.x+=w;p.z+=w*.7;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}';
+ const ff='varying vec2 vUv;uniform float uT,uA;uniform vec3 uC1,uC2;void main(){float v=vUv.y;float f=.82+.18*sin(uT*47.+vUv.x*31.);float a=pow(1.-v,1.7)*f*uA;vec3 c=mix(uC1,uC2,smoothstep(0.,.6,v));gl_FragColor=vec4(c,a);}';
+ const mkF=(r,h,a,c1,c2)=>{const m=new T.ShaderMaterial({uniforms:{uT:{value:0},uA:{value:a},uC1:{value:new T.Color(c1)},uC2:{value:new T.Color(c2)}},vertexShader:fv,fragmentShader:ff,transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide});const me=new T.Mesh(new T.ConeGeometry(r,h,40,8,true),m);me.rotation.x=Math.PI;me.position.y=-h/2;return me};
+ const flame=new T.Group();const fo=mkF(.5,3.4,.85,'#ffd9a0','#ff5a1f'),fi=mkF(.26,1.9,1,'#ffffff','#ffc061');flame.add(fo,fi);
+ const gc=document.createElement('canvas');gc.width=gc.height=128;{const x=gc.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,240,220,1)');g.addColorStop(.3,'rgba(255,160,90,.6)');g.addColorStop(1,'rgba(255,120,60,0)');x.fillStyle=g;x.fillRect(0,0,128,128)}
+ const glow=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(gc),blending:T.AdditiveBlending,transparent:true,depthWrite:false}));glow.scale.set(3,3,1);glow.position.y=-.3;flame.add(glow);
+ inner.add(flame);scene.add(rocket);
+ // planets
+ onP(.05,'Mapping the planet');
+ const ec=await planetTex(MOB?640:1024,MOB?320:512,earthPx,p=>onP(.05+p*.45,'Mapping the planet'));
+ const cc=await planetTex(MOB?512:768,MOB?256:384,cloudPx,p=>onP(.5+p*.25,'Forming the clouds'));
+ const mc=craters(await planetTex(512,256,moonPx,p=>onP(.75+p*.13,'Placing the moon')));
+ const tex=c=>{const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;return t};
+ const earth=new T.Group();const eM=new T.Mesh(new T.SphereGeometry(4,96,96),new T.MeshStandardMaterial({map:tex(ec),roughness:.85,metalness:0}));earth.add(eM);
+ const eC=new T.Mesh(new T.SphereGeometry(4.06,96,96),new T.MeshStandardMaterial({map:tex(cc),transparent:true,depthWrite:false,roughness:1}));earth.add(eC);
+ const atm=new T.Mesh(new T.SphereGeometry(4,64,64),new T.ShaderMaterial({uniforms:{uC:{value:new T.Color('#6aa8ff')}},vertexShader:'varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 vN;uniform vec3 uC;void main(){float i=pow(.66-dot(vN,vec3(0.,0.,1.)),3.);gl_FragColor=vec4(uC*i,i);}',side:T.BackSide,blending:T.AdditiveBlending,transparent:true,depthWrite:false}));atm.scale.setScalar(1.14);earth.add(atm);
+ earth.rotation.z=.36;earth.visible=false;scene.add(earth);
+ const moon=new T.Mesh(new T.SphereGeometry(1.6,64,64),new T.MeshStandardMaterial({map:tex(mc),roughness:1,metalness:0}));moon.visible=false;scene.add(moon);
+ onP(.92,'Final checks');
+ const st={cam,R,scene,rocket,inner,flame,fo,fi,glow,stars,earth,eM,eC,moon,Vh:6.3,Vw:11};
+ st.size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();st.Vh=Math.tan(cam.fov*Math.PI/360)*cam.position.z;st.Vw=st.Vh*cam.aspect};
+ st.size();return st}
+
+/* ================= fluid smoke ================= */
+function initFluid(cv){
+ const P={SIM:MOB?96:128,DYE:MOB?384:640,DD:.5,VD:.26,PR:.8,IT:MOB?12:18,CURL:26,RAD:.17,FORCE:5200};
+ const opt={alpha:true,depth:false,stencil:false,antialias:false,preserveDrawingBuffer:false,premultipliedAlpha:true};
+ let gl=cv.getContext('webgl2',opt);const w2=!!gl;if(!gl)gl=cv.getContext('webgl',opt)||cv.getContext('experimental-webgl',opt);if(!gl)return null;
+ let hf,lin;if(w2){gl.getExtension('EXT_color_buffer_float');lin=gl.getExtension('OES_texture_float_linear')}else{hf=gl.getExtension('OES_texture_half_float');lin=gl.getExtension('OES_texture_half_float_linear');if(!hf)return null}
+ const HT=w2?gl.HALF_FLOAT:hf.HALF_FLOAT_OES;
+ function okFmt(i,f,t){const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,i,4,4,0,f,t,null);const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tx,0);return gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE}
+ function fmt(i,f,t){if(okFmt(i,f,t))return {i,f};if(!w2)return null;if(i===gl.R16F)return fmt(gl.RG16F,gl.RG,t);if(i===gl.RG16F)return fmt(gl.RGBA16F,gl.RGBA,t);return null}
+ const RGBA=w2?fmt(gl.RGBA16F,gl.RGBA,HT):fmt(gl.RGBA,gl.RGBA,HT),RG=w2?fmt(gl.RG16F,gl.RG,HT):fmt(gl.RGBA,gl.RGBA,HT),R1=w2?fmt(gl.R16F,gl.RED,HT):fmt(gl.RGBA,gl.RGBA,HT);
+ if(!RGBA||!RG||!R1)return null;
+ const VS='precision highp float;attribute vec2 aP;varying vec2 vUv,vL,vR,vT,vB;uniform vec2 tx;void main(){vUv=aP*.5+.5;vL=vUv-vec2(tx.x,0.);vR=vUv+vec2(tx.x,0.);vT=vUv+vec2(0.,tx.y);vB=vUv-vec2(0.,tx.y);gl_Position=vec4(aP,0.,1.);}';
+ const H='precision highp float;precision highp sampler2D;varying vec2 vUv,vL,vR,vT,vB;';
+ const FS={
+  clear:H+'uniform sampler2D uT;uniform float val;void main(){gl_FragColor=val*texture2D(uT,vUv);}',
+  splat:H+'uniform sampler2D uT;uniform float ar,rad;uniform vec3 col;uniform vec2 pt;void main(){vec2 p=vUv-pt;p.x*=ar;vec3 s=exp(-dot(p,p)/rad)*col;gl_FragColor=vec4(texture2D(uT,vUv).xyz+s,1.);}',
+  adv:H+'uniform sampler2D uV,uS;uniform vec2 tx,dtx;uniform float dt,dis;'+(lin?'':'vec4 bl(sampler2D s,vec2 uv,vec2 t){vec2 st=uv/t-.5;vec2 i=floor(st);vec2 f=fract(st);vec4 a=texture2D(s,(i+vec2(.5,.5))*t);vec4 b=texture2D(s,(i+vec2(1.5,.5))*t);vec4 c=texture2D(s,(i+vec2(.5,1.5))*t);vec4 d=texture2D(s,(i+vec2(1.5,1.5))*t);return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}')+'void main(){'+(lin?'vec2 co=vUv-dt*texture2D(uV,vUv).xy*tx;vec4 r=texture2D(uS,co);':'vec2 co=vUv-dt*bl(uV,vUv,tx).xy*tx;vec4 r=bl(uS,co,dtx);')+'gl_FragColor=r/(1.+dis*dt);}',
+  div:H+'uniform sampler2D uV;void main(){float L=texture2D(uV,vL).x;float R=texture2D(uV,vR).x;float T=texture2D(uV,vT).y;float B=texture2D(uV,vB).y;vec2 C=texture2D(uV,vUv).xy;if(vL.x<0.)L=-C.x;if(vR.x>1.)R=-C.x;if(vT.y>1.)T=-C.y;if(vB.y<0.)B=-C.y;gl_FragColor=vec4(.5*(R-L+T-B),0.,0.,1.);}',
+  curl:H+'uniform sampler2D uV;void main(){float L=texture2D(uV,vL).y;float R=texture2D(uV,vR).y;float T=texture2D(uV,vT).x;float B=texture2D(uV,vB).x;gl_FragColor=vec4(.5*(R-L-T+B),0.,0.,1.);}',
+  vort:H+'uniform sampler2D uV,uC;uniform float cu,dt;void main(){float L=texture2D(uC,vL).x;float R=texture2D(uC,vR).x;float T=texture2D(uC,vT).x;float B=texture2D(uC,vB).x;float C=texture2D(uC,vUv).x;vec2 f=.5*vec2(abs(T)-abs(B),abs(R)-abs(L));f/=length(f)+.0001;f*=cu*C;f.y*=-1.;vec2 v=texture2D(uV,vUv).xy+f*dt;gl_FragColor=vec4(clamp(v,-1000.,1000.),0.,1.);}',
+  pres:H+'uniform sampler2D uP,uD;void main(){float L=texture2D(uP,vL).x;float R=texture2D(uP,vR).x;float T=texture2D(uP,vT).x;float B=texture2D(uP,vB).x;float d=texture2D(uD,vUv).x;gl_FragColor=vec4((L+R+B+T-d)*.25,0.,0.,1.);}',
+  grad:H+'uniform sampler2D uP,uV;void main(){float L=texture2D(uP,vL).x;float R=texture2D(uP,vR).x;float T=texture2D(uP,vT).x;float B=texture2D(uP,vB).x;vec2 v=texture2D(uV,vUv).xy-vec2(R-L,T-B);gl_FragColor=vec4(v,0.,1.);}',
+  show:H+'uniform sampler2D uT;uniform vec2 dtx;void main(){vec2 o=dtx*3.;float r=texture2D(uT,vUv+o).r;float g=texture2D(uT,vUv).g;float b=texture2D(uT,vUv-o).b;vec3 c=vec3(r,g,b);float e=length(vec2(texture2D(uT,vR).g-texture2D(uT,vL).g,texture2D(uT,vT).g-texture2D(uT,vB).g));c=c*.8+vec3(e*1.7);c=min(c,vec3(1.));float a=clamp(max(c.r,max(c.g,c.b))*1.1,0.,1.);gl_FragColor=vec4(c,a);}'
+ };
+ function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o}
+ const vs=sh(gl.VERTEX_SHADER,VS);if(!vs)return null;const PG={};
+ for(const k in FS){const f=sh(gl.FRAGMENT_SHADER,FS[k]);if(!f)return null;const p=gl.createProgram();gl.attachShader(p,vs);gl.attachShader(p,f);gl.bindAttribLocation(p,0,'aP');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return null;const u={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const nm=gl.getActiveUniform(p,i).name;u[nm]=gl.getUniformLocation(p,nm)}PG[k]={p,u}}
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,-1,1,1,1,1,-1]),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array([0,1,2,0,2,3]),gl.STATIC_DRAW);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(0);
+ const use=k=>{gl.useProgram(PG[k].p);return PG[k].u};
+ const blit=t=>{if(t){gl.viewport(0,0,t.w,t.h);gl.bindFramebuffer(gl.FRAMEBUFFER,t.fb)}else{gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0)};
+ function fbo(w,h,F,filt){gl.activeTexture(gl.TEXTURE0);const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,filt);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filt);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,F.i,w,h,0,F.f,HT,null);const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);return {t,fb,w,h,tx:1/w,ty:1/h,at(id){gl.activeTexture(gl.TEXTURE0+id);gl.bindTexture(gl.TEXTURE_2D,t);return id}}}
+ function dbl(w,h,F,filt){let a=fbo(w,h,F,filt),b=fbo(w,h,F,filt);return {w,h,tx:1/w,ty:1/h,get r(){return a},get wr(){return b},swap(){const t=a;a=b;b=t}}}
+ const filt=lin?gl.LINEAR:gl.NEAREST;let dye,vel,dv,cu,pr;
+ const res=r=>{let a=gl.drawingBufferWidth/gl.drawingBufferHeight;if(a<1)a=1/a;const mn=Math.round(r),mx=Math.round(r*a);return gl.drawingBufferWidth>gl.drawingBufferHeight?{w:mx,h:mn}:{w:mn,h:mx}};
+ function initFB(){const s=res(P.SIM),d=res(P.DYE);dye=dbl(d.w,d.h,RGBA,filt);vel=dbl(s.w,s.h,RG,filt);dv=fbo(s.w,s.h,R1,gl.NEAREST);cu=fbo(s.w,s.h,R1,gl.NEAREST);pr=dbl(s.w,s.h,R1,gl.NEAREST)}
+ function resize(){const dpr=Math.min(devicePixelRatio||1,1);const w=Math.floor(innerWidth*dpr),h=Math.floor(innerHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;initFB()}}
+ resize();
+ function splat(x,y,dx,dy,c){let u=use('splat');gl.uniform1i(u.uT,vel.r.at(0));gl.uniform1f(u.ar,cv.width/cv.height);gl.uniform2f(u.pt,x,y);gl.uniform3f(u.col,dx,dy,0);let r=P.RAD/100;if(cv.width>cv.height)r*=cv.width/cv.height;gl.uniform1f(u.rad,r);blit(vel.wr);vel.swap();gl.uniform1i(u.uT,dye.r.at(0));gl.uniform3f(u.col,c[0],c[1],c[2]);blit(dye.wr);dye.swap()}
+ function step(dt){gl.disable(gl.BLEND);let u=use('curl');gl.uniform2f(u.tx,vel.tx,vel.ty);gl.uniform1i(u.uV,vel.r.at(0));blit(cu);
+  u=use('vort');gl.uniform2f(u.tx,vel.tx,vel.ty);gl.uniform1i(u.uV,vel.r.at(0));gl.uniform1i(u.uC,cu.at(1));gl.uniform1f(u.cu,P.CURL);gl.uniform1f(u.dt,dt);blit(vel.wr);vel.swap();
+  u=use('div');gl.uniform2f(u.tx,vel.tx,vel.ty);gl.uniform1i(u.uV,vel.r.at(0));blit(dv);
+  u=use('clear');gl.uniform1i(u.uT,pr.r.at(0));gl.uniform1f(u.val,P.PR);blit(pr.wr);pr.swap();
+  u=use('pres');gl.uniform2f(u.tx,vel.tx,vel.ty);gl.uniform1i(u.uD,dv.at(0));for(let i=0;i<P.IT;i++){gl.uniform1i(u.uP,pr.r.at(1));blit(pr.wr);pr.swap()}
+  u=use('grad');gl.uniform2f(u.tx,vel.tx,vel.ty);gl.uniform1i(u.uP,pr.r.at(0));gl.uniform1i(u.uV,vel.r.at(1));blit(vel.wr);vel.swap();
+  u=use('adv');gl.uniform2f(u.tx,vel.tx,vel.ty);if(!lin)gl.uniform2f(u.dtx,vel.tx,vel.ty);let vid=vel.r.at(0);gl.uniform1i(u.uV,vid);gl.uniform1i(u.uS,vid);gl.uniform1f(u.dt,dt);gl.uniform1f(u.dis,P.VD);blit(vel.wr);vel.swap();
+  if(!lin)gl.uniform2f(u.dtx,dye.tx,dye.ty);gl.uniform1i(u.uV,vel.r.at(0));gl.uniform1i(u.uS,dye.r.at(1));gl.uniform1f(u.dis,P.DD);blit(dye.wr);dye.swap()}
+ function render(){gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);const u=use('show');gl.uniform2f(u.tx,1/cv.width,1/cv.height);gl.uniform2f(u.dtx,dye.tx,dye.ty);gl.uniform1i(u.uT,dye.r.at(0));blit(null)}
+ return {splat,step,render,resize}}
+
+/* ================= scroll engine ================= */
+const ACTS=['launch','sky','performance','real','system','services','process','works','platforms','contact'].map(id=>({id,el:document.getElementById(id),top:0,h:0,pin:document.getElementById(id).classList.contains('pinned')}));
+const TEXTS=ACTS.map(a=>[...a.el.querySelectorAll('[data-t]')].filter(el=>el.closest('.act')===a.el).map(el=>{const [x,y]=el.dataset.t.split(',').map(Number);return {el,a:x,b:y,mode:el.dataset.mode||''}}));
+let H=innerHeight,W=innerWidth;
+function measure(){H=innerHeight;W=innerWidth;const y=scrollY;ACTS.forEach(a=>{const r=a.el.getBoundingClientRect();a.top=r.top+y;a.h=r.height})}
+const loc=(a,y)=>a.pin?clamp((y-a.top)/Math.max(1,a.h-H)):clamp((y+H*.5-a.top)/a.h);
+const cur=y=>{const m=y+H*.5;for(const a of ACTS)if(m>=a.top&&m<a.top+a.h)return a;return m<ACTS[0].top?ACTS[0]:ACTS[ACTS.length-1]};
+const ramp=(t,a,b,f=.035)=>Math.min(a<=0?1:clamp((t-a)/f),b>=1?1:clamp((b-t)/f));
+function applyTexts(i,t){for(const o of TEXTS[i]){const v=ramp(t,o.a,o.b);o.el.style.opacity=v.toFixed(3);o.el.style.visibility=v<.01?'hidden':'visible';if(o.mode==='blur')o.el.style.filter=`blur(${((1-v)*14).toFixed(1)}px)`;else o.el.style.transform=`translateY(${((1-v)*26).toFixed(1)}px)`;o.el.style.pointerEvents=v>.5?'':'none'}}
+
+/* ================= main loop ================= */
+const NAVMAP={launch:'visual',sky:'visual',performance:'performance',real:'why',system:'why',services:'service',process:'service',works:'works',platforms:'works',contact:'contact'};
+const S={rk:{x:0,y:-7,s:1,rz:0},ek:{x:0,y:-20,s:1},mk:{x:0,y:10,s:1},sky:0,neb:0,cl:0,stars:1,snapR:true,snapE:true,snapM:true};
+let GL=null,FL=null,started=false,countDone=false,lastT=performance.now(),mx=-1,my=-1,pmx=0,pmy=0,lastAuto=0,curId='';
+const countEl=$('#count');
+function stateFor(a,t,st){const Vh=st?st.Vh:6.3,Vw=st?st.Vw:11;const o={R:null,E:null,M:null,sky:0,neb:0,cl:0,stars:1,flame:0,blue:0,shake:0,plume:0};
+ switch(a.id){
+ case 'launch':{const base=-Vh-.8;let y=base;if(t>=.5){const k=(t-.5)/.34;y=base+k*k*(2*Vh+11)}o.R=t<.86?{x:MOB?Vw*.58:Vw*.04,y,s:MOB?.7:1,rz:0}:null;o.flame=t<.46?0:t<.5?(t-.46)/.04:1;o.shake=t>.46&&t<.64?.06*(1-(t-.46)/.18):0;o.plume=t>.46&&t<.72?1:0;o.cl=clamp((t-.8)/.12);o.stars=1;break}
+ case 'sky':{const k=clamp((t-.1)/.78);const x0=-Vw-3,y0=-Vh-3,x1=Vw+3,y1=Vh+3;o.R={x:lerp(x0,x1,k),y:lerp(y0,y1,k),s:.62,rz:-Math.atan2(x1-x0,y1-y0)};o.flame=1;o.blue=.7;o.cl=1-clamp(t/.22);o.sky=1-clamp((t-.8)/.2);o.neb=clamp((t-.8)/.2);o.stars=.12+.88*clamp((t-.76)/.24);break}
+ case 'performance':{o.R={x:MOB?Vw*.82:Vw*.5,y:lerp(-Vh-9,-Vh+.6,sm(clamp(t/.55))),s:MOB?.45:.85,rz:0};o.flame=1;o.blue=1;o.neb=1;break}
+ case 'real':{o.E={x:0,y:lerp(-Vh-8,-Vh-3.3,sm(clamp((t-.08)/.72))),s:1.65};o.neb=1-clamp(t/.3);break}
+ case 'system':{const k=sm(clamp(t/.22));const ex=MOB?0:Vw*.2,ey=lerp(-Vh-3.3,MOB?-Vh-1.2:.2,k);o.E={x:lerp(0,ex,k),y:ey,s:lerp(1.65,MOB?.9:1,k)};const ang=t*Math.PI*4+.6,r=MOB?3.6:5.6;o.R={x:o.E.x+Math.cos(ang)*r,y:ey+Math.sin(ang)*1.3,z:Math.sin(ang)*r*.9,s:.26,rz:Math.atan2(Math.cos(ang)*1.3,-Math.sin(ang)*r)-Math.PI/2};o.flame=.9;o.blue=1;break}
+ case 'services':{o.E={x:MOB?-Vw*.9:-Vw*.66,y:-.4,s:1.3};o.R={x:MOB?-Vw*.2:-Vw*.08,y:Vh*.5,s:MOB?.36:.48,rz:-1.12};o.flame=1;o.blue=1;break}
+ case 'process':{o.E={x:-Vw-9,y:-.4,s:1.3};const k=clamp((t-.06)/.86);o.R={x:lerp(-Vw-4,Vw+4,k),y:MOB?Vh*.55:Vh*.2,s:MOB?.38:.55,rz:-Math.PI/2};o.flame=1;o.blue=1;break}
+ case 'works':{o.M={x:Vw*.42,y:lerp(Vh+4,Vh*.42,sm(clamp(t/.3))),s:MOB?.55:1.05};break}
+ case 'platforms':{const mx_=Vw*.66,my_=-Vh*.4,ms=MOB?.7:1.2;o.M={x:mx_,y:my_,s:ms};const k=clamp((t-.06)/.84);o.R={x:lerp(-Vw-3,mx_-2.4*ms-1,k),y:lerp(-Vh-1.5,my_-.2,k),s:MOB?.32:.46,rz:-1.32};o.flame=1;o.blue=1;break}
+ case 'contact':{const g=$('#ground').getBoundingClientRect();const gy=g.top+g.height*.16;const gw=(.5-gy/H)*2*Vh;const land=clamp((H-a.el.getBoundingClientRect().top)/(H*.85));o.R={x:MOB?Vw*.62:0,y:lerp(gw+10,gw,sm(land)),s:MOB?.24:.42,rz:0};o.flame=land<.97?1-land*.5:0;o.blue=0;o.E=MOB?{x:-Vw*.72,y:Vh*.84,s:.07}:{x:-Vw*.74,y:Vh*.56,s:.14};o.M=MOB?{x:Vw*.74,y:Vh*.86,s:.17}:{x:Vw*.76,y:Vh*.6,s:.3};o.stars=1;break}
+ }
+ return o}
+function tick(now){const dt=Math.min(.033,(now-lastT)/1000);lastT=now;const y=scrollY;const a=cur(y),t=loc(a,y);
+ // texts in all pinned acts that are near the viewport
+ ACTS.forEach((ac,i)=>{if(TEXTS[i].length&&y+H>ac.top-H&&y<ac.top+ac.h+H)applyTexts(i,loc(ac,y))});
+ if(a.id==='launch'){const v=t;let txt='',word=false;if(v<.32)txt='3';else if(v<.38)txt='2';else if(v<.45)txt='1';else{txt='LIFTOFF';word=true}if(countEl.textContent!==txt)countEl.textContent=txt;countEl.classList.toggle('word',word)}
+ if(a.id==='performance'&&t>.1&&!countDone){countDone=true;$$('#stats b').forEach(b=>{const to=+b.dataset.to;const t0=performance.now();const run=n=>{const k=clamp((n-t0)/1200);b.firstChild.nodeValue=String(Math.round(to*sm(k)));if(k<1)requestAnimationFrame(run)};RM?b.firstChild.nodeValue=String(to):requestAnimationFrame(run)})}
+ // HUD
+ if(a.id!==curId){curId=a.id;const n=NAVMAP[a.id];$$('#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.n===n))}
+ const prog=clamp(y/Math.max(1,document.documentElement.scrollHeight-H));$('#rulerB').style.top=`${(prog*100).toFixed(1)}%`;$('#lDot').style.top=`${(prog*100).toFixed(1)}%`;const on=Math.round(prog*10);$$('#seg i').forEach((s,i)=>s.classList.toggle('on',i<on||(i===0)));
+ const o=stateFor(a,t,G);const fe=x=>1-Math.pow(1-x,dt*60);const k=fe(a.pin?.3:.07),kb=fe(.12);
+ S.sky=lerp(S.sky,o.sky,kb);S.neb=lerp(S.neb,o.neb,kb);S.cl=a.pin?o.cl:lerp(S.cl,o.cl,kb);S.stars=lerp(S.stars,o.stars,kb);
+ $('#bgSky').style.opacity=S.sky.toFixed(3);$('#bgNeb').style.opacity=S.neb.toFixed(3);const cl=$('#clouds');cl.style.opacity=S.cl.toFixed(3);cl.style.transform=`translateY(${((a.id==='launch'?1-t:-(a.id==='sky'?t:0))*30).toFixed(1)}vh) scale(${(1+S.cl*.15).toFixed(3)})`;
+ if(G){const g=G;g.stars.material.opacity=S.stars;g.stars.position.y=prog*30;
+  // rocket
+  if(o.R){if(S.snapR){S.rk={x:o.R.x,y:o.R.y,s:o.R.s,rz:o.R.rz,z:o.R.z||0};S.snapR=false}else{S.rk.x=lerp(S.rk.x,o.R.x,k);S.rk.y=lerp(S.rk.y,o.R.y,k);S.rk.s=lerp(S.rk.s,o.R.s,k);S.rk.rz=lerp(S.rk.rz,o.R.rz,k);S.rk.z=lerp(S.rk.z||0,o.R.z||0,k)}g.rocket.visible=true;const sh=o.shake&&!RM?o.shake:0;g.rocket.position.set(S.rk.x+(Math.random()-.5)*sh,S.rk.y+(Math.random()-.5)*sh*.5,S.rk.z||0);g.rocket.scale.setScalar(S.rk.s);g.rocket.rotation.z=S.rk.rz;g.inner.rotation.y=RM?0:Math.sin(now/2200)*.28}
+  else{g.rocket.visible=false;S.snapR=true}
+  S.flame=lerp(S.flame||0,o.flame,fe(.15));S.blue=lerp(S.blue||0,o.blue,fe(.08));g.flame.visible=S.flame>.02;const fl=S.flame*(RM?1:(.92+Math.random()*.16));g.flame.scale.set(1,fl,1);g.fo.material.uniforms.uT.value=now/1000;g.fi.material.uniforms.uT.value=now/1000;
+  g.fo.material.uniforms.uC1.value.setRGB(lerp(1,.75,S.blue),lerp(.85,.85,S.blue),lerp(.63,1,S.blue));g.fo.material.uniforms.uC2.value.setRGB(lerp(1,.22,S.blue),lerp(.35,.42,S.blue),lerp(.12,1,S.blue));g.glow.material.opacity=S.flame;g.glow.material.color.setRGB(lerp(1,.6,S.blue),lerp(.8,.75,S.blue),lerp(.65,1,S.blue));
+  // earth
+  if(o.E){const ke=a.pin?k:fe(.1);if(S.snapE){S.ek={...o.E};S.snapE=false}else{S.ek.x=lerp(S.ek.x,o.E.x,ke);S.ek.y=lerp(S.ek.y,o.E.y,ke);S.ek.s=lerp(S.ek.s,o.E.s,ke)}g.earth.visible=true;g.earth.position.set(S.ek.x,S.ek.y,0);g.earth.scale.setScalar(S.ek.s);g.eM.rotation.y+=RM?0:dt*.05;g.eC.rotation.y+=RM?0:dt*.065}else{g.earth.visible=false;S.snapE=true}
+  if(o.M){if(S.snapM){S.mk={...o.M};S.snapM=false}else{S.mk.x=lerp(S.mk.x,o.M.x,k);S.mk.y=lerp(S.mk.y,o.M.y,k);S.mk.s=lerp(S.mk.s,o.M.s,k)}g.moon.visible=true;g.moon.position.set(S.mk.x,S.mk.y,-2);g.moon.scale.setScalar(S.mk.s);g.moon.rotation.y+=RM?0:dt*.03}else{g.moon.visible=false;S.snapM=true}
+  g.R.render(g.scene,g.cam);
+  // smoke plume from the engine during liftoff
+  if(FL&&o.plume&&g.rocket.visible){const v=new THREE.Vector3(0,-.2,0);g.rocket.localToWorld(v);v.project(g.cam);const sx=v.x*.5+.5,sy=v.y*.5+.5;if(sy>-.1){FL.splat(sx+(Math.random()-.5)*.03,Math.max(.01,sy),(Math.random()-.5)*1200,-500-Math.random()*500,[.07,.07,.075])}}
+ }
+ if(FL){if(mx>=0){const dx=mx-pmx,dy=my-pmy;if(Math.abs(dx)+Math.abs(dy)>0){FL.splat(mx,my,dx*P_F,dy*P_F,[.07,.07,.075]);pmx=mx;pmy=my}}
+  if(now-lastAuto>3400){lastAuto=now;const ax=.2+Math.random()*.6,ay=.25+Math.random()*.5,an=Math.random()*6.28;FL.splat(ax,ay,Math.cos(an)*700,Math.sin(an)*700,[.035,.035,.038])}
+  FL.step(dt);FL.render()}
+ // cursor ring
+ if(ringOn){rx=lerp(rx,crx,.22);ry=lerp(ry,cry,.22);ring.style.transform=`translate(${rx.toFixed(1)}px,${ry.toFixed(1)}px)`}
+ if(!document.hidden)requestAnimationFrame(tick);else paused=true}
+const P_F=5200;let paused=false;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&paused){paused=false;lastT=performance.now();requestAnimationFrame(tick)}});
+
+/* ================= pointer ================= */
+const ring=$('#ring');let ringOn=matchMedia('(pointer:fine)').matches,rx=-100,ry=-100,crx=-100,cry=-100;
+addEventListener('pointermove',e=>{const x=e.clientX/innerWidth,y=1-e.clientY/innerHeight;if(mx<0){pmx=x;pmy=y}mx=x;my=y;crx=e.clientX;cry=e.clientY},{passive:true});
+document.addEventListener('pointerover',e=>{if(ringOn)ring.classList.toggle('big',!!e.target.closest('a,button,label,.svc'))});
+
+/* ================= navigation ================= */
+function go(id,frac){const a=ACTS.find(x=>x.id===id);if(!a)return;measure();let top=a.top;if(frac!=null&&a.pin)top=a.top+(a.h-H)*frac;window.scrollTo({top,behavior:RM?'auto':'smooth'})}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();closeAll();go(g.dataset.go)}
+ const c=e.target.closest('[data-open-contact]');if(c){e.preventDefault();openContact()}
+ const sv=e.target.closest('[data-svc]');if(sv)openSvc(+sv.dataset.svc);
+ if(e.target.closest('[data-close]'))closeAll();
+ if(e.target.classList&&e.target.classList.contains('ovl'))closeAll()});
+$('#startBtn').addEventListener('click',()=>go('launch',.47));
+$('#menuBtn').addEventListener('click',()=>{const m=$('#menu');if(m.classList.contains('open'))closeAll();else openOvl(m)});
+
+/* ================= overlays ================= */
+let lastFocus=null;
+function openOvl(el){closeAll(true);lastFocus=document.activeElement;el.classList.add('open');document.documentElement.style.overflow='hidden';if(el.id==='menu')$('#menuBtn').setAttribute('aria-expanded','true');setTimeout(()=>{const f=el.querySelector('input,button.x,a,button');f&&f.focus()},60)}
+function closeAll(silent){let was=false;$$('.ovl.open').forEach(o=>{o.classList.remove('open');was=true});document.documentElement.style.overflow='';$('#menuBtn').setAttribute('aria-expanded','false');if(was&&!silent&&lastFocus&&lastFocus.focus)lastFocus.focus()}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(e.key==='Tab'){const o=$('.ovl.open');if(!o)return;const f=[...o.querySelectorAll('a,button,input,select,textarea')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+function openSvc(i){const s=SERVICES[i];$('#svcVis').innerHTML=mock(SVC_MOCK[i]);$('#svcNum').textContent=`SERVICE ${String(i+1).padStart(2,'0')} / ${String(SERVICES.length).padStart(2,'0')}`;$('#svcTitle').textContent=s.k;$('#svcTag').textContent=s.t;$('#svcDesc').textContent=s.d;$('#svcGet').innerHTML=s.get.map(g=>`<li>${esc(g)}</li>`).join('');$('#svcTags').innerHTML=s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('');$('#svcCta').onclick=()=>openContact(s.k);openOvl($('#svcModal'))}
+function openContact(pre){const f=$('#ctForm');f.hidden=false;$('#ctDone').hidden=true;$('#ctErr').textContent='';$$('#ctChips input').forEach(c=>c.checked=pre?c.value===pre:c.checked);fillUtm();openOvl($('#contactModal'))}
+function fillUtm(){const keys=['utm_source','utm_medium','utm_campaign','utm_content','gclid','fbclid'];let st={};try{st=JSON.parse(sessionStorage.getItem('tb_src')||'{}')}catch(e){}const q=new URLSearchParams(location.search);keys.forEach(k=>{if(q.get(k))st[k]=q.get(k)});if(!st.landing)st.landing=location.pathname;try{sessionStorage.setItem('tb_src',JSON.stringify(st))}catch(e){}keys.concat(['landing']).forEach(k=>{const i=document.querySelector(`#ctForm [name="${k}"]`);if(i)i.value=st[k]||''})}
+fillUtm();
+$('#ctForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,fd=new FormData(f),err=$('#ctErr');
+ const name=(fd.get('name')||'').trim(),phone=(fd.get('phone')||'').trim(),email=(fd.get('email')||'').trim();
+ if(!name){err.textContent='Please add your name.';f.elements.name.focus();return}
+ if(phone.replace(/\D/g,'').length<8){err.textContent='Please add a phone or WhatsApp number we can reach.';f.elements.phone.focus();return}
+ if(email&&!/^\S+@\S+\.\S+$/.test(email)){err.textContent='That email address looks incomplete.';f.elements.email.focus();return}
+ if(!f.elements.consent.checked){err.textContent='Please tick the box so we can contact you.';f.elements.consent.focus();return}
+ const data=Object.fromEntries(fd.entries());data.services=fd.getAll('services');data.created=new Date().toISOString();
+ if(CONFIG.leadEndpoint){try{if(CONFIG.leadSecret)data.secret=CONFIG.leadSecret;await fetch(CONFIG.leadEndpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})}catch(x){}}
+ f.hidden=true;$('#ctDone').hidden=false;
+ const msg=`Hi ${CONFIG.brand}, I'm ${name}${data.business?' from '+data.business:''}. I'm interested in ${data.services.length?data.services.join(', '):'a project'}. ${data.message||''}`.trim();
+ $('#ctWa').innerHTML=CONFIG.whatsapp?`Want a faster reply? <a href="https://wa.me/${esc(CONFIG.whatsapp)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send this on WhatsApp</a>.`:'';
+ const d=$('#ctDone').querySelector('h3');d&&d.focus&&d.setAttribute('tabindex','-1');d&&d.focus()});
+
+/* ================= services accordion: active row follows scroll ================= */
+const rows=$$('.svc');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){rows.forEach(r=>r.classList.toggle('on',r===en.target))}})},{rootMargin:'-46% 0px -46% 0px'});rows.forEach(r=>io.observe(r))}
+rows.forEach(r=>r.addEventListener('pointerenter',()=>rows.forEach(x=>x.classList.toggle('on',x===r))));
+if(rows[0])rows[0].classList.add('on');
+const rio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rio.unobserve(en.target)}}),{rootMargin:'0px 0px -10% 0px'}):null;
+$$('.reveal').forEach(el=>rio?rio.observe(el):el.classList.add('in'));
+
+/* ================= backgrounds ================= */
+function cloudBg(){const c=noiseCanvas(256,256,(u,v,d,i)=>{const n=fbm(u*5,v*5,.5,5),m=fbm(u*13+4,v*13,.2,3);const a=clamp((n-.38)/.4);const s=200+a*55;d[i]=s-6+m*10;d[i+1]=s-2+m*8;d[i+2]=Math.min(255,s+10);d[i+3]=255});$('#clouds').style.backgroundImage=`radial-gradient(ellipse 60% 40% at 50% 50%,rgba(255,255,255,.65),transparent 70%),url(${c.toDataURL('image/jpeg',.85)})`}
+function groundBg(){const c=noiseCanvas(512,256,(u,v,d,i)=>{const p=Math.pow(v,1.6)*10+.4;const n=fbm(u*26/p*2,v*16,.3,5),m=fbm(u*120/p,v*60,.8,2);const s=.6+n*.6+m*.18;d[i]=150*s;d[i+1]=78*s;d[i+2]=42*s;d[i+3]=255});$('#ground').style.backgroundImage=`linear-gradient(180deg,rgba(214,150,110,.55),rgba(214,150,110,0) 18%),url(${c.toDataURL('image/jpeg',.85)})`}
+
+/* ================= boot ================= */
+const ldNum=$('#ldNum'),ldBar=$('#ldBar'),ldMsg=$('#ldMsg');let shown=0,target=0;
+const ldTick=()=>{shown+=(target-shown)*.12;const v=Math.min(100,Math.round(shown*100));ldNum.textContent=String(v).padStart(3,'0');ldBar.style.width=v+'%';if(!started)requestAnimationFrame(ldTick)};requestAnimationFrame(ldTick);
+const onP=(p,m)=>{target=Math.max(target,p);if(m&&ldMsg.textContent!==m)ldMsg.textContent=m};
+async function boot(){measure();cloudBg();groundBg();onP(.03);
+ try{G=await initScene(onP)}catch(e){console.warn(e);G=null}
+ if(!G){$('#stage').style.display='none'}
+ if(!RM){try{FL=initFluid($('#fluid'))}catch(e){FL=null}}if(!FL)$('#fluid').style.display='none';
+ onP(1,'Ready for launch');await new Promise(r=>setTimeout(r,650));
+ started=true;ldNum.textContent='100';ldBar.style.width='100%';$('#loader').classList.add('done');document.body.classList.add('lit');
+ measure();if(FL){for(let i=0;i<5;i++){const an=i/5*6.28;FL.splat(.5+Math.cos(an)*.05,.42+Math.sin(an)*.05,Math.cos(an)*1500,Math.sin(an)*1500,[.09,.09,.095])}}
+ lastT=performance.now();requestAnimationFrame(tick)}
+addEventListener('resize',()=>{measure();if(G)G.size();if(FL)FL.resize()});
+addEventListener('load',measure);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+boot();
+}
+</script>
+</body>
+</html>
