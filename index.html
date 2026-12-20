@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- security:start -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OdrNRMxr2Zzdm6NdHE8gG+wz9y/ySSeVSChWmlZt1/8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/osgBJJz40fZhEwdEjbfBbQsVNDpdmzqkElmYJ3Usfc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- security:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -103,6 +103,7 @@ header.top{position:fixed;inset:0 0 auto 0;z-index:12;height:76px;display:flex;a
 .status{position:fixed;left:32px;top:100px;z-index:12;font-size:10px;color:rgba(255,255,255,.8);pointer-events:none}
 .seg{display:flex;gap:2px;margin-top:4px}.seg i{display:block;width:6px;height:5px;background:rgba(255,255,255,.18)}.seg i.on{background:#fff}
 .tright{margin-left:auto;display:flex;align-items:center;gap:10px}
+[hidden]{display:none!important}
 .pill{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(10,10,12,.55);backdrop-filter:blur(10px);font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .pill.w{background:#F2F2F0;color:#0A0A0B;border-color:#F2F2F0}
 .plus{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,10,12,.55);backdrop-filter:blur(10px);font-size:22px;line-height:1;cursor:pointer;color:var(--ink);transition:transform .3s}
@@ -355,7 +356,7 @@ main{position:relative;z-index:4}
 <div class="ft-info">
 <div><a class="logo" href="#launch" data-go="launch"><span><small>THE</small> TRANSCENDENCE</span></a>
 <dl id="ftDl"></dl></div>
-<nav class="ft-links" aria-label="Footer"><a href="#services" data-go="services">Services</a><a href="#process" data-go="process">Process</a><a href="#works" data-go="works">Work</a><a href="#platforms" data-go="platforms">Tools</a><a href="#contact" data-open-contact>Contact</a></nav>
+<nav class="ft-links" aria-label="Footer"><a href="#services" data-go="services">Services</a><a href="crm/">CRM</a><a href="#process" data-go="process">Process</a><a href="#works" data-go="works">Work</a><a href="#platforms" data-go="platforms">Tools</a><a href="#contact" data-open-contact>Contact</a></nav>
 <div class="copy"><span>© 2026 The Transcendence. All rights reserved.</span><span>Space photo: <a href="https://www.vecteezy.com/free-photos" rel="noopener" target="_blank">Vecteezy</a></span></div>
 </div>
 </footer>
@@ -400,7 +401,7 @@ select.fi option{background:#111}
 .mlinks a:hover{color:var(--pink)}
 @media(max-width:640px){.fgrid,.mlinks{grid-template-columns:minmax(0,1fr)}.pb{padding:22px 20px 26px}.pv{height:200px}}
 </style>
-<div class="ovl" id="svcModal" role="dialog" aria-modal="true" aria-labelledby="svcTitle"><div class="panel"><button class="x" data-close aria-label="Close">×</button><div class="pv" id="svcVis"></div><div class="pb"><div class="mono note" id="svcNum"></div><h3 id="svcTitle"></h3><p class="tl" id="svcTag"></p><p id="svcDesc"></p><ul class="g" id="svcGet"></ul><div class="tg" id="svcTags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:18px"></div><div style="margin-top:24px"><button class="pill w" id="svcCta">Start this project →</button></div></div></div></div>
+<div class="ovl" id="svcModal" role="dialog" aria-modal="true" aria-labelledby="svcTitle"><div class="panel"><button class="x" data-close aria-label="Close">×</button><div class="pv" id="svcVis"></div><div class="pb"><div class="mono note" id="svcNum"></div><h3 id="svcTitle"></h3><p class="tl" id="svcTag"></p><p id="svcDesc"></p><ul class="g" id="svcGet"></ul><div class="tg" id="svcTags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:18px"></div><div style="margin-top:24px"><button class="pill w" id="svcCta">Start this project →</button> <a class="pill" id="svcDemo" href="crm/" hidden>Try the live demo</a></div></div></div></div>
 
 <div class="ovl" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="ctTitle"><div class="panel"><button class="x" data-close aria-label="Close">×</button><div class="pb" style="padding-top:34px">
 <div class="mono note">PROJECT ENQUIRY</div><h3 id="ctTitle">Start a project</h3><p>Tell us a little about your business. We reply with ideas, not a sales script.</p>
@@ -463,7 +464,7 @@ const CONFIG={
 /* ================= content ================= */
 const SERVICES=[
  {k:'Websites',t:'Websites that turn visitors into enquiries.',d:'We plan, design and build fast, mobile-first websites with clear menus, strong content and enquiry forms that drop every lead straight into your dashboard.',tags:['Design','Development','CMS','Hosting'],get:['Site map, wireframes and design','Mobile-first build with a CMS you can edit','Enquiry and booking forms with lead tracking','Domain, hosting, SSL and monthly maintenance']},
- {k:'CRM',t:'Every lead and customer in one simple place.',d:'A customised CRM built around how your business works, so no enquiry gets lost and you always know who to call next.',tags:['Real estate','Clinics','Cafes & restaurants','Gyms & salons','Home services','Retail'],get:['Stages and fields made for your type of business','Good leads in green, wrong ones in red, at one tap','Bookings, jobs, quotes and payments tracked together','WhatsApp follow-up straight from each lead']},
+ {k:'CRM',demo:'crm/',t:'Every lead and customer in one simple place.',d:'A customised CRM built around how your business works, so no enquiry gets lost and you always know who to call next.',tags:['Real estate','Clinics','Cafes & restaurants','Gyms & salons','Home services','Retail'],get:['Stages and fields made for your type of business','Good leads in green, wrong ones in red, at one tap','Bookings, jobs, quotes and payments tracked together','WhatsApp follow-up straight from each lead']},
  {k:'3D Experiences',t:'Brands that move.',d:'Immersive 3D and scroll-story websites, product spins and launch pages that make people stop scrolling and start exploring.',tags:['Three.js','WebGL','Motion','Spline'],get:['Interactive 3D hero scenes','Scroll-driven storytelling pages','3D product viewers','Tuned to run smoothly on phones']},
  {k:'Performance Ads',t:'Google and Meta ads that earn their budget.',d:'Search, Performance Max, Facebook and Instagram campaigns, set up with proper tracking and tuned every week against your cost per lead.',tags:['Google Ads','Meta Ads','Retargeting','Tracking'],get:['Campaign structure and audience research','Ad copy, creatives and landing pages','Conversion tracking on every enquiry','Weekly optimisation and budget pacing']},
  {k:'SEO & Local',t:'Be found when customers search.',d:'On-page SEO, helpful content and Google Business Profile care, so you show up in search results and on the map when it matters.',tags:['SEO','Business Profile','Search Console','Reviews'],get:['Technical and on-page SEO','Keyword and content plan','Google Business Profile posts and updates','Review replies and local listings']},
@@ -487,7 +488,7 @@ const WORKS=[
 ];
 const TOOLS1=['Google Ads','Meta Ads Manager','Instagram','Google Business Profile','WhatsApp Business','YouTube'];
 const TOOLS2=['Google Analytics 4','Search Console','Next.js','Three.js','Shopify','WordPress'];
-const MENU=[['launch','Launch'],['performance','What you get'],['system','Why us'],['services','Services'],['process','Process'],['works','Work'],['platforms','Tools'],['contact','Contact']];
+const MENU=[['launch','Launch'],['performance','What you get'],['system','Why us'],['services','Services'],['crm/','CRM demo'],['process','Process'],['works','Work'],['platforms','Tools'],['contact','Contact']];
 
 /* ================= helpers ================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -517,13 +518,13 @@ function workVis(w,i){if(w.img)return `<div class="wk"><img src="${esc(w.img)}" 
 /* ================= render content ================= */
 $('#stats').innerHTML=STATS.map(([n,h,p],i)=>`<div class="stat" style="transition-delay:${i*.08}s"><b data-to="${n}">0</b><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('');
 $('#feats').innerHTML=FEATS.map(f=>`<div class="feat"><div class="ftx reveal"><div class="mono k">${f.k}</div><h3 class="shadow">${esc(f.h)}</h3><p class="shadow">${esc(f.p)}</p><ul>${f.tags.map(t=>`<li class="tag">${esc(t)}</li>`).join('')}</ul></div><div class="reveal"><div class="win"><div class="wbar"><i></i><i></i><i></i><span>thetranscendence.com/${f.mock==='3d'?'experience':f.mock==='dash'?'dashboard':'jarvis'}</span></div><div style="position:relative;aspect-ratio:16/10">${mock(f.mock)}</div></div><div class="cap">Illustrative screens.</div></div></div>`).join('');
-$('#svcList').innerHTML=SERVICES.map((s,i)=>`<article class="svc" data-svc="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(s.k)}</h3><div class="d"><b>${esc(s.t)}</b>${esc(s.d)}<div class="tg">${s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><button class="more" data-svc="${i}" aria-haspopup="dialog">VIEW DETAILS →</button></div></article>`).join('');
+$('#svcList').innerHTML=SERVICES.map((s,i)=>`<article class="svc" data-svc="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(s.k)}</h3><div class="d"><b>${esc(s.t)}</b>${esc(s.d)}<div class="tg">${s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><button class="more" data-svc="${i}" aria-haspopup="dialog">VIEW DETAILS →</button>${s.demo?` <a class="more" style="text-decoration:none;background:var(--pink);border-color:var(--pink);color:#120309;opacity:1" href="${s.demo}">TRY LIVE DEMO →</a>`:''}</div></article>`).join('');
 $('#steps').innerHTML=STEPS.map(([h,p],i)=>`<div class="step reveal" style="transition-delay:${i*.1}s"><div class="mono">STEP ${String(i+1).padStart(2,'0')}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
 $('#worksList').innerHTML=WORKS.map((w,i)=>{const win=`<div class="win"><div class="wbar"><i></i><i></i><i></i><span>${esc(w.bar||w.n.toLowerCase().replace(/\s+/g,'')+'.concept')}</span></div>${workVis(w,i)}</div>`;return `<article class="work reveal">${w.url?`<a class="wlink" href="${esc(w.url)}" tabindex="-1" aria-hidden="true">${win}</a>`:win}<h3 class="shadow">${esc(w.n)}</h3><div class="note" style="margin-top:6px">Concept · ${esc(w.m)}</div><div class="meta">${w.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>${w.url?`<a class="pill w go" href="${esc(w.url)}">Open concept site →</a>`:''}</article>`}).join('');
 const mq=(arr)=>{const one=`<div>${arr.map((t,i)=>`<span class="${i%2?'':'f'}">${esc(t)}</span>`).join('')}</div>`;return one+one.replace('<div>','<div aria-hidden="true">')};
 $('#mq1').innerHTML=mq(TOOLS1);$('#mq2').innerHTML=mq(TOOLS2);
 $('#ctChips').innerHTML=SERVICES.map((s,i)=>`<label><input type="checkbox" name="services" value="${esc(s.k)}"><span>${esc(s.k)}</span></label>`).join('');
-$('#mlinks').innerHTML=MENU.map(([id,l],i)=>`<li><a href="#${id}" data-go="${id}"><span>${String(i+1).padStart(2,'0')}</span>${esc(l)}</a></li>`).join('');
+$('#mlinks').innerHTML=MENU.map(([id,l],i)=>`<li><a ${id.endsWith('/')?`href="${id}"`:`href="#${id}" data-go="${id}"`}><span>${String(i+1).padStart(2,'0')}</span>${esc(l)}</a></li>`).join('');
 $('#ftDl').innerHTML=[['Company',CONFIG.brand+(CONFIG.subCompany?' · '+CONFIG.subCompany:'')],['Email',CONFIG.email],['Phone',CONFIG.phone],['Based in',CONFIG.city],['Services','Websites, CRM, 3D, ads, SEO, content, WhatsApp, reports']].filter(([a,b])=>b).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
 $('#ruler').innerHTML=Array.from({length:26},()=>'<i></i>').join('')+'<b id="rulerB"></b>';
 $('#seg').innerHTML=Array.from({length:10},()=>'<i></i>').join('');
@@ -772,9 +773,10 @@ document.addEventListener('pointerover',e=>{if(ringOn)ring.classList.toggle('big
 function go(id,frac){const a=ACTS.find(x=>x.id===id);if(!a)return;measure();let top=a.top;if(frac!=null&&a.pin)top=a.top+(a.h-H)*frac;window.scrollTo({top,behavior:RM?'auto':'smooth'})}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();closeAll();go(g.dataset.go)}
  const c=e.target.closest('[data-open-contact]');if(c){e.preventDefault();openContact()}
- const sv=e.target.closest('[data-svc]');if(sv)openSvc(+sv.dataset.svc);
+ const sv=e.target.closest('[data-svc]');if(sv&&!e.target.closest('a[href]'))openSvc(+sv.dataset.svc);
  if(e.target.closest('[data-close]'))closeAll();
  if(e.target.classList&&e.target.classList.contains('ovl'))closeAll()});
+if(location.hash==='#start-crm'){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>openContact('CRM'),0)}
 $('#startBtn').addEventListener('click',()=>go('launch',.47));
 $('#menuBtn').addEventListener('click',()=>{const m=$('#menu');if(m.classList.contains('open'))closeAll();else openOvl(m)});
 
@@ -783,7 +785,7 @@ let lastFocus=null;
 function openOvl(el){closeAll(true);lastFocus=document.activeElement;el.classList.add('open');document.documentElement.style.overflow='hidden';if(el.id==='menu')$('#menuBtn').setAttribute('aria-expanded','true');setTimeout(()=>{const f=el.querySelector('input,button.x,a,button');f&&f.focus()},60)}
 function closeAll(silent){let was=false;$$('.ovl.open').forEach(o=>{o.classList.remove('open');was=true});document.documentElement.style.overflow='';$('#menuBtn').setAttribute('aria-expanded','false');if(was&&!silent&&lastFocus&&lastFocus.focus)lastFocus.focus()}
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(e.key==='Tab'){const o=$('.ovl.open');if(!o)return;const f=[...o.querySelectorAll('a,button,input,select,textarea')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
-function openSvc(i){const s=SERVICES[i];$('#svcVis').innerHTML=mock(SVC_MOCK[i]);$('#svcNum').textContent=`SERVICE ${String(i+1).padStart(2,'0')} / ${String(SERVICES.length).padStart(2,'0')}`;$('#svcTitle').textContent=s.k;$('#svcTag').textContent=s.t;$('#svcDesc').textContent=s.d;$('#svcGet').innerHTML=s.get.map(g=>`<li>${esc(g)}</li>`).join('');$('#svcTags').innerHTML=s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('');$('#svcCta').onclick=()=>openContact(s.k);openOvl($('#svcModal'))}
+function openSvc(i){const s=SERVICES[i];$('#svcVis').innerHTML=mock(SVC_MOCK[i]);$('#svcNum').textContent=`SERVICE ${String(i+1).padStart(2,'0')} / ${String(SERVICES.length).padStart(2,'0')}`;$('#svcTitle').textContent=s.k;$('#svcTag').textContent=s.t;$('#svcDesc').textContent=s.d;$('#svcGet').innerHTML=s.get.map(g=>`<li>${esc(g)}</li>`).join('');$('#svcTags').innerHTML=s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('');$('#svcDemo').hidden=!s.demo;if(s.demo)$('#svcDemo').href=s.demo;$('#svcCta').onclick=()=>openContact(s.k);openOvl($('#svcModal'))}
 function openContact(pre){const f=$('#ctForm');f.hidden=false;$('#ctDone').hidden=true;$('#ctErr').textContent='';$$('#ctChips input').forEach(c=>c.checked=pre?c.value===pre:c.checked);fillUtm();openOvl($('#contactModal'))}
 function fillUtm(){const keys=['utm_source','utm_medium','utm_campaign','utm_content','gclid','fbclid'];let st={};try{st=JSON.parse(sessionStorage.getItem('tb_src')||'{}')}catch(e){}const q=new URLSearchParams(location.search);keys.forEach(k=>{if(q.get(k))st[k]=q.get(k).slice(0,200)});if(!st.landing)st.landing=location.pathname;try{sessionStorage.setItem('tb_src',JSON.stringify(st))}catch(e){}keys.concat(['landing']).forEach(k=>{const i=document.querySelector(`#ctForm [name="${k}"]`);if(i)i.value=st[k]||''})}
 /* country codes: ISO + calling code + name */
