@@ -1,12 +1,12 @@
 /* Prices, plans and business guide. Used by the CRM page here and copied into the OS. Change prices in `p`. */
 const KIT={
- show:false, /* true = show price numbers and the discount on the website */
- offer:0, /* % off the first month for a new customer */
+ show:true, /* true = show price numbers and the discount on the website */
+ offer:50, /* % off the first month for a new customer */
  cur:{INR:['en-IN',80],USD:['en-US',1],GBP:['en-GB',.8],EUR:['en-IE',.9],AED:['en-AE',3.7]}, /* number style, size of demo amounts */
  plans:[
-  {id:'starter',name:'Starter',p:{},line:'For one person who wants no lead forgotten.'},
-  {id:'plus',name:'Plus',p:{},line:'For a team that talks to customers on WhatsApp.',top:1},
-  {id:'pro',name:'Pro',p:{},line:'For a business that also runs Meta ads.'}],
+  {id:'starter',name:'Starter',p:{INR:2800,USD:200,GBP:170,EUR:185,AED:750},line:'For one person who wants no lead forgotten.'},
+  {id:'plus',name:'Plus',p:{INR:5600,USD:400,GBP:340,EUR:375,AED:1500},line:'For a team that talks to customers on WhatsApp.',top:1},
+  {id:'pro',name:'Pro',p:{INR:11200,USD:680,GBP:580,EUR:650,AED:2550},line:'For a business that also runs Meta ads.'}],
  feats:[ /* label, Starter, Plus, Pro */
   ['Ready-made CRM for your business',1,1,1],['Leads board, green and red marking',1,1,1],['Follow-up dates and history',1,1,1],['Bookings, jobs or orders section',1,1,1],['Leads from your website form',1,1,1],
   ['Team members','1','5','15'],['Themes','10 plain','All 32','All 32'],['Changes to stages and fields','At set-up','Every month','Any time'],
