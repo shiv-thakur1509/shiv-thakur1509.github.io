@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- security:start -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/osgBJJz40fZhEwdEjbfBbQsVNDpdmzqkElmYJ3Usfc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TyiJjWm0Ayc219hBRaxqSbQvJFQtqrSDlsKvWNr46DU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- security:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -776,7 +776,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
  const sv=e.target.closest('[data-svc]');if(sv&&!e.target.closest('a[href]'))openSvc(+sv.dataset.svc);
  if(e.target.closest('[data-close]'))closeAll();
  if(e.target.classList&&e.target.classList.contains('ovl'))closeAll()});
-if(location.hash==='#start-crm'){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>openContact('CRM'),0)}
+if(location.hash==='#start-crm'){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{openContact('CRM');try{const x=JSON.parse(sessionStorage.getItem('tt_crm')||'null');if(x){const m=document.querySelector('#ctForm [name=message]');if(m&&!m.value)m.value=String(x.msg||'').slice(0,400);if(x.country&&!$('#ctTel').value)ccSet(x.country)}}catch(e){}},0)}
 $('#startBtn').addEventListener('click',()=>go('launch',.47));
 $('#menuBtn').addEventListener('click',()=>{const m=$('#menu');if(m.classList.contains('open'))closeAll();else openOvl(m)});
 
