@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- security:start -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HsMOxzBSKRJ78MiZG/Nam3hSvEBhwHwMcVp3ylO1VHU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CtxlkfEEP9owyqqXvQBNdkOu+KpYhpIjLdOzY4rG/DM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- security:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -337,9 +337,9 @@ main{position:relative;z-index:4}
 .ft-top h2{font-size:clamp(34px,5.6vw,92px)}
 .ft-top p{color:#d6d6d9;margin:16px 0 0}
 .ft-cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 150px;margin-top:28px}
-.ground{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:1;background-color:#7a3e22;background-size:cover}
-.ground::before{content:"";position:absolute;left:0;right:0;top:-60px;height:120px;background:linear-gradient(180deg,transparent,rgba(196,120,80,.35) 50%,transparent)}
-.ground::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(20,8,4,.55) 70%,rgba(10,4,2,.85) 100%)}
+.ground{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:1;background-color:#5e0f22;background-size:cover}
+.ground::before{content:"";position:absolute;left:0;right:0;top:-60px;height:120px;background:linear-gradient(180deg,transparent,rgba(168,30,66,.42) 50%,transparent)}
+.ground::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(22,3,9,.55) 70%,rgba(10,1,4,.86) 100%)}
 .ft-info{position:relative;z-index:3;margin-top:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;padding:0 5.5vw 96px}
 .ft-info .logo{font-size:17px}
 .ft-info dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 18px;margin:20px 0 0;font-size:13px}
@@ -716,7 +716,7 @@ function stateFor(a,t,st){const Vh=st?st.Vh:6.3,Vw=st?st.Vw:11;const o={R:null,E
  case 'process':{o.E={x:-Vw-9,y:-.4,s:1.3};const k=clamp((t-.06)/.86);o.R={x:lerp(-Vw-4,Vw+4,k),y:MOB?Vh*.55:Vh*.2,s:MOB?.38:.55,rz:-Math.PI/2};o.flame=1;o.blue=1;break}
  case 'works':{o.M={x:Vw*.42,y:lerp(Vh+4,Vh*.42,sm(clamp(t/.3))),s:MOB?.55:1.05};break}
  case 'platforms':{const mx_=Vw*.66,my_=-Vh*.4,ms=MOB?.7:1.2;o.M={x:mx_,y:my_,s:ms};const k=clamp((t-.06)/.84);o.R={x:lerp(-Vw-3,mx_-2.4*ms-1,k),y:lerp(-Vh-1.5,my_-.2,k),s:MOB?.32:.46,rz:-1.32};o.flame=1;o.blue=1;break}
- case 'contact':{const g=$('#ground').getBoundingClientRect();const gy=g.top+g.height*.16;const gw=(.5-gy/H)*2*Vh;const land=clamp((H-a.el.getBoundingClientRect().top)/(H*.85));o.R={x:MOB?Vw*.62:0,y:lerp(gw+10,gw,sm(land)),s:MOB?.24:.42,rz:0};o.flame=land<.97?1-land*.5:0;o.blue=0;o.E=MOB?{x:-Vw*.72,y:Vh*.84,s:.07}:{x:-Vw*.74,y:Vh*.56,s:.14};o.M=MOB?{x:Vw*.74,y:Vh*.86,s:.17}:{x:Vw*.76,y:Vh*.6,s:.3};o.stars=1;break}
+ case 'contact':{const g=$('#ground').getBoundingClientRect();const gy=g.top+g.height*.16;const gw=(.5-gy/H)*2*Vh;const land=clamp((H-a.el.getBoundingClientRect().top)/(H*.85));o.R={x:MOB?Vw*.62:0,y:lerp(gw+10,gw,sm(land)),s:MOB?.24:.31,rz:0};o.flame=land<.97?1-land*.5:0;o.blue=0;o.E=MOB?{x:-Vw*.72,y:Vh*.84,s:.07}:{x:-Vw*.74,y:Vh*.56,s:.14};o.M=MOB?{x:Vw*.74,y:Vh*.86,s:.17}:{x:Vw*.76,y:Vh*.6,s:.3};o.stars=1;break}
  }
  return o}
 function tick(now){const dt=Math.min(.033,(now-lastT)/1000);lastT=now;const y=scrollY;const a=cur(y),t=loc(a,y);
@@ -812,7 +812,7 @@ function cloudBg(){ // soft lights that drift in front of the rocket
  const c=$('#clFront'),x=c.getContext('2d'),w=c.width=MOB?500:1300,h=c.height=MOB?1000:1400;for(let i=0;i<(MOB?40:120);i++){const X=hash3(i,1,77)*w,Y=hash3(i,2,77)*h,q=hash3(i,3,77),L=1.2+q*q*(MOB?5:4.5),k=['255,255,255','90,180,255','255,130,220','190,160,255'][i%4],a=.25+hash3(i,4,77)*.65,g=x.createRadialGradient(X,Y,0,X,Y,L);g.addColorStop(0,`rgba(${k},${a})`);g.addColorStop(.6,`rgba(${k},${a*.75})`);g.addColorStop(1,`rgba(${k},0)`);x.fillStyle=g;x.fillRect(X-L,Y-L,L*2,L*2)}}
 function milkyBg(){const w=MOB?300:560,h=MOB?560:350,c=$('#bgMilky');c.width=w*2;c.height=h*2;const n=noiseCanvas(w,h,(u,v,d,i)=>{const X=u-.5,Y=(v-.5)*h/w,q=X*.62-Y*.78,b=Math.exp(-q*q*26),f=fbm(u*5+2,v*5*h/w+7,1.3,5),g=fbm(u*13+9,v*13*h/w,4.2,4),k=b*Math.pow(clamp((f-.3)/.5),1.5)*(.45+g);d[i]=5+k*34;d[i+1]=6+k*62;d[i+2]=12+k*132;d[i+3]=255});const x=c.getContext('2d');x.drawImage(n,0,0,w*2,h*2);
  for(let i=0;i<(MOB?900:2600);i++){const u=hash3(i,1,5),v=hash3(i,2,9),q=(u-.5)*.62-(v-.5)*h/w*.78,b=Math.exp(-q*q*30);if(hash3(i,7,3)>.18+b*.82)continue;const z=hash3(i,4,4),s_=z>.985?2.2:z>.9?1.4:.8;x.fillStyle=`rgba(${170+hash3(i,9,1)*85|0},${200+hash3(i,9,2)*55|0},255,${(.25+hash3(i,5,2)*.6).toFixed(2)})`;x.fillRect(u*w*2,v*h*2,s_,s_)}}
-function groundBg(){const c=noiseCanvas(512,256,(u,v,d,i)=>{const p=Math.pow(v,1.6)*10+.4;const n=fbm(u*26/p*2,v*16,.3,5),m=fbm(u*120/p,v*60,.8,2);const s=.6+n*.6+m*.18;d[i]=150*s;d[i+1]=78*s;d[i+2]=42*s;d[i+3]=255});$('#ground').style.backgroundImage=`linear-gradient(180deg,rgba(214,150,110,.55),rgba(214,150,110,0) 18%),url(${c.toDataURL('image/jpeg',.85)})`}
+function groundBg(){const c=noiseCanvas(512,256,(u,v,d,i)=>{const p=Math.pow(v,1.6)*10+.4;const n=fbm(u*26/p*2,v*16,.3,5),m=fbm(u*120/p,v*60,.8,2);const s=.6+n*.6+m*.18;d[i]=122*s;d[i+1]=16*s;d[i+2]=40*s;d[i+3]=255});$('#ground').style.backgroundImage=`linear-gradient(180deg,rgba(196,58,92,.42),rgba(170,30,66,0) 18%),url(${c.toDataURL('image/jpeg',.85)})`}
 
 /* ================= boot ================= */
 const ldNum=$('#ldNum'),ldBar=$('#ldBar'),ldMsg=$('#ldMsg');let shown=0,target=0;
