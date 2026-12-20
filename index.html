@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- security:start -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rAlKAGPt0eHWZGOeRt/qFCMmX8lR1edQijPU7GNsfhA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OIO25gUDV8buCLOS8WAXLvaXBklJEaboNA0y3bDFomw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- security:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -63,20 +63,26 @@ button,input,select,textarea{font:inherit;color:inherit}
 .bg-launch{background:radial-gradient(ellipse 30% 46% at 73% 74%,rgba(214,44,92,.5),rgba(120,22,92,.26) 48%,transparent 78%),radial-gradient(ellipse 90% 34% at 60% 108%,rgba(120,24,80,.55),transparent 72%),linear-gradient(180deg,#020308 0%,#050818 52%,#0b0716 100%)}
 @media(max-width:760px){.bg-launch{background:radial-gradient(ellipse 62% 36% at 72% 72%,rgba(214,44,92,.48),rgba(120,22,92,.24) 50%,transparent 80%),linear-gradient(180deg,#020308,#050818 52%,#0b0716)}}
 #bg #bgMilky{position:absolute;inset:0;width:100%;height:100%}
-.bg-dawn{background:radial-gradient(ellipse 46% 34% at 71% 86%,rgba(255,226,170,.95),rgba(255,160,110,.55) 45%,transparent 75%),linear-gradient(180deg,#0d0a26 0%,#2a195a 28%,#6f2c78 52%,#d4587f 74%,#ffa874 100%);overflow:hidden}
-#clouds{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;overflow:hidden;-webkit-mask-image:linear-gradient(0deg,#000 20%,rgba(0,0,0,.55) 42%,transparent 68%);mask-image:linear-gradient(0deg,#000 20%,rgba(0,0,0,.55) 42%,transparent 68%)}
+.bg-dawn{background:#14051f;overflow:hidden}
+.bg-dawn::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 24% 42%,rgba(16,3,28,.62),transparent 72%),linear-gradient(180deg,rgba(14,3,26,.55),transparent 22%,transparent 74%,rgba(14,3,26,.5))}
+#clouds{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;overflow:hidden}
 #bg .bg-dawn canvas,#clouds canvas{position:absolute;left:-4%;top:0;width:108%;will-change:transform}
-#clBack{height:150vh;opacity:.85}#clMid{height:170vh;opacity:.8}#clFront{height:200vh}
+#clBack{height:130vh}#clFront{height:170vh}
+#bg .bg-dawn #gal{position:absolute;left:66%;top:50%;width:min(150vh,118vw);height:min(150vh,118vw);opacity:1;inset:auto;left:66%;top:50%;will-change:transform}
+#bg .bg-dawn #gal b{position:absolute;inset:0;display:block;animation:gspin 150s linear infinite}
+#bg .bg-dawn #gal canvas{left:0;top:0;width:100%;height:100%}
+@keyframes gspin{to{transform:rotate(-360deg)}}
+@media(max-width:760px){#bg .bg-dawn #gal{left:60%;top:60%;width:150vw;height:150vw}}
 #cloudTx{position:fixed;left:5.5vw;top:27vh;z-index:5;max-width:min(560px,46vw);pointer-events:none;visibility:hidden;opacity:0;text-shadow:0 2px 26px rgba(20,8,40,.6)}
 #cloudTx h2{font-size:clamp(34px,5.4vw,82px)}
 #cloudTx p{margin:20px 0 0;font-size:clamp(16px,1.3vw,19px);max-width:38ch;color:#fff}
 @media(max-width:760px){#cloudTx{top:17vh;max-width:62vw}#cloudTx h2{font-size:32px}}
 </style>
-<div id="bg" aria-hidden="true"><canvas id="bgMilky"></canvas><div class="bg-launch" id="bgLaunch"></div><div class="bg-sky" id="bgSky"></div><div class="bg-neb" id="bgNeb"></div><div class="bg-dawn" id="bgDawn"><canvas id="clBack"></canvas><canvas id="clMid"></canvas></div></div>
+<div id="bg" aria-hidden="true"><canvas id="bgMilky"></canvas><div class="bg-launch" id="bgLaunch"></div><div class="bg-sky" id="bgSky"></div><div class="bg-neb" id="bgNeb"></div><div class="bg-dawn" id="bgDawn"><canvas id="clBack"></canvas><div id="gal"><b><canvas id="clMid"></canvas></b></div></div></div>
 <canvas id="stage" aria-hidden="true"></canvas>
 <canvas id="fluid" aria-hidden="true"></canvas>
 <div id="clouds" aria-hidden="true"><canvas id="clFront"></canvas></div>
-<div id="cloudTx"><h2>Break through the noise</h2><p>Every market is crowded. We take your brand above the clouds, to where customers can see it.</p></div>
+<div id="cloudTx"><h2>Break through the noise</h2><p>Every market is crowded. We take your brand out among the stars, to where customers can see it.</p></div>
 
 <style>
 .hud{position:fixed;inset:0;z-index:9;pointer-events:none;color:rgba(255,255,255,.55)}
@@ -707,7 +713,7 @@ function tick(now){const dt=Math.min(.033,(now-lastT)/1000);lastT=now;const y=sc
  const prog=clamp(y/Math.max(1,document.documentElement.scrollHeight-H));$('#rulerB').style.top=`${(prog*100).toFixed(1)}%`;$('#lDot').style.top=`${(prog*100).toFixed(1)}%`;const on=Math.round(prog*10);$$('#seg i').forEach((s,i)=>s.classList.toggle('on',i<on||(i===0)));
  const o=stateFor(a,t,G);const fe=x=>1-Math.pow(1-x,dt*60);const k=fe(a.pin?.3:.07),kb=fe(.12);
  S.sky=lerp(S.sky,o.sky,kb);S.neb=lerp(S.neb,o.neb,kb);S.cl=a.pin?o.cl:lerp(S.cl,o.cl,kb);S.stars=lerp(S.stars,o.stars,kb);
- S.la=o.LA?1:lerp(S.la||0,0,kb);$('#bgLaunch').style.opacity=S.la.toFixed(3);$('#bgSky').style.opacity=S.sky.toFixed(3);$('#bgNeb').style.opacity=S.neb.toFixed(3);const cp=cloudP(y);$('#clouds').style.opacity=$('#bgDawn').style.opacity=S.cl.toFixed(3);if(S.cl>.001){$('#clFront').style.transform=`translate3d(0,${((cp-1)*100).toFixed(2)}vh,0)`;$('#clMid').style.transform=`translate3d(0,${((cp-1)*70).toFixed(2)}vh,0)`;$('#clBack').style.transform=`translate3d(0,${((cp-1)*50).toFixed(2)}vh,0)`}
+ S.la=o.LA?1:lerp(S.la||0,0,kb);$('#bgLaunch').style.opacity=S.la.toFixed(3);$('#bgSky').style.opacity=S.sky.toFixed(3);$('#bgNeb').style.opacity=S.neb.toFixed(3);const cp=cloudP(y);$('#clouds').style.opacity=$('#bgDawn').style.opacity=S.cl.toFixed(3);if(S.cl>.001){$('#clFront').style.transform=`translate3d(0,${((cp-1)*70).toFixed(2)}vh,0)`;$('#clBack').style.transform=`translate3d(0,${((cp-1)*30).toFixed(2)}vh,0)`;$('#gal').style.transform=`translate(-50%,-50%) translate3d(0,${((cp-.5)*26).toFixed(2)}vh,0) rotate(-24deg) perspective(1600px) rotateX(58deg) scale(${(.92+cp*.22).toFixed(3)})`}
  {const v=Math.min(ramp(cp,.05,.93,.09),S.cl),e=$('#cloudTx');e.style.opacity=v.toFixed(3);e.style.visibility=v<.01?'hidden':'visible';e.style.transform=`translateY(${((.5-cp)*70).toFixed(1)}px)`}
  if(G){const g=G;g.stars.material.opacity=S.stars;g.stars.position.y=prog*30;
   // rocket
@@ -784,14 +790,25 @@ const rio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEa
 $$('.reveal').forEach(el=>rio?rio.observe(el):el.classList.add('in'));
 
 /* ================= backgrounds ================= */
-function cloudLayer(id,w,h,seed,sc,thr,pal){const c=$(id);c.width=w;c.height=h;const D=new Float32Array(w*h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const u=i/w*sc*1.5,v=j/h*sc*2.4;D[j*w+i]=fbm(u+seed,v,seed*.37,5)}
- const x=c.getContext('2d'),img=x.createImageData(w,h),d=img.data,ox=Math.round(w*.018),oy=Math.round(h*.014),[lo,mi,hi]=pal;
- for(let j=0;j<h;j++)for(let i=0;i<w;i++){const n=D[j*w+i],q=D[Math.max(0,j-oy)*w+Math.min(w-1,i+ox)],a=sm(clamp((n-thr)/.13)),l=clamp(.46+(n-q)*5.2+(n-thr-.1)*.5),k=(j*w+i)*4,m=l<.5?l*2:(l-.5)*2,A=l<.5?lo:mi,B=l<.5?mi:hi;d[k]=lerp(A[0],B[0],m);d[k+1]=lerp(A[1],B[1],m);d[k+2]=lerp(A[2],B[2],m);d[k+3]=a*255}
- x.putImageData(img,0,0)}
-function cloudBg(){const q=MOB?.6:1,z=n=>Math.round(n*q);
- cloudLayer('#clBack',z(420),z(420),3.1,3.4,.53,[[58,32,98],[150,66,122],[236,128,138]]);
- cloudLayer('#clMid',z(480),z(520),9.7,2.5,.55,[[70,38,108],[196,92,132],[255,190,160]]);
- cloudLayer('#clFront',z(560),z(680),17.3,1.9,.47,[[84,48,122],[222,122,150],[255,226,204]])}
+function cloudBg(){
+ // pink nebula
+ {const w=MOB?300:560,h=MOB?420:380,asp=MOB?1.5:.72,C=[[26,5,34],[92,16,82],[196,40,128],[255,110,176],[255,190,218],[255,244,250]];
+ const n=noiseCanvas(w,h,(u,v,d,i)=>{const X=u*3.1,Y=v*3.1*asp,a=fbm(X+3,Y+8,.7,4),b=fbm(X*1.1+11,Y*1.1+2,3.1,4),q=fbm(X+a*2.6,Y+b*2.6,5.3,6),rg=1-Math.abs(2*fbm(X*1.5+b*1.8+4,Y*1.5+a*1.8,8.2,5)-1),du=fbm(X*1.7+20+a,Y*1.7+b,2.4,5);
+  const dx=u-.68,dy=(v-.5)*asp,core=Math.exp(-(dx*dx*7+dy*dy*14));let k=Math.pow(clamp((q-.3)/.42),1.45)*.62+Math.pow(rg,10)*.3+core*.1;k*=.3+.75*sm(clamp((du-.36)/.26));k=clamp(k)*4.3;const j=Math.min(4,k|0),t=k-j,A=C[j],B=C[j+1],vi=clamp((b-.5)*3.2)*(1-k/5);
+  d[i]=lerp(A[0],B[0],t)-vi*10;d[i+1]=lerp(A[1],B[1],t)+vi*8;d[i+2]=lerp(A[2],B[2],t)+vi*30;d[i+3]=255});
+ const c=$('#clBack'),x=c.getContext('2d');c.width=w*2.4;c.height=h*2.4;x.imageSmoothingQuality='high';x.drawImage(n,0,0,c.width,c.height);stardust(x,c.width,c.height,MOB?520:1500,41,1)}
+ // tilted spiral galaxy
+ {const S_=MOB?620:1000,c=$('#clMid'),x=c.getContext('2d');c.width=c.height=S_;const R_=S_/2,gs=(a,b,z)=>{const e=document.createElement('canvas');e.width=e.height=64;const y=e.getContext('2d'),g=y.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,a);g.addColorStop(.35,b);g.addColorStop(1,z);y.fillStyle=g;y.fillRect(0,0,64,64);return e};
+ const P=[gs('rgba(255,240,228,1)','rgba(255,196,206,.42)','rgba(255,150,190,0)'),gs('rgba(255,140,194,1)','rgba(255,74,156,.4)','rgba(220,40,140,0)'),gs('rgba(206,150,255,1)','rgba(150,84,255,.36)','rgba(110,50,230,0)')];
+ x.translate(R_,R_);x.globalCompositeOperation='lighter';const N=MOB?4200:9500;
+ for(let i=0;i<N;i++){const a=hash3(i,1,21),b=hash3(i,2,22),g=(hash3(i,3,23)+hash3(i,4,24)+hash3(i,5,25)-1.5),t=Math.pow(a,.72),rr=t*.9*R_+6,th=(i%2)*Math.PI+Math.log(1+t*9)*2.55+g*(1.15-.35*t)+(i%7===0?hash3(i,8,28)*6.28:0),jr=rr*(1+(hash3(i,9,29)-.5)*.16),px=Math.cos(th)*jr,py=Math.sin(th)*jr,haze=i%5<2,z=haze?(46+b*95)*S_/1000:(1.3+Math.pow(b,16)*11)*S_/1000,sp=t<.16?0:b>.6?2:b>.25?1:0;x.globalAlpha=(haze?.042:.3+.6*hash3(i,6,2))*(1-Math.pow(t,3)*.85);x.drawImage(P[sp],px-z/2,py-z/2,z,z)}
+ x.globalAlpha=.85;x.drawImage(P[0],-R_*.13,-R_*.13,R_*.26,R_*.26);x.globalAlpha=.34;x.drawImage(P[0],-R_*.36,-R_*.36,R_*.72,R_*.72);x.globalAlpha=.2;x.drawImage(P[1],-R_*.72,-R_*.72,R_*1.44,R_*1.44)}
+ // sparkles that drift in front of the rocket
+ {const c=$('#clFront'),x=c.getContext('2d');c.width=MOB?500:1300;c.height=MOB?1000:1400;stardust(x,c.width,c.height,MOB?60:150,77,0)}}
+function stardust(x,w,h,n,seed,tiny){x.save();x.globalCompositeOperation='lighter';for(let i=0;i<n;i++){const X=hash3(i,1,seed)*w,Y=hash3(i,2,seed)*h,q=hash3(i,3,seed),c=['255,255,255','255,206,228','226,204,255'][i%3],big=q>(tiny?.975:.7),a=.35+hash3(i,4,seed)*.6;
+ if(!big){x.fillStyle=`rgba(${c},${a})`;const z=tiny?.7+q*1.1:1.2+q;x.beginPath();x.arc(X,Y,z,0,7);x.fill();continue}
+ const L=(tiny?7:9)+hash3(i,5,seed)*(tiny?16:26),g=x.createRadialGradient(X,Y,0,X,Y,L);g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(.16,`rgba(${c},${a*.35})`);g.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(X-L,Y-L,L*2,L*2);
+ for(const [ax,ay] of [[L*1.5,.8],[.8,L*1.5]]){const k=ax>ay?x.createLinearGradient(X-ax,Y,X+ax,Y):x.createLinearGradient(X,Y-ay,X,Y+ay);k.addColorStop(0,`rgba(${c},0)`);k.addColorStop(.5,`rgba(255,255,255,${a})`);k.addColorStop(1,`rgba(${c},0)`);x.fillStyle=k;x.fillRect(X-ax,Y-ay,ax*2,ay*2)}}x.restore()}
 function milkyBg(){const w=MOB?300:560,h=MOB?560:350,c=$('#bgMilky');c.width=w*2;c.height=h*2;const n=noiseCanvas(w,h,(u,v,d,i)=>{const X=u-.5,Y=(v-.5)*h/w,q=X*.62-Y*.78,b=Math.exp(-q*q*26),f=fbm(u*5+2,v*5*h/w+7,1.3,5),g=fbm(u*13+9,v*13*h/w,4.2,4),k=b*Math.pow(clamp((f-.3)/.5),1.5)*(.45+g);d[i]=5+k*34;d[i+1]=6+k*62;d[i+2]=12+k*132;d[i+3]=255});const x=c.getContext('2d');x.drawImage(n,0,0,w*2,h*2);
  for(let i=0;i<(MOB?900:2600);i++){const u=hash3(i,1,5),v=hash3(i,2,9),q=(u-.5)*.62-(v-.5)*h/w*.78,b=Math.exp(-q*q*30);if(hash3(i,7,3)>.18+b*.82)continue;const z=hash3(i,4,4),s_=z>.985?2.2:z>.9?1.4:.8;x.fillStyle=`rgba(${170+hash3(i,9,1)*85|0},${200+hash3(i,9,2)*55|0},255,${(.25+hash3(i,5,2)*.6).toFixed(2)})`;x.fillRect(u*w*2,v*h*2,s_,s_)}}
 function groundBg(){const c=noiseCanvas(512,256,(u,v,d,i)=>{const p=Math.pow(v,1.6)*10+.4;const n=fbm(u*26/p*2,v*16,.3,5),m=fbm(u*120/p,v*60,.8,2);const s=.6+n*.6+m*.18;d[i]=150*s;d[i+1]=78*s;d[i+2]=42*s;d[i+3]=255});$('#ground').style.backgroundImage=`linear-gradient(180deg,rgba(214,150,110,.55),rgba(214,150,110,0) 18%),url(${c.toDataURL('image/jpeg',.85)})`}
