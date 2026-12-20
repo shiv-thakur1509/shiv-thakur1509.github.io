@@ -2,10 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- security:start -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5mJ188sEvQSuKUMwzcZtseynVGyWl41cFJbsNqHp+kM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- security:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Transcendence</title>
+<title>The Transcendence | Website Design, SEO, Google &amp; Meta Ads Agency</title>
 <meta name="claude:search" content="The official website of The Transcendence, a website-building and digital marketing agency. Visitors scroll through a rocket launch story: countdown, liftoff through clouds, space, Earth and a landing, while learning about websites, 3D experiences, Google and Meta ads, SEO, social content, WhatsApp marketing and reporting. Dark cinematic 3D scene with smoke that follows the cursor, HUD frame, wide bold type, services accordion, concept work and a contact form. Similar to an award-style agency site or immersive scroll story.">
-<meta name="description" content="The Transcendence builds websites and 3D experiences, and runs the marketing that fills them with customers: Google and Meta ads, SEO, social content, WhatsApp and clear monthly reports.">
+<meta name="description" content="The Transcendence designs websites and 3D experiences, then brings in customers with SEO, Google and Meta ads, social content and WhatsApp marketing.">
+<link rel="canonical" href="https://shiv-thakur1509.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Transcendence">
+<meta property="og:title" content="The Transcendence | Website Design, SEO, Google &amp; Meta Ads Agency">
+<meta property="og:description" content="The Transcendence designs websites and 3D experiences, then brings in customers with SEO, Google and Meta ads, social content and WhatsApp marketing.">
+<meta property="og:url" content="https://shiv-thakur1509.github.io/">
+<meta property="og:image" content="https://shiv-thakur1509.github.io/work/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://shiv-thakur1509.github.io/#website","url":"https://shiv-thakur1509.github.io/","name":"The Transcendence","publisher":{"@id":"https://shiv-thakur1509.github.io/#org"}},{"@type":"Organization","@id":"https://shiv-thakur1509.github.io/#org","name":"The Transcendence","url":"https://shiv-thakur1509.github.io/","description":"The Transcendence designs websites and 3D experiences, then brings in customers with SEO, Google and Meta ads, social content and WhatsApp marketing.","image":"https://shiv-thakur1509.github.io/work/og-cover.jpg","address":{"@type":"PostalAddress","addressCountry":"IN"},"knowsAbout":["Website design","3D websites","Search engine optimisation","Google Ads","Meta Ads","Social media content","WhatsApp marketing"]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -354,15 +369,16 @@ select.fi option{background:#111}
 <div class="mono note">PROJECT ENQUIRY</div><h3 id="ctTitle">Start a project</h3><p>Tell us a little about your business. We reply with ideas, not a sales script.</p>
 <form id="ctForm" novalidate>
 <div class="fgrid">
-<label class="f">Your name<input class="fi" name="name" autocomplete="name" required></label>
-<label class="f">Business name<input class="fi" name="business" autocomplete="organization"></label>
-<label class="f">Phone or WhatsApp<input class="fi" name="phone" type="tel" autocomplete="tel" required></label>
-<label class="f">Email<input class="fi" name="email" type="email" autocomplete="email"></label>
+<label class="f">Your name<input class="fi" name="name" maxlength="100" autocomplete="name" required></label>
+<label class="f">Business name<input class="fi" name="business" maxlength="150" autocomplete="organization"></label>
+<label class="f">Phone or WhatsApp<input class="fi" name="phone" maxlength="30" type="tel" autocomplete="tel" required></label>
+<label class="f">Email<input class="fi" name="email" maxlength="200" type="email" autocomplete="email"></label>
 <fieldset class="w2" style="border:0;padding:0;margin:0"><legend class="note" style="margin-bottom:8px">What do you need?</legend><div class="chips" id="ctChips"></div></fieldset>
 <label class="f">Project budget<select class="fi" name="budget"><option value="">Choose one</option><option>Under $1,000</option><option>$1,000 – $2,500</option><option>$2,500 – $5,000</option><option>Above $5,000</option><option>Not sure yet</option></select></label>
-<label class="f">City<input class="fi" name="city" autocomplete="address-level2"></label>
-<label class="f w2">Message<textarea class="fi" name="message" placeholder="What are you launching, and what would success look like?"></textarea></label>
+<label class="f">City<input class="fi" name="city" maxlength="100" autocomplete="address-level2"></label>
+<label class="f w2">Message<textarea class="fi" name="message" maxlength="3000" placeholder="What are you launching, and what would success look like?"></textarea></label>
 <label class="consent w2"><input type="checkbox" name="consent" required><span>I agree to be contacted about this enquiry. My details are used only to reply.</span></label>
+<div class="sr" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="gclid"><input type="hidden" name="fbclid"><input type="hidden" name="landing">
 </div>
 <p class="err" id="ctErr" role="alert"></p>
@@ -392,7 +408,7 @@ select.fi option{background:#111}
 .orb{position:absolute;left:50%;top:50%;border:1px dashed rgba(255,255,255,.22);border-radius:50%;transform:translate(-50%,-50%) rotateX(70deg)}
 </style>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="vendor/three-0.128.0.min.js"></script>
 <script>
 {
 /* ================= CONFIG: edit these before publishing ================= */
@@ -675,7 +691,7 @@ function closeAll(silent){let was=false;$$('.ovl.open').forEach(o=>{o.classList.
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(e.key==='Tab'){const o=$('.ovl.open');if(!o)return;const f=[...o.querySelectorAll('a,button,input,select,textarea')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
 function openSvc(i){const s=SERVICES[i];$('#svcVis').innerHTML=mock(SVC_MOCK[i]);$('#svcNum').textContent=`SERVICE ${String(i+1).padStart(2,'0')} / ${String(SERVICES.length).padStart(2,'0')}`;$('#svcTitle').textContent=s.k;$('#svcTag').textContent=s.t;$('#svcDesc').textContent=s.d;$('#svcGet').innerHTML=s.get.map(g=>`<li>${esc(g)}</li>`).join('');$('#svcTags').innerHTML=s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('');$('#svcCta').onclick=()=>openContact(s.k);openOvl($('#svcModal'))}
 function openContact(pre){const f=$('#ctForm');f.hidden=false;$('#ctDone').hidden=true;$('#ctErr').textContent='';$$('#ctChips input').forEach(c=>c.checked=pre?c.value===pre:c.checked);fillUtm();openOvl($('#contactModal'))}
-function fillUtm(){const keys=['utm_source','utm_medium','utm_campaign','utm_content','gclid','fbclid'];let st={};try{st=JSON.parse(sessionStorage.getItem('tb_src')||'{}')}catch(e){}const q=new URLSearchParams(location.search);keys.forEach(k=>{if(q.get(k))st[k]=q.get(k)});if(!st.landing)st.landing=location.pathname;try{sessionStorage.setItem('tb_src',JSON.stringify(st))}catch(e){}keys.concat(['landing']).forEach(k=>{const i=document.querySelector(`#ctForm [name="${k}"]`);if(i)i.value=st[k]||''})}
+function fillUtm(){const keys=['utm_source','utm_medium','utm_campaign','utm_content','gclid','fbclid'];let st={};try{st=JSON.parse(sessionStorage.getItem('tb_src')||'{}')}catch(e){}const q=new URLSearchParams(location.search);keys.forEach(k=>{if(q.get(k))st[k]=q.get(k).slice(0,200)});if(!st.landing)st.landing=location.pathname;try{sessionStorage.setItem('tb_src',JSON.stringify(st))}catch(e){}keys.concat(['landing']).forEach(k=>{const i=document.querySelector(`#ctForm [name="${k}"]`);if(i)i.value=st[k]||''})}
 fillUtm();
 $('#ctForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,fd=new FormData(f),err=$('#ctErr');
  const name=(fd.get('name')||'').trim(),phone=(fd.get('phone')||'').trim(),email=(fd.get('email')||'').trim();
@@ -684,7 +700,13 @@ $('#ctForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.ta
  if(email&&!/^\S+@\S+\.\S+$/.test(email)){err.textContent='That email address looks incomplete.';f.elements.email.focus();return}
  if(!f.elements.consent.checked){err.textContent='Please tick the box so we can contact you.';f.elements.consent.focus();return}
  const data=Object.fromEntries(fd.entries());data.services=fd.getAll('services');data.created=new Date().toISOString();
- if(CONFIG.leadEndpoint){try{if(CONFIG.leadSecret)data.secret=CONFIG.leadSecret;await fetch(CONFIG.leadEndpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})}catch(x){}}
+ const bot=!!data.website;delete data.website;
+ const waMsg=`Hi ${CONFIG.brand}, I'm ${name}${data.business?' from '+data.business:''}. I'm interested in ${data.services.length?data.services.join(', '):'a project'}. ${data.message||''}`.trim();
+ if(CONFIG.leadEndpoint&&!bot){const btn=f.querySelector('[type=submit]');if(btn.disabled)return;btn.disabled=true;err.textContent='';let sent=false;
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);
+  try{if(CONFIG.leadSecret)data.secret=CONFIG.leadSecret;const r=await fetch(CONFIG.leadEndpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:ac.signal});sent=r.ok;if(sent){try{if(JSON.parse(await r.text()).ok===false)sent=false}catch(y){}}}catch(x){}
+  clearTimeout(tm);btn.disabled=false;
+  if(!sent){err.innerHTML=`We could not confirm that your enquiry was sent. Please <a href="https://wa.me/${esc(CONFIG.whatsapp)}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">send it on WhatsApp</a>.`;return}}
  f.hidden=true;$('#ctDone').hidden=false;
  const msg=`Hi ${CONFIG.brand}, I'm ${name}${data.business?' from '+data.business:''}. I'm interested in ${data.services.length?data.services.join(', '):'a project'}. ${data.message||''}`.trim();
  $('#ctWa').innerHTML=CONFIG.whatsapp?`Want a faster reply? <a href="https://wa.me/${esc(CONFIG.whatsapp)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send this on WhatsApp</a>.`:'';

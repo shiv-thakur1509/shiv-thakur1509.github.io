@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shiv-thakur1509.github.io/sitemap.xml
