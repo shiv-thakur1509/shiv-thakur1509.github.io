@@ -166,7 +166,7 @@ function load(i){q=i;X=Object.assign({},IND[i],{st:IND[i].st.slice()});if(MY.st&
  const L=NAMES.map((n,k)=>({id:k,n,ask:X.ask[k%4],v:X.val[k%4],s:AT[k],src:SRC[k],f:FG[k],ph:'+1 555 01'+(20+k),log:[['Today','Enquiry from '+SRC[k]]],ms:[['them',X.say[0]]]}));
  [2,3,4,5,6,7].forEach(k=>L[k].ms.push(['me','Thank you, '+L[k].n.split(' ')[0]+'. Happy to help. When can we call you?']));
  S={L,C:X.camp.map((n,k)=>({n,t:['Leads','Traffic','Engagement'][k],sp:[420,180,95][k],l:[28,9,4][k],on:k<2||true})),P:[[L[6].n,X.ask[2],X.val[2]||90,1],[L[7].n,X.ask[3],X.val[3]||60,1],[L[5].n,X.ask[1],X.val[1]||80,0]],con:{Facebook:1,Instagram:1,'Ad account':1,WhatsApp:1}};
- sel=0;paint();$('#biz').innerHTML=`<i>${X.biz[0]}</i>${esc(X.biz)}`;$$('#pick button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});close();draw()}
+ sel=0;paint();$('#biz').innerHTML=`<i>${esc(X.biz[0])}</i>${esc(X.biz)}`;$$('#pick button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});close();draw()}
 const IC={dash:'M4 20V10M10 20V4M16 20v-7M21 20H3',leads:'M3 4h5v16H3zM10 4h5v10h-5zM17 4h4v13h-4z',wa:'M3 21l2-5a9 9 0 113 3z',meta:'M3 15c0-5 2-9 5-9 4 0 5 12 9 12 3 0 4-3 4-6s-1-6-4-6c-4 0-5 12-9 12-3 0-5-1-5-3z',sec:'M4 5h16v16H4zM4 10h16M8 2v5M16 2v5',pay:'M2 5h20v14H2zM2 10h20M6 15h4'};
 const VIEWS=()=>[['dash','Dashboard'],['leads','Leads'],['wa','WhatsApp'],['meta','Meta ads'],['sec',X.sec],['pay','Payments']];
 const first=l=>l.n.split(' ')[0],won=()=>S.L.filter(l=>l.s===3);
