@@ -10,6 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MARK = re.compile(r'<!-- security:start -->.*?<!-- security:end -->\n', re.S)
 SCRIPT = re.compile(r'<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>(.*?)</script>', re.S)
 for p in sorted(ROOT.rglob('*.html')):
+    if p.parent == ROOT and p.name.startswith('google'): continue  # Search Console file, keep as is
     old = p.read_bytes().decode('utf-8')
     s = MARK.sub('', old)
     home = p == ROOT / 'index.html'
