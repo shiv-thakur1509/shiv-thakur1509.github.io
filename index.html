@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- security:start -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5mJ188sEvQSuKUMwzcZtseynVGyWl41cFJbsNqHp+kM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tMuZ9GbzdCo7knuvR2tZC+JRq08YfYkhqlOVc2Zm8Ms='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- security:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -378,7 +378,7 @@ select.fi option{background:#111}
 <label class="f">City<input class="fi" name="city" maxlength="100" autocomplete="address-level2"></label>
 <label class="f w2">Message<textarea class="fi" name="message" maxlength="3000" placeholder="What are you launching, and what would success look like?"></textarea></label>
 <label class="consent w2"><input type="checkbox" name="consent" required><span>I agree to be contacted about this enquiry. My details are used only to reply.</span></label>
-<div class="sr" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div hidden><input type="checkbox" name="trap_ok" value="1" tabindex="-1"></div>
 <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="gclid"><input type="hidden" name="fbclid"><input type="hidden" name="landing">
 </div>
 <p class="err" id="ctErr" role="alert"></p>
@@ -700,11 +700,11 @@ $('#ctForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.ta
  if(email&&!/^\S+@\S+\.\S+$/.test(email)){err.textContent='That email address looks incomplete.';f.elements.email.focus();return}
  if(!f.elements.consent.checked){err.textContent='Please tick the box so we can contact you.';f.elements.consent.focus();return}
  const data=Object.fromEntries(fd.entries());data.services=fd.getAll('services');data.created=new Date().toISOString();
- const bot=!!data.website;delete data.website;
+ const bot=!!data.trap_ok;delete data.trap_ok;
  const waMsg=`Hi ${CONFIG.brand}, I'm ${name}${data.business?' from '+data.business:''}. I'm interested in ${data.services.length?data.services.join(', '):'a project'}. ${data.message||''}`.trim();
- if(CONFIG.leadEndpoint&&!bot){const btn=f.querySelector('[type=submit]');if(btn.disabled)return;btn.disabled=true;err.textContent='';let sent=false;
+ if(CONFIG.leadEndpoint){const btn=f.querySelector('[type=submit]');if(btn.disabled)return;btn.disabled=true;err.textContent='';let sent=false;
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);
-  try{if(CONFIG.leadSecret)data.secret=CONFIG.leadSecret;const r=await fetch(CONFIG.leadEndpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:ac.signal});sent=r.ok;if(sent){try{if(JSON.parse(await r.text()).ok===false)sent=false}catch(y){}}}catch(x){}
+  try{if(bot)throw 0;if(CONFIG.leadSecret)data.secret=CONFIG.leadSecret;const r=await fetch(CONFIG.leadEndpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:ac.signal});sent=r.ok;if(sent){try{if(JSON.parse(await r.text()).ok===false)sent=false}catch(y){}}}catch(x){}
   clearTimeout(tm);btn.disabled=false;
   if(!sent){err.innerHTML=`We could not confirm that your enquiry was sent. Please <a href="https://wa.me/${esc(CONFIG.whatsapp)}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">send it on WhatsApp</a>.`;return}}
  f.hidden=true;$('#ctDone').hidden=false;
