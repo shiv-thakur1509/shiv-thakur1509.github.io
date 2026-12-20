@@ -1,0 +1,3 @@
+work/earth-day.jpg, work/earth-lights.jpg: derived from NASA Blue Marble / Black Marble imagery (public domain), via the three-globe package (MIT).
+work/earth-clouds.jpg: derived from the cloud layer in the three-globe package (MIT).
+work/worldmap.svg: drawn from Natural Earth data (public domain), via the world-atlas package (ISC).
