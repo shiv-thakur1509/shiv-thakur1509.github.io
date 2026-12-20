@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- security:start -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OIO25gUDV8buCLOS8WAXLvaXBklJEaboNA0y3bDFomw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mRNwJxYm7BX2Lcc+KkrgQ9qyyAtQb+PHHIcKjguJ6ss='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- security:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -55,7 +55,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 <style>
 #bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 80% 60% at 50% 110%,#15151a,transparent 70%),#050506}
 #bg div{position:absolute;inset:0;opacity:0}
-.bg-sky{background:radial-gradient(ellipse 90% 60% at 30% 100%,#5b7fd0 0%,transparent 60%),linear-gradient(180deg,#0f1c46 0%,#243f8c 55%,#3e63b8 100%)}
+.bg-sky{background:#02050b;overflow:hidden}
+.bg-sky i,.bg-dawn i{position:absolute;inset:-7%;background-size:cover;will-change:transform}
+.bg-sky i{background-image:url(work/lightspeed.webp);background-position:50% 50%;transform-origin:50% 59%}
+.bg-dawn i{background-image:url(work/nebula.webp);background-position:70% 50%;transform-origin:62% 60%}
+@media(max-width:760px){.bg-sky i{background-image:url(work/lightspeed-m.webp)}.bg-dawn i{background-image:url(work/nebula-m.webp);background-position:50% 50%}}
+.bg-sky::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 52% 46% at 20% 46%,rgba(1,5,12,.78),rgba(1,5,12,.4) 55%,transparent 80%),linear-gradient(180deg,rgba(1,4,10,.5),transparent 20%)}
+@media(max-width:760px){.bg-sky::after{background:linear-gradient(180deg,rgba(1,4,10,.5),rgba(1,5,12,.62) 34%,rgba(1,5,12,.5) 60%,transparent 78%)}}
 .bg-neb{background:radial-gradient(ellipse 50% 45% at 78% 30%,rgba(118,60,190,.55),transparent 70%),radial-gradient(ellipse 45% 40% at 20% 75%,rgba(40,120,110,.35),transparent 70%),radial-gradient(ellipse 60% 50% at 55% 60%,rgba(70,30,120,.4),transparent 72%),#07050f}
 #stage,#fluid{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
 #stage{z-index:1}
@@ -64,21 +70,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media(max-width:760px){.bg-launch{background:radial-gradient(ellipse 62% 36% at 72% 72%,rgba(214,44,92,.48),rgba(120,22,92,.24) 50%,transparent 80%),linear-gradient(180deg,#020308,#050818 52%,#0b0716)}}
 #bg #bgMilky{position:absolute;inset:0;width:100%;height:100%}
 .bg-dawn{background:#14051f;overflow:hidden}
-.bg-dawn::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 24% 42%,rgba(16,3,28,.62),transparent 72%),linear-gradient(180deg,rgba(14,3,26,.55),transparent 22%,transparent 74%,rgba(14,3,26,.5))}
+.bg-dawn::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 20% 42%,rgba(8,1,14,.6),transparent 76%),linear-gradient(180deg,rgba(8,2,14,.5),transparent 20%)}
 #clouds{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;overflow:hidden}
-#bg .bg-dawn canvas,#clouds canvas{position:absolute;left:-4%;top:0;width:108%;will-change:transform}
-#clBack{height:130vh}#clFront{height:170vh}
-#bg .bg-dawn #gal{position:absolute;left:66%;top:50%;width:min(150vh,118vw);height:min(150vh,118vw);opacity:1;inset:auto;left:66%;top:50%;will-change:transform}
-#bg .bg-dawn #gal b{position:absolute;inset:0;display:block;animation:gspin 150s linear infinite}
-#bg .bg-dawn #gal canvas{left:0;top:0;width:100%;height:100%}
-@keyframes gspin{to{transform:rotate(-360deg)}}
-@media(max-width:760px){#bg .bg-dawn #gal{left:60%;top:60%;width:150vw;height:150vw}}
+#clouds canvas{position:absolute;left:-4%;top:0;width:108%;height:170vh;will-change:transform}
 #cloudTx{position:fixed;left:5.5vw;top:27vh;z-index:5;max-width:min(560px,46vw);pointer-events:none;visibility:hidden;opacity:0;text-shadow:0 2px 26px rgba(20,8,40,.6)}
 #cloudTx h2{font-size:clamp(34px,5.4vw,82px)}
 #cloudTx p{margin:20px 0 0;font-size:clamp(16px,1.3vw,19px);max-width:38ch;color:#fff}
 @media(max-width:760px){#cloudTx{top:17vh;max-width:62vw}#cloudTx h2{font-size:32px}}
 </style>
-<div id="bg" aria-hidden="true"><canvas id="bgMilky"></canvas><div class="bg-launch" id="bgLaunch"></div><div class="bg-sky" id="bgSky"></div><div class="bg-neb" id="bgNeb"></div><div class="bg-dawn" id="bgDawn"><canvas id="clBack"></canvas><div id="gal"><b><canvas id="clMid"></canvas></b></div></div></div>
+<div id="bg" aria-hidden="true"><canvas id="bgMilky"></canvas><div class="bg-launch" id="bgLaunch"></div><div class="bg-sky" id="bgSky"><i id="skyImg"></i></div><div class="bg-neb" id="bgNeb"></div><div class="bg-dawn" id="bgDawn"><i id="nebImg"></i></div></div>
 <canvas id="stage" aria-hidden="true"></canvas>
 <canvas id="fluid" aria-hidden="true"></canvas>
 <div id="clouds" aria-hidden="true"><canvas id="clFront"></canvas></div>
@@ -358,7 +358,7 @@ main{position:relative;z-index:4}
 <div><a class="logo" href="#launch" data-go="launch"><span><small>THE</small> TRANSCENDENCE</span></a>
 <dl id="ftDl"></dl></div>
 <nav class="ft-links" aria-label="Footer"><a href="#services" data-go="services">Services</a><a href="#process" data-go="process">Process</a><a href="#works" data-go="works">Work</a><a href="#platforms" data-go="platforms">Tools</a><a href="#contact" data-open-contact>Contact</a></nav>
-<div class="copy"><span>© 2026 The Transcendence. All rights reserved.</span><span>Websites · 3D · Digital marketing</span></div>
+<div class="copy"><span>© 2026 The Transcendence. All rights reserved.</span><span>Space photos: Unsplash, <a href="https://www.vecteezy.com/free-photos" rel="noopener" target="_blank">Vecteezy</a></span></div>
 </div>
 </footer>
 
@@ -687,6 +687,7 @@ const S={rk:{x:0,y:-7,s:1,rz:0},ek:{x:0,y:-20,s:1},mk:{x:0,y:10,s:1},sky:0,neb:0
 let GL=null,FL=null,started=false,countDone=false,lastT=performance.now(),mx=-1,my=-1,pmx=0,pmy=0,lastAuto=0,curId='';
 const countEl=$('#count');
 const cloudP=y=>{const A=ACTS[0],B=ACTS[1],y0=A.top+.82*(A.h-H),y1=B.top+.15*(B.h-H);return clamp((y-y0)/(y1-y0))};
+const cloudT=y=>{const b=ACTS[1];return clamp((y-b.top)/Math.max(1,b.h-H))};
 const cloudR=(Vw,Vh)=>{const q=cloudP(scrollY)-.5,c=.5+q*.4+q*q*q*2.4;return {x:MOB?Vw*.66:Vw*.44,y:lerp(-Vh-8.8,Vh+5.4,c),s:MOB?.5:.95,rz:-.05,c:1}};
 function stateFor(a,t,st){const Vh=st?st.Vh:6.3,Vw=st?st.Vw:11;const o={R:null,E:null,M:null,sky:0,neb:0,cl:0,stars:1,flame:0,blue:0,shake:0,plume:0};
  switch(a.id){
@@ -713,7 +714,8 @@ function tick(now){const dt=Math.min(.033,(now-lastT)/1000);lastT=now;const y=sc
  const prog=clamp(y/Math.max(1,document.documentElement.scrollHeight-H));$('#rulerB').style.top=`${(prog*100).toFixed(1)}%`;$('#lDot').style.top=`${(prog*100).toFixed(1)}%`;const on=Math.round(prog*10);$$('#seg i').forEach((s,i)=>s.classList.toggle('on',i<on||(i===0)));
  const o=stateFor(a,t,G);const fe=x=>1-Math.pow(1-x,dt*60);const k=fe(a.pin?.3:.07),kb=fe(.12);
  S.sky=lerp(S.sky,o.sky,kb);S.neb=lerp(S.neb,o.neb,kb);S.cl=a.pin?o.cl:lerp(S.cl,o.cl,kb);S.stars=lerp(S.stars,o.stars,kb);
- S.la=o.LA?1:lerp(S.la||0,0,kb);$('#bgLaunch').style.opacity=S.la.toFixed(3);$('#bgSky').style.opacity=S.sky.toFixed(3);$('#bgNeb').style.opacity=S.neb.toFixed(3);const cp=cloudP(y);$('#clouds').style.opacity=$('#bgDawn').style.opacity=S.cl.toFixed(3);if(S.cl>.001){$('#clFront').style.transform=`translate3d(0,${((cp-1)*70).toFixed(2)}vh,0)`;$('#clBack').style.transform=`translate3d(0,${((cp-1)*30).toFixed(2)}vh,0)`;$('#gal').style.transform=`translate(-50%,-50%) translate3d(0,${((cp-.5)*26).toFixed(2)}vh,0) rotate(-24deg) perspective(1600px) rotateX(58deg) scale(${(.92+cp*.22).toFixed(3)})`}
+ S.la=o.LA?1:lerp(S.la||0,0,kb);$('#bgLaunch').style.opacity=S.la.toFixed(3);$('#bgSky').style.opacity=S.sky.toFixed(3);$('#bgNeb').style.opacity=S.neb.toFixed(3);const cp=cloudP(y);$('#clouds').style.opacity=$('#bgDawn').style.opacity=S.cl.toFixed(3);if(S.cl>.001){$('#clFront').style.transform=`translate3d(0,${((cp-1)*70).toFixed(2)}vh,0)`;$('#nebImg').style.transform=`translate3d(0,${((cp-.5)*9).toFixed(2)}vh,0) scale(${(1.02+cp*.2).toFixed(4)})`}
+ if(S.sky>.001){const q=cloudT(y);$('#skyImg').style.transform=`scale(${(1+q*.42).toFixed(4)})`}
  {const v=Math.min(ramp(cp,.05,.93,.09),S.cl),e=$('#cloudTx');e.style.opacity=v.toFixed(3);e.style.visibility=v<.01?'hidden':'visible';e.style.transform=`translateY(${((.5-cp)*70).toFixed(1)}px)`}
  if(G){const g=G;g.stars.material.opacity=S.stars;g.stars.position.y=prog*30;
   // rocket
@@ -790,21 +792,8 @@ const rio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEa
 $$('.reveal').forEach(el=>rio?rio.observe(el):el.classList.add('in'));
 
 /* ================= backgrounds ================= */
-function cloudBg(){
- // pink nebula
- {const w=MOB?300:560,h=MOB?420:380,asp=MOB?1.5:.72,C=[[26,5,34],[92,16,82],[196,40,128],[255,110,176],[255,190,218],[255,244,250]];
- const n=noiseCanvas(w,h,(u,v,d,i)=>{const X=u*3.1,Y=v*3.1*asp,a=fbm(X+3,Y+8,.7,4),b=fbm(X*1.1+11,Y*1.1+2,3.1,4),q=fbm(X+a*2.6,Y+b*2.6,5.3,6),rg=1-Math.abs(2*fbm(X*1.5+b*1.8+4,Y*1.5+a*1.8,8.2,5)-1),du=fbm(X*1.7+20+a,Y*1.7+b,2.4,5);
-  const dx=u-.68,dy=(v-.5)*asp,core=Math.exp(-(dx*dx*7+dy*dy*14));let k=Math.pow(clamp((q-.3)/.42),1.45)*.62+Math.pow(rg,10)*.3+core*.1;k*=.3+.75*sm(clamp((du-.36)/.26));k=clamp(k)*4.3;const j=Math.min(4,k|0),t=k-j,A=C[j],B=C[j+1],vi=clamp((b-.5)*3.2)*(1-k/5);
-  d[i]=lerp(A[0],B[0],t)-vi*10;d[i+1]=lerp(A[1],B[1],t)+vi*8;d[i+2]=lerp(A[2],B[2],t)+vi*30;d[i+3]=255});
- const c=$('#clBack'),x=c.getContext('2d');c.width=w*2.4;c.height=h*2.4;x.imageSmoothingQuality='high';x.drawImage(n,0,0,c.width,c.height);stardust(x,c.width,c.height,MOB?520:1500,41,1)}
- // tilted spiral galaxy
- {const S_=MOB?620:1000,c=$('#clMid'),x=c.getContext('2d');c.width=c.height=S_;const R_=S_/2,gs=(a,b,z)=>{const e=document.createElement('canvas');e.width=e.height=64;const y=e.getContext('2d'),g=y.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,a);g.addColorStop(.35,b);g.addColorStop(1,z);y.fillStyle=g;y.fillRect(0,0,64,64);return e};
- const P=[gs('rgba(255,240,228,1)','rgba(255,196,206,.42)','rgba(255,150,190,0)'),gs('rgba(255,140,194,1)','rgba(255,74,156,.4)','rgba(220,40,140,0)'),gs('rgba(206,150,255,1)','rgba(150,84,255,.36)','rgba(110,50,230,0)')];
- x.translate(R_,R_);x.globalCompositeOperation='lighter';const N=MOB?4200:9500;
- for(let i=0;i<N;i++){const a=hash3(i,1,21),b=hash3(i,2,22),g=(hash3(i,3,23)+hash3(i,4,24)+hash3(i,5,25)-1.5),t=Math.pow(a,.72),rr=t*.9*R_+6,th=(i%2)*Math.PI+Math.log(1+t*9)*2.55+g*(1.15-.35*t)+(i%7===0?hash3(i,8,28)*6.28:0),jr=rr*(1+(hash3(i,9,29)-.5)*.16),px=Math.cos(th)*jr,py=Math.sin(th)*jr,haze=i%5<2,z=haze?(46+b*95)*S_/1000:(1.3+Math.pow(b,16)*11)*S_/1000,sp=t<.16?0:b>.6?2:b>.25?1:0;x.globalAlpha=(haze?.042:.3+.6*hash3(i,6,2))*(1-Math.pow(t,3)*.85);x.drawImage(P[sp],px-z/2,py-z/2,z,z)}
- x.globalAlpha=.85;x.drawImage(P[0],-R_*.13,-R_*.13,R_*.26,R_*.26);x.globalAlpha=.34;x.drawImage(P[0],-R_*.36,-R_*.36,R_*.72,R_*.72);x.globalAlpha=.2;x.drawImage(P[1],-R_*.72,-R_*.72,R_*1.44,R_*1.44)}
- // sparkles that drift in front of the rocket
- {const c=$('#clFront'),x=c.getContext('2d');c.width=MOB?500:1300;c.height=MOB?1000:1400;stardust(x,c.width,c.height,MOB?60:150,77,0)}}
+function cloudBg(){ // sparkles that drift in front of the rocket
+ const c=$('#clFront'),x=c.getContext('2d');c.width=MOB?500:1300;c.height=MOB?1000:1400;stardust(x,c.width,c.height,MOB?26:60,77,0)}
 function stardust(x,w,h,n,seed,tiny){x.save();x.globalCompositeOperation='lighter';for(let i=0;i<n;i++){const X=hash3(i,1,seed)*w,Y=hash3(i,2,seed)*h,q=hash3(i,3,seed),c=['255,255,255','255,206,228','226,204,255'][i%3],big=q>(tiny?.975:.7),a=.35+hash3(i,4,seed)*.6;
  if(!big){x.fillStyle=`rgba(${c},${a})`;const z=tiny?.7+q*1.1:1.2+q;x.beginPath();x.arc(X,Y,z,0,7);x.fill();continue}
  const L=(tiny?7:9)+hash3(i,5,seed)*(tiny?16:26),g=x.createRadialGradient(X,Y,0,X,Y,L);g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(.16,`rgba(${c},${a*.35})`);g.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(X-L,Y-L,L*2,L*2);
@@ -821,6 +810,7 @@ async function boot(){measure();cloudBg();milkyBg();groundBg();onP(.03);
  try{G=await initScene(onP)}catch(e){console.warn(e);G=null}
  if(!G){$('#stage').style.display='none'}
  if(!RM){try{FL=initFluid($('#fluid'))}catch(e){FL=null}}if(!FL)$('#fluid').style.display='none';
+ await Promise.race([Promise.all((MOB?['nebula-m','lightspeed-m']:['nebula','lightspeed']).map(n=>{const im=new Image();im.src='work/'+n+'.webp';return im.decode().catch(()=>{})})),new Promise(r=>setTimeout(r,4000))]);
  onP(1,'Ready for launch');await new Promise(r=>setTimeout(r,650));
  started=true;ldNum.textContent='100';ldBar.style.width='100%';$('#loader').classList.add('done');document.body.classList.add('lit');
  measure();if(0){for(let i=0;i<5;i++){const an=i/5*6.28;FL.splat(.5+Math.cos(an)*.05,.42+Math.sin(an)*.05,Math.cos(an)*1500,Math.sin(an)*1500,[.09,.09,.095])}}

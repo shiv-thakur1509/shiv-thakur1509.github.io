@@ -1,3 +1,5 @@
 work/earth-day.jpg, work/earth-lights.jpg: derived from NASA Blue Marble / Black Marble imagery (public domain), via the three-globe package (MIT).
 work/earth-clouds.jpg: derived from the cloud layer in the three-globe package (MIT).
 work/worldmap.svg: drawn from Natural Earth data (public domain), via the world-atlas package (ISC).
+work/nebula.webp, work/nebula-m.webp: Unsplash photo 1766329710745-21f110fa2d62 (Unsplash License), colour-graded and mirrored.
+work/lightspeed.webp, work/lightspeed-m.webp: Vecteezy image 73302157, supplied by the site owner, colour-graded. Free-licence use needs the visible Vecteezy credit in the footer.
