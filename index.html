@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- security:start -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TyiJjWm0Ayc219hBRaxqSbQvJFQtqrSDlsKvWNr46DU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ijjcQSX8Y4K5I1lcWJuAycvve4sFLMrTG/dyNXGSuoA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- security:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -457,8 +457,7 @@ const CONFIG={
   phone:'+91 74248 58412',
   whatsapp:'917424858412',                   // digits only with country code, e.g. '919800000000'
   city:'India',
-  leadEndpoint:'https://script.google.com/macros/s/AKfycbw76Wcv0Kq5dRcFpe1ywIM1ZzFa84uJsxRV8xlNhptS6QIF78LJl2GGLfkcb_zeYCI/exec',
-  leadSecret:'tb-leads-b1b3c3'
+  leadEndpoint:'https://script.google.com/macros/s/AKfycbw76Wcv0Kq5dRcFpe1ywIM1ZzFa84uJsxRV8xlNhptS6QIF78LJl2GGLfkcb_zeYCI/exec'
 };
 
 /* ================= content ================= */
@@ -513,7 +512,7 @@ function mock(kind,seed){
  return '';
 }
 const SVC_MOCK=['web','crm','3d','ads','seo','social','wa','rep'];
-function workVis(w,i){if(w.img)return `<div class="wk"><img src="${esc(w.img)}" alt="${esc(w.alt||w.n)}" loading="lazy" decoding="async"></div>`;const [a,b,c]=w.c;return `<div class="wk" style="background:${a}"><div style="position:absolute;left:7%;top:12%;width:48%"><div style="height:clamp(10px,1.6vw,18px);width:90%;border-radius:4px;background:${c}"></div><div style="height:clamp(10px,1.6vw,18px);width:60%;border-radius:4px;background:${c};margin-top:8px"></div><div style="height:7px;width:70%;border-radius:4px;background:${c};opacity:.45;margin-top:16px"></div><div style="height:7px;width:55%;border-radius:4px;background:${c};opacity:.3;margin-top:7px"></div><div style="height:clamp(22px,2.6vw,32px);width:42%;border-radius:999px;background:${b};margin-top:18px"></div></div><div style="position:absolute;right:-6%;bottom:-14%;width:52%;aspect-ratio:1;border-radius:${['50%','28px','50% 50% 12px 12px','40%'][i%4]};background:radial-gradient(circle at 35% 30%,${c},${b} 55%,${a} 100%);box-shadow:0 30px 60px rgba(0,0,0,.35)"></div><div style="position:absolute;left:7%;bottom:9%;display:flex;gap:6px">${[0,1,2].map(k=>`<i style="width:clamp(30px,4vw,54px);height:clamp(30px,4vw,54px);border-radius:10px;background:${k?c+'33':b+'66'}"></i>`).join('')}</div></div>`}
+function workVis(w,i){if(w.img)return `<div class="wk"><img src="${esc(w.img)}" alt="${esc(w.alt||w.n)}" width="1280" height="800" loading="lazy" decoding="async"></div>`;const [a,b,c]=w.c;return `<div class="wk" style="background:${a}"><div style="position:absolute;left:7%;top:12%;width:48%"><div style="height:clamp(10px,1.6vw,18px);width:90%;border-radius:4px;background:${c}"></div><div style="height:clamp(10px,1.6vw,18px);width:60%;border-radius:4px;background:${c};margin-top:8px"></div><div style="height:7px;width:70%;border-radius:4px;background:${c};opacity:.45;margin-top:16px"></div><div style="height:7px;width:55%;border-radius:4px;background:${c};opacity:.3;margin-top:7px"></div><div style="height:clamp(22px,2.6vw,32px);width:42%;border-radius:999px;background:${b};margin-top:18px"></div></div><div style="position:absolute;right:-6%;bottom:-14%;width:52%;aspect-ratio:1;border-radius:${['50%','28px','50% 50% 12px 12px','40%'][i%4]};background:radial-gradient(circle at 35% 30%,${c},${b} 55%,${a} 100%);box-shadow:0 30px 60px rgba(0,0,0,.35)"></div><div style="position:absolute;left:7%;bottom:9%;display:flex;gap:6px">${[0,1,2].map(k=>`<i style="width:clamp(30px,4vw,54px);height:clamp(30px,4vw,54px);border-radius:10px;background:${k?c+'33':b+'66'}"></i>`).join('')}</div></div>`}
 
 /* ================= render content ================= */
 $('#stats').innerHTML=STATS.map(([n,h,p],i)=>`<div class="stat" style="transition-delay:${i*.08}s"><b data-to="${n}">0</b><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('');
@@ -812,7 +811,7 @@ $('#ctForm').addEventListener('submit',async e=>{e.preventDefault();ccSplit();co
  const waMsg=`Hi ${CONFIG.brand}, I'm ${name}${data.business?' from '+data.business:''}. I'm interested in ${data.services.length?data.services.join(', '):'a project'}. ${data.message||''}`.trim();
  if(CONFIG.leadEndpoint){const btn=f.querySelector('[type=submit]');if(btn.disabled)return;btn.disabled=true;err.textContent='';let sent=false;
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);
-  try{if(bot)throw 0;if(CONFIG.leadSecret)data.secret=CONFIG.leadSecret;const r=await fetch(CONFIG.leadEndpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:ac.signal});sent=r.ok;if(sent){try{if(JSON.parse(await r.text()).ok===false)sent=false}catch(y){}}}catch(x){}
+  try{if(bot)throw 0;const r=await fetch(CONFIG.leadEndpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:ac.signal});sent=r.ok;if(sent){try{if(JSON.parse(await r.text()).ok===false)sent=false}catch(y){}}}catch(x){}
   clearTimeout(tm);btn.disabled=false;
   if(!sent){err.innerHTML=`We could not confirm that your enquiry was sent. Please <a href="https://wa.me/${esc(CONFIG.whatsapp)}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">send it on WhatsApp</a>.`;return}}
  f.hidden=true;$('#ctDone').hidden=false;
@@ -843,8 +842,7 @@ async function boot(){measure();cloudBg();milkyBg();groundBg();onP(.03);
  try{G=await initScene(onP)}catch(e){console.warn(e);G=null}
  if(!G){$('#stage').style.display='none'}
  if(!RM){try{FL=initFluid($('#fluid'))}catch(e){FL=null}}if(!FL)$('#fluid').style.display='none';
- await Promise.race([Promise.all([MOB?'lightspeed-m':'lightspeed'].map(n=>{const im=new Image();im.src='work/'+n+'.webp';return im.decode().catch(()=>{})})),new Promise(r=>setTimeout(r,4000))]);
- onP(1,'Ready for launch');await new Promise(r=>setTimeout(r,650));
+ onP(1,'Ready for launch');
  started=true;ldNum.textContent='100';ldBar.style.width='100%';$('#loader').classList.add('done');document.body.classList.add('lit');
  measure();if(0){for(let i=0;i<5;i++){const an=i/5*6.28;FL.splat(.5+Math.cos(an)*.05,.42+Math.sin(an)*.05,Math.cos(an)*1500,Math.sin(an)*1500,[.09,.09,.095])}}
  lastT=performance.now();requestAnimationFrame(tick)}

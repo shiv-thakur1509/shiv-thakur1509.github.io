@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- security:start -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-m/TxAUMRQAhfZRbF5FCrrUhLyILqps39qU7GXLIxnMQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- security:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,6 +31,7 @@ img{display:block;max-width:100%}
 @media(max-width:640px){.wrap{padding:0 18px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>:where(img[width][height]){height:auto}</style>
 </head>
 <body>
 
@@ -64,7 +65,7 @@ img{display:block;max-width:100%}
 #mnav .x{position:absolute;top:16px;right:18px;border:1px solid rgba(246,238,214,.6);background:none;color:var(--cream);border-radius:999px;padding:8px 16px}
 </style>
 <header class="hero" id="top" data-tone="dark">
-<img class="poster" src="media/hero-poster.jpg" alt="" aria-hidden="true">
+<img width="1280" height="720" class="poster" src="media/hero-poster.jpg" alt="" aria-hidden="true">
 <video id="vid" src="media/hero.mp4" poster="media/hero-poster.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
 <div class="strip" role="note">Concept homepage by The Transcendence for Shreenaath Ji Sabjiwalaz, built from details on its public listings. Not the official site: photos are stand-ins until real ones are shot.</div>
 <div class="hd">
@@ -119,7 +120,7 @@ img{display:block;max-width:100%}
 </style>
 <section class="story" id="story" aria-labelledby="sH" data-tone="dark">
 <div class="wrap"><p class="lab" id="sH">Our story</p>
-<p class="q" id="quote">Lunch with the family, <span class="pill"><img src="img/pill-laugh.jpg" alt="" loading="lazy" decoding="async"></span> dinner after work, <span class="pill"><img src="img/pill-table.jpg" alt="" loading="lazy" decoding="async"></span> food for the party, <span class="pill"><img src="img/pill-cheers.jpg" alt="" loading="lazy" decoding="async"></span> and a taste that feels like home.</p>
+<p class="q" id="quote">Lunch with the family, <span class="pill"><img width="320" height="157" src="img/pill-laugh.jpg" alt="" loading="lazy" decoding="async"></span> dinner after work, <span class="pill"><img width="320" height="183" src="img/pill-table.jpg" alt="" loading="lazy" decoding="async"></span> food for the party, <span class="pill"><img width="320" height="187" src="img/pill-cheers.jpg" alt="" loading="lazy" decoding="async"></span> and a taste that feels like home.</p>
 <div class="stats"><div><b>4.4</b><span>From 96 ratings</span></div><div><b>₹100</b><span>For two, about</span></div><div><b>11:00 PM</b><span>Open till</span></div></div>
 </div>
 </section>
