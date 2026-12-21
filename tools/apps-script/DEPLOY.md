@@ -35,5 +35,6 @@ The new script checks everything on Google's side instead.
 | `GLOBAL_PER_MINUTE` | 20 | Max enquiries from everyone in one minute |
 | `SHEET_NAME` | `Leads` | Tab the rows go into (created if missing) |
 
-If you already have a tab with different columns, either rename it or set `SHEET_NAME` to a new tab name;
-the script writes its own header row on a new tab.
+The columns A–P keep the same order Tropical Buddy OS reads (`Leads!A2:P`), so website enquiries keep arriving in the OS.
+Business type, city, budget and audit details are also written into the message column (H), so the OS shows them in the lead notes and Client Needs.
+QR code scans from `/q/` go to a new **Scans** tab (time, code, device only — no IP, no personal data).

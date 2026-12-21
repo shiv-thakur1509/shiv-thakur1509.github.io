@@ -24,9 +24,12 @@ var FIELDS = [ // name, max length, required
   ['utm_source', 100, false], ['utm_medium', 100, false], ['utm_campaign', 150, false],
   ['utm_content', 150, false], ['gclid', 200, false], ['fbclid', 300, false], ['landing', 500, false]
 ];
-var HEADERS = ['received_at', 'name', 'business', 'phone', 'email', 'business_type', 'services', 'budget',
-  'city', 'message', 'website', 'audit_score', 'form', 'consent', 'utm_source', 'utm_medium', 'utm_campaign',
-  'utm_content', 'gclid', 'fbclid', 'landing'];
+// Column order A..P matches what Tropical Buddy OS reads (Leads!A2:P). Do not reorder.
+// A time | B name | C business | D phone | E email | F budget | G services | H message | I utm_source
+// J utm_campaign | K page | L utm_medium | M utm_content | N gclid | O fbclid | P form ; then extra columns.
+var HEADERS = ['received_at', 'name', 'business', 'phone', 'email', 'budget', 'services', 'message',
+  'utm_source', 'utm_campaign', 'landing', 'utm_medium', 'utm_content', 'gclid', 'fbclid', 'form',
+  'business_type', 'city', 'website', 'audit_score', 'consent'];
 
 function doPost(e) {
   try {
@@ -35,6 +38,9 @@ function doPost(e) {
     var d;
     try { d = JSON.parse(raw); } catch (x) { return reply_(false, 'bad_json'); }
     if (!d || typeof d !== 'object' || Array.isArray(d)) return reply_(false, 'bad_json');
+
+    // QR code scans from /q/ (no personal data: no IP, no name; Apps Script never sees the IP)
+    if (d.type === 'scan') return logScan_(d);
 
     // Honeypot: real people never see or fill these. Pretend success so bots learn nothing.
     if (d.trap_ok || d.company_website || d.hp) return reply_(true);
@@ -74,6 +80,13 @@ function doPost(e) {
       var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
       if (sh.getLastRow() === 0) sh.appendRow(HEADERS);
       clean.received_at = new Date().toISOString();
+      var extra = [];
+      if (clean.business_type) extra.push('Type: ' + clean.business_type);
+      if (clean.city) extra.push('City: ' + clean.city);
+      if (clean.budget) extra.push('Budget: ' + clean.budget);
+      if (clean.website) extra.push('Website: ' + clean.website + (clean.audit_score ? ' (audit ' + clean.audit_score + '/100)' : ''));
+      if (clean.form) extra.push('Form: ' + clean.form);
+      clean.message = [clean.message, extra.join(' | ')].filter(String).join('\n').slice(0, 3500);
       sh.appendRow(HEADERS.map(function (h) { return safeCell_(clean[h] || ''); }));
     } finally { lock.releaseLock(); }
 
@@ -94,6 +107,20 @@ function doPost(e) {
     console.error(err);
     return reply_(false, 'server_error');
   }
+}
+
+function logScan_(d) {
+  var code = str_(d.code, 40).toLowerCase();
+  if (!/^[a-z0-9-]{3,40}$/.test(code)) return reply_(false, 'bad_code');
+  var device = ['mobile', 'tablet', 'desktop'].indexOf(d.device) >= 0 ? d.device : 'other';
+  var cache = CacheService.getScriptCache(), key = 's_' + Math.floor(Date.now() / 60000), n = Number(cache.get(key) || 0);
+  if (n >= 600) return reply_(false, 'busy');
+  cache.put(key, String(n + 1), 120);
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName('Scans') || ss.insertSheet('Scans');
+  if (sh.getLastRow() === 0) sh.appendRow(['scanned_at', 'code', 'device']);
+  sh.appendRow([new Date().toISOString(), code, device]);
+  return reply_(true);
 }
 
 function doGet() { return reply_(true, 'alive'); }
