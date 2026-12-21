@@ -3,23 +3,19 @@
 <head>
 <meta charset="utf-8">
 <!-- security:start -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-smoLZy/95BJZRK3TriO4KRS1x2bz8rPPVZj/8urwqdA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- security:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Custom CRM for your business, with a live demo | The Transcendence</title>
 <meta name="description" content="Try a working CRM demo for real estate, clinics, cafes, restaurants, gyms, salons, home services, shops and startups. Leads, WhatsApp, Meta ads and payments in one place.">
 <link rel="canonical" href="https://shiv-thakur1509.github.io/crm/">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Try the CRM built around your business">
 <meta property="og:description" content="A working demo: leads, WhatsApp, Meta ads and payments in one place.">
 <meta property="og:url" content="https://shiv-thakur1509.github.io/crm/">
 <meta property="og:image" content="https://shiv-thakur1509.github.io/work/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does set-up take?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a few working days after our first call."}}, {"@type": "Question", "name": "Is my data safe?", "acceptedAnswer": {"@type": "Answer", "text": "Each business sees only its own data, team members get only the access you give them, and you can export your data at any time."}}, {"@type": "Question", "name": "Who pays for WhatsApp messages?", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp Business messages are billed by Meta to your own WhatsApp Business account at Meta's rates. Our plan does not include Meta's message charges."}}, {"@type": "Question", "name": "Can I cancel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Plans are monthly. If you stop, your CRM becomes read-only and you can still export your data."}}]}</script>
-<link rel="preload" as="image" href="../work/lightspeed-m.webp" media="(max-width:760px)">
-<link rel="preload" as="image" href="../work/lightspeed.webp" media="(min-width:761px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +34,6 @@ header .w{display:flex;align-items:center;gap:18px;height:72px}
 header nav{display:flex;gap:22px;font-size:15px}header nav a{text-decoration:none;color:#d3d3d6}header nav a:hover{color:#fff}
 .hero{position:relative;padding:76px 0 44px;isolation:isolate}
 #demo,.sec,.end,footer{position:relative;z-index:1}.hero::before{content:"";pointer-events:none;position:absolute;inset:-72px 0 -420px;z-index:-1;background:linear-gradient(180deg,rgba(5,5,6,.5),rgba(5,5,6,.72) 55%,#050506),url(../work/lightspeed.webp) 50% 40%/cover}
-@media(max-width:760px){.hero::before{background:linear-gradient(180deg,rgba(5,5,6,.5),rgba(5,5,6,.72) 55%,#050506),url(../work/lightspeed-m.webp) 50% 40%/cover}}
 .hero h1{font-size:clamp(36px,5.6vw,82px);max-width:15ch}
 .hero p{max-width:58ch;font-size:18px;color:#dcdce0;margin:22px 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -104,7 +99,7 @@ dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;margin:0}dt{col
 #gate{position:absolute;inset:0;z-index:8;display:none;align-items:flex-start;justify-content:center;padding-top:56px}.lock.off #gate{display:flex}
 .gc{width:min(470px,100%);background:#f7f7f5;color:#17181b;color-scheme:light;border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 90px rgba(0,0,0,.7);position:sticky;top:96px}.gc h2{font-size:25px;line-height:1.08}.gc p{color:#55575f;font-size:15px}.gc .or{display:flex;align-items:center;gap:12px;color:#55575f;font-size:14px}.gc .or::before,.gc .or::after{content:"";flex:1;height:1px;background:#d9d9d4}
 .gc select,.cs{min-height:48px;border-radius:11px;border:1px solid #c9c9c4;background:#fff;color:#17181b;padding:0 12px;font-size:16px;width:100%}.gb1{min-height:50px;border:0;border-radius:11px;background:#17181b;color:#fff;font-weight:700;font-size:16px}.gb1.p{background:var(--pink);color:#120309}.gc [role=status]{font-size:14px;min-height:1.4em}
-.where{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px;min-height:42px;font-size:15px;color:#d6d6da}.where button{background:none;border:0;border-bottom:1px solid var(--pink);padding:4px 0;font-weight:600}
+.where{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px;font-size:15px;color:#d6d6da}.where button{background:none;border:0;border-bottom:1px solid var(--pink);padding:4px 0;font-weight:600}
 #plan{min-height:38px;border-radius:9px;border:1px solid color-mix(in srgb,var(--t) 22%,var(--p));background:var(--p);color:var(--t);padding:0 8px;font-size:14px;font-weight:600}
 .lk{max-width:430px;margin:60px auto 0;text-align:center;display:flex;flex-direction:column;gap:13px;align-items:center;padding:30px!important}.lk b{font-size:20px}
 .cz label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--m)}.cz input{min-height:42px;border:1px solid color-mix(in srgb,var(--t) 22%,var(--p));border-radius:9px;background:var(--p);color:var(--t);padding:0 11px;font-size:16px;width:100%}.cz h4{margin:6px 0 0;font-size:15px}.cz .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -122,56 +117,24 @@ footer{background:#2a0610;padding:26px 0;font-size:14px;color:#d9c4ca}footer .w{
 @media(max-width:640px){.w{padding:0 16px}.hero{padding:48px 0 28px}.hero p{font-size:17px}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}.gc{padding:22px}#gate{padding-top:20px}.ch{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.cl{display:flex;border-right:0;border-bottom:1px solid var(--l)}.cl button{flex:none;width:auto;border-bottom:0;border-right:1px solid var(--l)}.cl span{display:none}#view{padding:12px}#bar{padding:10px 12px}.logo{font-size:12.5px;gap:8px}.logo small{display:none}header .w{gap:10px}header .pill{padding:0 14px;min-height:42px;font-size:14px}.kb{grid-template-columns:repeat(5,232px)}.sec{padding-top:72px}}
 @media(hover:none),(max-width:980px){.mv{display:block}.k1{cursor:default}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-/* faq + book a demo */
-.faq details{border-bottom:1px solid rgba(255,255,255,.12);padding:16px 0}.faq summary{cursor:pointer;font-weight:600;font-size:17px}.faq details p{color:#b8b8be;margin-top:10px;max-width:760px}
-.bk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-top:24px;max-width:820px}.bk .w2{grid-column:1/-1}
-.bk label,.bkt{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#b8b8be}.bkt>div{display:flex;gap:8px}.bkt select{flex:0 0 108px}
-.bk input:not([type=checkbox]),.bk select{min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:#0a0a0e;color:#eee;font-size:16px;width:100%}
-.bk .bkc{flex-direction:row;align-items:flex-start;gap:10px}.bk .bkc input{width:20px;height:20px;accent-color:#FF5C9A;flex:none}
-.bk .err{color:#ff8a8a;font-size:14px}.bk .err a{color:#fff}.ok-box{border:1px solid rgba(95,212,154,.4);border-radius:18px;padding:24px;margin-top:24px;background:rgba(95,212,154,.06)}.ok-box p{color:#b8b8be;margin-top:8px}.ok-box a{color:#FF5C9A}
-@media(max-width:640px){.bk{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="w"><a class="logo" href="../" aria-label="The Transcendence, home"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26c0-11 7-18 20-20-2 12-9 19-20 20z" fill="#FF5C9A"/><path d="M6 26 18 14" stroke="#050506" stroke-width="2"/></svg><span><small>THE</small> TRANSCENDENCE</span></a><nav aria-label="Page"><a href="../#services">Services</a><a href="#demo">Live demo</a><a href="#business">Your business</a><a href="#prices">Prices</a><a href="#start">How it starts</a><a href="#faq">FAQ</a></nav><a class="pill w1" href="#book">Get this CRM</a></div></header>
+<header><div class="w"><a class="logo" href="../" aria-label="The Transcendence, home"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26c0-11 7-18 20-20-2 12-9 19-20 20z" fill="#FF5C9A"/><path d="M6 26 18 14" stroke="#050506" stroke-width="2"/></svg><span><small>THE</small> TRANSCENDENCE</span></a><nav aria-label="Page"><a href="../#services">Services</a><a href="#demo">Live demo</a><a href="#business">Your business</a><a href="#prices">Prices</a><a href="#start">How it starts</a></nav><a class="pill w1" href="../#start-crm">Get this CRM</a></div></header>
 <main>
-<section class="hero"><div class="w"><h1>The CRM built around your business</h1><p>An ad brings a lead, the lead lands in your CRM, you reply on WhatsApp and you get paid. Pick your business below and try it yourself.</p><div class="cta"><a class="pill w1" href="#demo" id="tourlink">Watch how it works</a><a class="pill" href="#book">Ask for yours</a></div></div></section>
+<section class="hero"><div class="w"><h1>The CRM built around your business</h1><p>An ad brings a lead, the lead lands in your CRM, you reply on WhatsApp and you get paid. Pick your business below and try it yourself.</p><div class="cta"><a class="pill w1" href="#demo" id="tourlink">Watch how it works</a><a class="pill" href="../#start-crm">Ask for yours</a></div></div></section>
 <section id="demo" aria-label="Live CRM demo"><div class="w">
-<div class="where" id="where"></div><div class="lock off" id="lock"><div id="gate"><div class="gc"><h2>Where is your business?</h2><p>Tap “Use my location” or choose your country. You then see the demo and the prices for your country.</p><button class="gb1 p" id="locb">Use my location</button><div class="or">or choose</div><select id="csel" aria-label="Country"></select><button class="gb1" id="cgo">Show the demo</button><span role="status" id="gmsg"></span><p style="font-size:13.5px">Your location stays on your phone or computer. We only keep the country.</p></div></div><div class="pick" id="pick" role="group" aria-label="Choose a business"><button data-i="0">Real estate</button><button data-i="1">Clinic</button><button data-i="2">Cafe</button><button data-i="3">Restaurant</button><button data-i="4">Gym</button><button data-i="5">Salon</button><button data-i="6">Home services</button><button data-i="7">Retail shop</button><button data-i="8">Startup</button><button data-i="9">Club</button></div>
-<div class="steps" id="steps"><button id="play">▶ Play</button><button data-t="0"><b>Meta ads</b>Your ad brings a lead</button><button data-t="1"><b>Leads</b>It lands in your CRM</button><button data-t="2"><b>Leads</b>Mark it green or red</button><button data-t="3"><b>WhatsApp</b>Reply on WhatsApp</button><button data-t="4"><b>Payments</b>Win it and get paid</button></div>
+<div class="where" id="where"></div><div class="lock off" id="lock"><div id="gate"><div class="gc"><h2>Where is your business?</h2><p>Press Allow when your browser asks for your location. You then see the demo and the prices for your country.</p><button class="gb1 p" id="locb">Use my location</button><div class="or">or choose</div><select id="csel" aria-label="Country"></select><button class="gb1" id="cgo">Show the demo</button><span role="status" id="gmsg"></span><p style="font-size:13.5px">Your location stays on your phone or computer. We only keep the country.</p></div></div><div class="pick" id="pick" role="group" aria-label="Choose a business"></div>
+<div class="steps" id="steps"><button id="play">▶ Play</button></div>
 <div id="app"><aside id="side"><div id="biz"></div><div id="nav" style="display:contents"></div><p>Demo with made-up people and numbers.</p></aside><div id="main"><div id="bar"></div><div id="view" tabindex="-1"></div></div><div id="dr" role="dialog" aria-label="Lead details"></div><div id="ts" role="status"></div></div></div>
 <p class="small">This is a demo: every name, number and reply is made up, and nothing is really sent. In your own CRM, WhatsApp and Meta are connected to your business accounts during set-up, once Meta has approved them.</p>
 </div></section>
 <section class="sec" id="business"><div class="w"><h2>What it does for your business</h2><p>Choose your trade to see what is inside, how a normal day looks, and what gets better.</p><div class="btabs" id="btabs" role="group" aria-label="Choose a business"></div><div class="bp" id="bp" aria-live="polite"></div><div class="bcta" id="bcta"></div></div></section>
-<section class="sec" id="prices"><div class="w"><h2>Monthly plans</h2><p id="pintro"></p><div class="pr" id="pr"></div><details class="cmp" id="compare"><summary>Compare everything in each plan</summary><div class="sc" id="cmp"></div></details><p class="small">Launch bookings are open. The price depends on the country your business is in. We confirm it and your start date with you before you pay anything. WhatsApp messages and ad budgets are billed by Meta and are not part of the plan.</p></div></section>
+<section class="sec" id="prices"><div class="w"><h2>Monthly plans</h2><p id="pintro"></p><div class="pr" id="pr"></div><details class="cmp"><summary>Compare everything in each plan</summary><div class="sc" id="cmp"></div></details><p class="small">Launch bookings are open. The price depends on the country your business is in. We confirm it and your start date with you before you pay anything. WhatsApp messages and ad budgets are billed by Meta and are not part of the plan.</p></div></section>
 <section class="sec" id="start"><div class="w"><h2>From first call to first lead</h2><ol class="how"><li><b>Tell us how you work</b><span>Who enquires, what you ask them, and how a sale happens today.</span></li><li><b>We build your CRM</b><span>Your stages, your fields, your colours, with your existing customers moved in.</span></li><li><b>We connect your channels</b><span>Website form first, then your WhatsApp Business number and Meta ad account.</span></li><li><b>Your team learns it</b><span>A short walkthrough, then your monthly plan begins.</span></li></ol></div></section>
-<section class="sec" id="faq"><div class="w"><h2>Questions people ask</h2>
-<div class="faq">
-<details><summary>How long does set-up take?</summary><p>Usually a few working days after our first call. We set up your stages, fields, team members and theme, import your existing leads from Excel if you have them, and show you around on a short call.</p></details>
-<details><summary>Is my data safe?</summary><p>Each business sees only its own data. Logins use strong passwords and your team members get only the access you give them. You can export your data at any time, and we never sell or share it.</p></details>
-<details><summary>Who pays for WhatsApp messages?</summary><p>WhatsApp Business messages are billed by Meta to your own WhatsApp Business account, at Meta's rates for your country. Our monthly plan does not include Meta's message charges. Replies within 24 hours of a customer's message are free under Meta's current rules.</p></details>
-<details><summary>Can I cancel?</summary><p>Yes. Plans are monthly. If you stop, your CRM becomes read-only and you can still export your data. Nothing is deleted without your say.</p></details>
-<details><summary>Can you change the stages and fields later?</summary><p>Yes. How often depends on your plan: at set-up on Starter, every month on Plus, any time on Pro.</p></details>
-</div></div></section>
-<section class="sec" id="book"><div class="w"><h2>Book a demo</h2><p>Tell us your business and we will show you your own version, with your stages and your services.</p>
-<form class="bk" data-leads data-form="crm-demo" novalidate>
-<label>Your name<input name="name" maxlength="100" autocomplete="name" required></label>
-<div class="bkt"><label for="bkTel">Phone or WhatsApp</label><div><select name="cc" aria-label="Country code"></select><input id="bkTel" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel-national" required></div></div>
-<label>Business name<input name="business" maxlength="150" autocomplete="organization"></label>
-<label>Business type<select name="business_type"><option value="">Choose one</option><option>Real estate</option><option>Clinic / dentist</option><option>Cafe</option><option>Restaurant</option><option>Gym</option><option>Salon</option><option>Home services</option><option>Retail shop</option><option>Startup / agency</option><option>Club / nightclub</option><option>Other</option></select></label>
-<label class="w2">Best time to call (optional)<input name="message" maxlength="300" placeholder="e.g. weekdays after 4 pm"></label>
-<input type="hidden" name="services" value="CRM">
-<div hidden><label>Leave this empty<input type="checkbox" name="trap_ok" value="1" tabindex="-1" autocomplete="off"></label></div>
-<label class="bkc w2"><input type="checkbox" name="consent" value="1" required><span>I agree to be contacted about this demo. My details are used only to reply.</span></label>
-<p class="err w2" role="alert"></p>
-<div class="w2"><button class="pill w1" type="submit">Book my demo</button></div>
-</form>
-<div class="ok-box" hidden><h3>Thank you, we got it</h3><p>We will call you to fix a time. Faster? <a data-wa-done target="_blank" rel="noopener" href="#book">Send it on WhatsApp</a>.</p></div>
-</div></section>
-<section class="end"><div class="w"><h2>Want this with your name on it?</h2><p>Tell us your business and we will show you your own version, with your stages and your services.</p><a class="pill w1" href="#book">Get this CRM</a></div></section>
+<section class="end"><div class="w"><h2>Want this with your name on it?</h2><p>Tell us your business and we will show you your own version, with your stages and your services.</p><a class="pill w1" href="../#start-crm">Get this CRM</a></div></section>
 </main>
 <footer><div class="w"><span>© 2026 The Transcendence</span><span><a href="../">Home</a> · <a href="../#services">Services</a> · Space photo: <a href="https://www.vecteezy.com/free-photos" target="_blank" rel="noopener">Vecteezy</a></span></div></footer>
-<script src="../site-config.js"></script>
 <script src="kit.js?v=2"></script>
 <script src="themes.js"></script>
 <script>
@@ -179,7 +142,7 @@ footer{background:#2a0610;padding:26px 0;font-size:14px;color:#d9c4ca}footer .w{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let CO='',CUR='USD',PLAN='pro',MY={};
-const KEYS=['realestate','dentist','cafe','restaurant','gym','salon','home','retail','startup','club'];
+const KEYS=['realestate','dentist','cafe','restaurant','gym','salon','home','retail','startup'];
 /* demo amounts, turned into the visitor's currency and rounded */
 const usd=n=>{let x=n*KIT.cur[CUR][1];if(CUR!=='USD'&&x>=100){const k=10**(Math.floor(Math.log10(x))-1);x=Math.round(x/k)*k}return money(Math.round(x),CUR)};
 const loc=t=>String(t).replace(/\$([\d,]+)/g,(m,v)=>usd(+v.replace(/,/g,'')));
@@ -194,8 +157,7 @@ const IND=[
 ['Salon','Velvet Studio','#b02a6b',['New','Contacted','Booked','Visited','Lost'],['Bridal make-up','Hair colour','Spa package','Cut and style'],[650,140,220,55],'Bookings',['Client','Service','When','Status'],[['Olivia Grant','Hair colour','Today 15:00','Booked'],['Noah Reed','Cut','Today 16:00','In service'],['Mia Torres','Spa package','Fri 12:00','Booked'],['Liam Walsh','Cut','Sat 10:00','Booked']],['How much is hair colour for long hair?','Friday at 2 please.'],['Bridal season','Colour offer','Spa gift cards'],['Bookings by staff member','Packages and sittings left','Win-back messages for quiet clients']],
 ['Home services','QuickFix Plumbing','#0f766e',['New','Contacted','Quote sent','Won','Lost'],['Burst pipe','New boiler','Bathroom refit','Blocked drain'],[280,2600,7400,150],'Jobs',['Customer','Job','When','Status'],[['Olivia Grant','Blocked drain','Today 13:00','On the way'],['Noah Reed','Boiler service','Today 16:00','Scheduled'],['Mia Torres','Tap repair','Wed 09:00','Scheduled'],['Liam Walsh','Bathroom refit','Mon 08:00','In progress']],['Water is leaking under the sink. Can someone come today?','Yes, 2 pm is fine. The gate code is open.'],['Emergency call-out','Boiler replacement','Bathroom refits'],['Call-outs and urgent jobs','Quotes sent and accepted','Jobs, technicians and invoices']],
 ['Retail shop','Linden & Co','#8a5a00',['New','Contacted','Interested','Bought','Lost'],['Oak table','Gift hamper','Bulk order','Floor lamp'],[890,120,2300,160],'Orders',['Customer','Items','Delivery','Status'],[['Olivia Grant','Floor lamp','Tomorrow','Packed'],['Noah Reed','Gift hamper x3','Wed','Placed'],['Mia Torres','Oak table','Fri','Placed'],['Liam Walsh','Cushions','Today','Delivered']],['Is the oak table in stock? Do you deliver?','Delivery on Friday works. I will take it.'],['New collection','Gift hampers','Visit our store'],['Orders from enquiry to delivery','Regulars and what they like','Offers to the right customers']],
-['Startup','Northbeam','#2f3fb5',['New','Call booked','Proposal','Won','Lost'],['Team plan','Pilot project','Yearly contract','Integration'],[1800,4500,12000,3200],'Projects',['Project','Client','Deadline','Status'],[['Onboarding','Grant & Co','10 Jan','Active'],['Pilot','Reed Labs','22 Jan','Planned'],['Data import','Torres Ltd','15 Dec','Review'],['Launch','Walsh Media','30 Nov','Finished']],['Could we see a demo for a team of 20?','Looks good. Please send the proposal.'],['Book a demo','Case study','Founder webinar'],['Deals from call to contract','Projects with owners and dates','Invoices sent, paid and overdue']],
-['Club','Velvet Room','#7c3aed',['New','Contacted','Table booked','Visited','Lost'],['Table for 6','Birthday table','Guest list','VIP booth'],[300,450,0,900],'Tables',['Guest','Table','When','Status'],[['Olivia Grant','T4 · 6 guests','Sat 23:00','Booked'],['Noah Reed','VIP booth','Fri 22:30','Deposit paid'],['Mia Torres','Guest list +3','Tonight','Checked in'],['Liam Walsh','Bar table','Sat 23:30','Pending']],['Can we book a table for 8 this Saturday?','Perfect, please hold it. Paying the deposit now.'],['Saturday night','Ladies night','Guest list'],['Door entries by type with cover charge','Table bookings with minimum spend and deposits','Running tabs that close into a GST bill','Nightly report: entries, bar, tables, expenses, profit']]
+['Startup','Northbeam','#2f3fb5',['New','Call booked','Proposal','Won','Lost'],['Team plan','Pilot project','Yearly contract','Integration'],[1800,4500,12000,3200],'Projects',['Project','Client','Deadline','Status'],[['Onboarding','Grant & Co','10 Jan','Active'],['Pilot','Reed Labs','22 Jan','Planned'],['Data import','Torres Ltd','15 Dec','Review'],['Launch','Walsh Media','30 Nov','Finished']],['Could we see a demo for a team of 20?','Looks good. Please send the proposal.'],['Book a demo','Case study','Founder webinar'],['Deals from call to contract','Projects with owners and dates','Invoices sent, paid and overdue']]
 ].map(a=>({n:a[0],biz:a[1],c:a[2],st:a[3],ask:a[4],val:a[5],sec:a[6],cols:a[7],rows:a[8],say:a[9],camp:a[10],f:a[11]}));
 const NAMES=['Sophie Hale','Ethan Cole','Grace Lin','Lucas Boyd','Ava Murphy','Daniel Kim','Chloe Evans','Ryan Patel','Ella Stone'],SRC=['Instagram','Facebook','Website','WhatsApp','Instagram','Facebook','Referral','Website','Instagram'],AT=[0,0,1,1,2,2,3,3,4],FG=['','g','g','','g','g','g','g','r'];
 let X,S,view='dash',sel=0,q=0,timer=null,uid=100,later=[];
@@ -204,7 +166,7 @@ function load(i){q=i;X=Object.assign({},IND[i],{st:IND[i].st.slice()});if(MY.st&
  const L=NAMES.map((n,k)=>({id:k,n,ask:X.ask[k%4],v:X.val[k%4],s:AT[k],src:SRC[k],f:FG[k],ph:'+1 555 01'+(20+k),log:[['Today','Enquiry from '+SRC[k]]],ms:[['them',X.say[0]]]}));
  [2,3,4,5,6,7].forEach(k=>L[k].ms.push(['me','Thank you, '+L[k].n.split(' ')[0]+'. Happy to help. When can we call you?']));
  S={L,C:X.camp.map((n,k)=>({n,t:['Leads','Traffic','Engagement'][k],sp:[420,180,95][k],l:[28,9,4][k],on:k<2||true})),P:[[L[6].n,X.ask[2],X.val[2]||90,1],[L[7].n,X.ask[3],X.val[3]||60,1],[L[5].n,X.ask[1],X.val[1]||80,0]],con:{Facebook:1,Instagram:1,'Ad account':1,WhatsApp:1}};
- sel=0;paint();$('#biz').innerHTML=`<i>${esc(X.biz[0])}</i>${esc(X.biz)}`;$$('#pick button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});close();draw()}
+ sel=0;paint();$('#biz').innerHTML=`<i>${X.biz[0]}</i>${esc(X.biz)}`;$$('#pick button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});close();draw()}
 const IC={dash:'M4 20V10M10 20V4M16 20v-7M21 20H3',leads:'M3 4h5v16H3zM10 4h5v10h-5zM17 4h4v13h-4z',wa:'M3 21l2-5a9 9 0 113 3z',meta:'M3 15c0-5 2-9 5-9 4 0 5 12 9 12 3 0 4-3 4-6s-1-6-4-6c-4 0-5 12-9 12-3 0-5-1-5-3z',sec:'M4 5h16v16H4zM4 10h16M8 2v5M16 2v5',pay:'M2 5h20v14H2zM2 10h20M6 15h4'};
 const VIEWS=()=>[['dash','Dashboard'],['leads','Leads'],['wa','WhatsApp'],['meta','Meta ads'],['sec',X.sec],['pay','Payments']];
 const first=l=>l.n.split(' ')[0],won=()=>S.L.filter(l=>l.s===3);
@@ -262,14 +224,14 @@ A.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 /* guided tour */
 let star=null;const need=()=>{if(!star||!S.L.includes(star))star=add();return star};
 const T=[['Your ad brings a lead','Meta ads',()=>{star=null;go('meta');after(()=>{need();S.C[0].fl=1;draw();S.C[0].fl=0;toast(star.n+' filled your ad form')},900)}],['It lands in your CRM','Leads',()=>{need().fresh=1;go('leads');star.fresh=0;toast('New lead: '+star.n)}],['Mark it green or red','Leads',()=>{need();go('leads');after(()=>{star.f='';setF(star,'g');toast('Green: worth a follow-up')},900)}],['Reply on WhatsApp','WhatsApp',()=>{need().f='g';sel=star.id;go('wa');after(()=>{if(star.ms.length<2)say(star,`Hello ${first(star)}, thank you for asking about "${star.ask}".`)},800)}],['Win it and get paid','Payments',()=>{need();star.s=2;move(star,3);go('pay');after(()=>{const p=S.P.find(x=>x[5]===star.id);if(p){p[3]=1;p[4]=1;draw();p[4]=0;toast(usd(p[2])+' received from '+star.n)}},1500)}]];
-if(!$('#steps [data-t]'))$('#steps').insertAdjacentHTML('beforeend',T.map((t,i)=>`<button data-t="${i}"><b>${t[1]}</b>${t[0]}</button>`).join(''));
+$('#steps').insertAdjacentHTML('beforeend',T.map((t,i)=>`<button data-t="${i}"><b>${t[1]}</b>${t[0]}</button>`).join(''));
 function mark(i){$$('#steps [data-t]').forEach((b,k)=>b.classList.toggle('on',k===i))}
 function step(i){later.forEach(clearTimeout);later=[];mark(i);T[i][2]();const b=$(`#steps [data-t="${i}"]`),p=$('#steps');if(p.scrollWidth>p.clientWidth)p.scrollTo({left:b.offsetLeft-p.offsetLeft-16,behavior:'smooth'})}
 function stop(){clearTimeout(timer);timer=null;$('#steps').classList.remove('run');$('#play').textContent='▶ Play'}
 function play(){if(!CO){$('#lock').scrollIntoView();return}PLAN='pro';load(q);star=null;$('#steps').classList.add('run');$('#play').textContent='❚❚ Stop';let i=0;const nx=()=>{if(i>=T.length){stop();return}step(i++);timer=setTimeout(nx,4600)};nx()}
 $('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!CO)return;if(b.id!=='play')PLAN='pro';if(b.id==='play'){timer?stop():play()}else{stop();step(+b.dataset.t)}});
 $('#tourlink').addEventListener('click',()=>{if(!timer)setTimeout(play,500)});
-if($$('#pick button').length!==IND.length)$('#pick').innerHTML=IND.map((x,i)=>`<button data-i="${i}">${x.n}</button>`).join('');
+$('#pick').innerHTML=IND.map((x,i)=>`<button data-i="${i}">${x.n}</button>`).join('');
 $('#pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stop();mark(-1);load(+b.dataset.i)}});
 /* what it does, per business */
 let B=0;
@@ -278,12 +240,12 @@ $('#btabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 $('#bcta').addEventListener('click',e=>{if(e.target.closest('[data-try]')){stop();mark(-1);view='dash';load(B);$('#demo').scrollIntoView()}});
 /* prices in the visitor's currency */
 function prices(){const off=KIT.offer;$('#pintro').textContent=!KIT.show?'Three plans, paid monthly. Ask for the one that fits and we send you the price in your own currency.':CO?`Prices for ${cName(CO)}, in ${CUR}. New customers get ${off}% off the first month.`:`New customers get ${off}% off the first month. Choose your country to see prices in your currency.`;
- $('#pr').innerHTML=KIT.plans.map(p=>`<article class="${p.top?'top':''}"><h3>${p.name}${p.top?'<span>Most useful</span>':''}</h3><p>${p.line}</p>${!KIT.show?'':CO?`<div class="pp">${money(p.p[CUR],CUR)} <small>per month</small></div><p class="fm">First month ${money(firstMonth(p.p[CUR],off,CUR),CUR)}</p>`:'<button class="pill" data-where>Show my price</button>'}<ul>${KIT.sell[p.id].map(t=>`<li>${t}</li>`).join('')}</ul><a class="pill" href="#book" data-plan="${p.id}">Ask for ${p.name}</a></article>`).join('');
+ $('#pr').innerHTML=KIT.plans.map(p=>`<article class="${p.top?'top':''}"><h3>${p.name}${p.top?'<span>Most useful</span>':''}</h3><p>${p.line}</p>${!KIT.show?'':CO?`<div class="pp">${money(p.p[CUR],CUR)} <small>per month</small></div><p class="fm">First month ${money(firstMonth(p.p[CUR],off,CUR),CUR)}</p>`:'<button class="pill" data-where>Show my price</button>'}<ul>${KIT.sell[p.id].map(t=>`<li>${t}</li>`).join('')}</ul><a class="pill" href="../#start-crm" data-plan="${p.id}">Ask for ${p.name}</a></article>`).join('');
  const c=v=>v===1?'<span aria-label="included">✓</span>':v===0?'<span aria-label="not included">–</span>':v;
  $('#cmp').innerHTML=`<table><thead><tr><th></th>${KIT.plans.map(p=>`<th>${p.name}${KIT.show&&CO?'<br>'+money(p.p[CUR],CUR):''}</th>`).join('')}</tr></thead><tbody>${KIT.feats.map(f=>`<tr><td>${f[0]}</td><td>${c(f[1])}</td><td>${c(f[2])}</td><td>${c(f[3])}</td></tr>`).join('')}</tbody></table>`}
 const toGate=()=>{$('#lock').classList.add('off');$('#demo').scrollIntoView();$('#locb').focus({preventScroll:true})};
 document.addEventListener('click',e=>{if(e.target.closest('[data-where]')){stop();toGate()}
- const a=e.target.closest('a[href="#book"]');if(a){const p=a.dataset.plan;try{sessionStorage.setItem('tt_crm',JSON.stringify({country:CO,msg:`CRM for: ${IND[B].n}${p?`. Plan: ${pName(p)}${KIT.show&&CO?` (${money(KIT.plans.find(x=>x.id===p).p[CUR],CUR)} per month, first month ${KIT.offer}% off)`:''}`:''}${CO?'. Country: '+cName(CO):''}`}))}catch(x){}}});
+ const a=e.target.closest('a[href="../#start-crm"]');if(a){const p=a.dataset.plan;try{sessionStorage.setItem('tt_crm',JSON.stringify({country:CO,msg:`CRM for: ${IND[B].n}${p?`. Plan: ${pName(p)}${KIT.show&&CO?` (${money(KIT.plans.find(x=>x.id===p).p[CUR],CUR)} per month, first month ${KIT.offer}% off)`:''}`:''}${CO?'. Country: '+cName(CO):''}`}))}catch(x){}}});
 function setCountry(c){CO=c;CUR=curOf(c);store('tt_country',c);$('#csel').value=c;$('#lock').classList.remove('off');$('#app').inert=false;$('#where').innerHTML=`<span>Showing ${CUR} for ${esc(cName(c))}</span><button data-where>Change country</button>`;load(q);prices()}
 /* country from coordinates, worked out on this device */
 const inRing=(x,y,r)=>{let k=false;for(let i=0,j=r.length-2;i<r.length;j=i,i+=2)if((r[i+1]>y)!==(r[j+1]>y)&&x<(r[j]-r[i])*(y-r[i+1])/(r[j+1]-r[i+1])+r[i])k=!k;return k};
@@ -299,12 +261,11 @@ $('#cgo').addEventListener('click',()=>{const c=$('#csel').value;if(c){picked(1)
 const first5=['IN','US','GB','AE','CA','AU'];
 $('#csel').innerHTML='<option value="">Choose your country</option><optgroup label="Common">'+first5.map(c=>`<option value="${c}">${esc(cName(c))}</option>`).join('')+'</optgroup><optgroup label="All countries">'+ISO.filter(c=>!first5.includes(c)).map(c=>[c,cName(c)]).sort((a,b)=>a[1].localeCompare(b[1])).map(([c,n])=>`<option value="${c}">${esc(n)}</option>`).join('')+'</optgroup>';
 {let g='';try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';g=/Calcutta|Kolkata/.test(z)?'IN':z==='Europe/London'?'GB':z==='Asia/Dubai'?'AE':z.startsWith('Australia/')?'AU':((navigator.language||'').split('-')[1]||'').toUpperCase()}catch(e){}if(ISO.includes(g))$('#csel').value=g}
-{const want=(new URLSearchParams(location.search).get('ind')||'').toLowerCase(),alias={clinic:'dentist',dental:'dentist',realestate:'realestate',nightclub:'club'},ix=KEYS.indexOf(alias[want]||want);if(ix>0){q=ix;B=ix}}
-biz(typeof B==='number'?B:0);prices();$('#app').inert=true;
-{const c=store('tt_country');if(ISO.includes(c))setCountry(c);else load(q);
- /* location is asked only when the visitor clicks "Use my location" */}
+biz(0);prices();$('#app').inert=true;
+{const c=store('tt_country');if(ISO.includes(c))setCountry(c);else load(0);
+ /* ask for location as soon as the page opens, unless it is blocked or the visitor already chose */
+ if(!picked()){const q=navigator.permissions&&navigator.permissions.query;if(q)navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state!=='denied')locate(true);else if(!CO)gm('Location is blocked for this site. Please choose your country.')},()=>locate(true));else locate(true)}}
 }
 </script>
-<script src="../assets/site.js" defer></script>
 </body>
 </html>
