@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- security:start -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3tdyOmt7KsSl5bR7SUo2U9NS/RpkjyNiZ1x9bDcYZuQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HpllPTBuRpoSaKbYYwdzOchEDKuyKNTrWUOZtka+vUg=' 'sha256-thwpQqNynyCVzMzDVxPfLXZ/lZXnbXfb7Sez5K8G+4Y='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- security:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -34,6 +34,7 @@ img{display:block;max-width:100%}
 <style>:where(img[width][height]){height:auto}</style>
 </head>
 <body>
+<script data-imgwh>(()=>{const T={"img/f-croissant.jpg":[840,1171],"img/pill-cheers.jpg":[320,187],"img/pill-laugh.jpg":[320,157],"img/pill-table.jpg":[320,183],"img/s-booth.jpg":[720,484],"media/hero-poster.jpg":[1280,720]},fix=i=>{if(i.hasAttribute("width"))return;const d=T[(i.getAttribute("src")||"").replace(/^\.\//,"")];if(d){i.setAttribute("width",d[0]);i.setAttribute("height",d[1])}},run=r=>r.querySelectorAll&&(r.tagName==="IMG"?fix(r):r.querySelectorAll("img:not([width])").forEach(fix));new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(run))).observe(document.documentElement,{childList:true,subtree:true})})()</script>
 
 <style>
 .strip{background:var(--esp);color:var(--butter);font-size:13px;text-align:center;padding:6px 14px;line-height:1.4}
@@ -308,7 +309,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE=matchMedia('(hover: hover) and (pointer: fine)').matches;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const SZ={'d-cappuccino':[382,260],'d-chemex':[371,516],'d-chocolate':[371,499],'d-coldbrew':[159,213],'d-cortado':[300,214],'d-espresso':[370,510],'d-flatwhite':[385,258],'d-icedlatte':[358,213],'d-latte':[320,212],'d-matcha':[382,259],'d-mocha':[383,259],'d-v60':[369,514],'f-baguette':[382,501],'f-banana':[371,511],'f-berry':[383,259],'f-cake':[299,432],'f-cinnamon':[371,516],'f-croissant':[371,517],'f-doughnut':[371,511],'f-grilled':[382,480],'s-alley':[329,512],'s-banana':[385,455],'s-barista':[512,306],'s-booth':[385,259],'s-counter':[513,276],'s-dance1':[383,256],'s-dance2':[385,259],'s-dance3':[382,259],'s-dance4':[382,259],'s-friends':[382,261],'s-front':[382,257],'s-laugh':[385,259],'s-long':[383,292],'s-pourbar':[385,258],'s-shot':[385,257],'s-walk':[383,225]};
-const src=k=>`img/${k}.jpg`;
+const IMGWH={"f-croissant.jpg":[840,1171],"pill-cheers.jpg":[320,187],"pill-laugh.jpg":[320,157],"pill-table.jpg":[320,183],"s-booth.jpg":[720,484]};const wh=k=>{const d=IMGWH[k+".jpg"];return d?`width="${d[0]}" height="${d[1]}" `:""};const src=k=>`img/${k}.jpg`;
 
 /* ---------- data ---------- */
 const CATS=[["all", "All"], ["all2", "Cafe favourites"]];
@@ -326,7 +327,7 @@ $('#flt').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if
 
 /* ---------- counter ---------- */
 const cimg=$('#cimg');
-cimg.innerHTML=FOOD.map((f,i)=>`<img src="${src(f.i)}" alt="${esc(f.a)}" ${i?'loading="lazy" ':''}decoding="async" data-k="${i}"${i?'':' class="on"'}>`).join('');
+cimg.innerHTML=FOOD.map((f,i)=>`<img src="${src(f.i)}" ${wh(f.i)}alt="${esc(f.a)}" ${i?'loading="lazy" ':''}decoding="async" data-k="${i}"${i?'':' class="on"'}>`).join('');
 $('#cl').innerHTML=FOOD.map((f,i)=>`<li><button type="button" data-f="${i}"${i?'':' class="on"'} aria-pressed="${i===0}"><span class="n">${esc(f.n)}</span><span class="t">${esc(f.t)}</span><span class="p">${esc(f.p)}</span></button></li>`).join('');
 let fCur=0;
 function showFood(i){if(i===fCur)return;fCur=i;$$('#cimg img').forEach(im=>im.classList.toggle('on',+im.dataset.k===i));$$('#cl button').forEach(b=>{const on=+b.dataset.f===i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}
