@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- security:start -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TyiJjWm0Ayc219hBRaxqSbQvJFQtqrSDlsKvWNr46DU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-J85Hfq1eC0J/u7mJjfxuboyRQrZgn4HRVJjoK+68r3c='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- security:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -43,14 +43,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 #loader{position:fixed;inset:0;z-index:100;background:#030303;display:flex;align-items:center;justify-content:center;transition:opacity .9s ease,visibility .9s}
 #loader.done{opacity:0;visibility:hidden}
 .ld-c{display:flex;flex-direction:column;align-items:center;gap:18px}
-.ld-dot{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 18px #fff;animation:pulse 1.4s ease-in-out infinite}
+.ld-logo{width:96px;height:96px;overflow:visible;filter:drop-shadow(0 0 22px rgba(255,92,154,.45))}.ld-logo path{fill:none;stroke-linecap:round;stroke-linejoin:round}.ld-logo .lo{stroke:#ffd6e6;stroke-width:.7;stroke-dasharray:100;stroke-dashoffset:100;animation:ldDraw 1.5s cubic-bezier(.6,.1,.3,1) .15s forwards}.ld-logo .lf{fill:#FF5C9A;stroke:none;opacity:0;transform-origin:16px 16px;transform:scale(.86);animation:ldFill .7s ease 1.35s forwards,ldBeat 2.4s ease-in-out 2.2s infinite}.ld-logo .lv{stroke:#030303;stroke-width:2;stroke-dasharray:100;stroke-dashoffset:100;animation:ldDraw .5s ease 1.85s forwards}@keyframes ldDraw{to{stroke-dashoffset:0}}@keyframes ldFill{to{opacity:1;transform:none}}@keyframes ldBeat{50%{transform:scale(1.05)}}@media(prefers-reduced-motion:reduce){.ld-logo .lo,.ld-logo .lv{stroke-dashoffset:0;animation:none}.ld-logo .lf{opacity:1;transform:none;animation:none}}
 @keyframes pulse{50%{transform:scale(1.6);opacity:.6}}
 .ld-msg{margin:0;font-size:12px;color:var(--mut)}
 .ld-num{position:absolute;left:5vw;bottom:9vh;font:800 clamp(40px,6vw,84px)/1 Archivo,sans-serif;font-stretch:125%;font-variant-numeric:tabular-nums}
 .ld-line{position:absolute;left:5vw;right:5vw;bottom:6.5vh;height:1px;background:rgba(255,255,255,.14)}
 .ld-line i{display:block;height:100%;width:0;background:#fff}
 </style>
-<div id="loader" role="status" aria-live="polite"><div class="ld-c"><div class="ld-dot"></div><p class="ld-msg" id="ldMsg">Preparing your launch</p></div><div class="ld-num" id="ldNum">000</div><div class="ld-line"><i id="ldBar"></i></div></div>
+<div id="loader" role="status" aria-live="polite"><div class="ld-c"><svg class="ld-logo" viewBox="0 0 32 32" aria-hidden="true"><path class="lf" d="M6 26c0-11 7-18 20-20-2 12-9 19-20 20z" pathLength="100"/><path class="lo" d="M6 26c0-11 7-18 20-20-2 12-9 19-20 20z" pathLength="100"/><path class="lv" d="M6 26 18 14" pathLength="100"/></svg><p class="ld-msg" id="ldMsg">Preparing your launch</p></div><div class="ld-num" id="ldNum">000</div><div class="ld-line"><i id="ldBar"></i></div></div>
 
 <style>
 #bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 80% 60% at 50% 110%,#15151a,transparent 70%),#050506}
@@ -575,23 +575,21 @@ async function initScene(onP){const T=window.THREE;const cv=$('#stage');if(!T)re
  const white=paint({},0xf4f5f8),pink=paint({envMapIntensity:.3,clearcoat:.6},0xd80a52),dark=new T.MeshStandardMaterial({color:0x24242b,roughness:.36,metalness:.75,envMap:env,envMapIntensity:1.1}),steel=new T.MeshStandardMaterial({color:0xa9adb8,roughness:.26,metalness:.95,envMap:env,envMapIntensity:1.3});
  const rocket=new T.Group(),inner=new T.Group();rocket.add(inner);
  const put=(geo,mat,x,y,z)=>{const m=new T.Mesh(geo,mat);m.position.set(x||0,y||0,z||0);inner.add(m);return m};
- const body=put(new T.CylinderGeometry(.5,.5,6,72),paint({map:rtex,bumpMap:btex,bumpScale:.016,roughness:.3,metalness:.62,clearcoat:.5,envMapIntensity:1.25},0xffffff),0,3.5);body.rotation.y=Math.PI;
- const ogive=(rad,h,a,b,n)=>{const v=[];for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;v.push(new T.Vector2(Math.max(.0001,rad*Math.pow(1-Math.pow(t,1.75),.82)),h*t))}return new T.LatheGeometry(v,64)};
- // glossy dark nose with a red tip
- const teal=paint({roughness:.16,metalness:.5,clearcoat:1,envMapIntensity:.45},0x061a22),red=paint({envMapIntensity:.4},0xd0122e),silver=paint({roughness:.3,metalness:.62,clearcoat:.5,envMapIntensity:1.25},0xc4cad6);
- put(ogive(.5,2.15,0,.16,8),silver,0,6.5);put(ogive(.5,2.15,.16,.93,30),teal,0,6.5);put(ogive(.5,2.15,.93,1,10),red,0,6.5);
- const ringG=new T.TorusGeometry(1,.018,10,72);const band=(y,rad,mat)=>{const m=put(ringG,mat,0,y);m.rotation.x=Math.PI/2;m.scale.set(rad,rad,1);return m};band(6.5,.502,dark);band(6.84,.487,steel);
- // engine
- put(new T.CylinderGeometry(.51,.46,.34,64),dark,0,.4);
- const bell=[];for(let i=0;i<=14;i++){const t=i/14;bell.push(new T.Vector2(.17+.27*Math.pow(t,.6),.32-.5*t))}const bellM=new T.MeshStandardMaterial({color:0x8d8f99,roughness:.3,metalness:.95,envMap:env,envMapIntensity:1.2,side:T.DoubleSide,emissive:0xff6a2a,emissiveIntensity:0});put(new T.LatheGeometry(bell,48),bellM);
- // pointed side boosters and swept white fins
- const b2=document.createElement('canvas');b2.width=512;b2.height=1024;{const x=b2.getContext('2d');x.fillStyle='#ccd1db';x.fillRect(0,0,512,1024);x.strokeStyle='rgba(20,20,24,.3)';x.lineWidth=3;for(const y of [150,420,700]){x.beginPath();x.moveTo(0,y);x.lineTo(512,y);x.stroke()}for(let i=0;i<4;i++){x.beginPath();x.moveTo(i*128+64,0);x.lineTo(i*128+64,1024);x.stroke()}x.fillStyle='#17181c';x.fillRect(0,900,512,60);x.fillStyle='#c2223c';x.fillRect(0,884,512,8)}
- const btx=new T.CanvasTexture(b2);btx.encoding=T.sRGBEncoding;btx.anisotropy=4;const bMat=paint({map:btx,roughness:.3,metalness:.62,clearcoat:.5,envMapIntensity:1.25},0xffffff);
- const shp=a=>{const q=new T.Shape();a.forEach((v,i)=>i?q.lineTo(v[0],v[1]):q.moveTo(v[0],v[1]));return q};const bev={depth:.05,bevelEnabled:true,bevelThickness:.014,bevelSize:.014,bevelSegments:2},fg=new T.ExtrudeGeometry(shp([[0,.5],[.6,-.62],[.64,-1.3],[.34,-1.02],[0,-.72]]),bev),fc=new T.ExtrudeGeometry(shp([[0,1],[.34,.05],[.36,-.75],[0,-.55]]),bev);
- for(const q of [-1,1]){const x=q*.8;put(new T.CylinderGeometry(.29,.29,3.5,52),bMat,x,2.6);put(ogive(.29,1.2,0,1,26),silver,x,4.35);put(new T.CylinderGeometry(.29,.25,.2,44),dark,x,.75);put(new T.CylinderGeometry(.13,.21,.3,32,1,true),bellM,x,.52);
-  put(new T.BoxGeometry(.1,.14,.14),dark,q*.51,4);put(new T.BoxGeometry(.1,.14,.14),dark,q*.51,1.3);
-  const f=new T.Group(),m=new T.Mesh(fg,white);m.position.set(.27,0,-.025);f.add(m);f.position.set(x,1.35,0);f.rotation.y=q>0?0:Math.PI;inner.add(f)}
- for(const a of [-Math.PI/2,Math.PI/2]){const f=new T.Group(),m=new T.Mesh(fc,white);m.position.set(.48,0,-.025);f.add(m);f.position.y=1.1;f.rotation.y=a;inner.add(f)}
+ const bellM=new T.MeshStandardMaterial({color:0x8d8f99,emissive:0xff6a2a,emissiveIntensity:0});
+ // brand logo mark (replaces the rocket): the leaf from the logo, extruded in 3D, with the cut-out vein
+ const LG={};{const U=.25,P=(x,y)=>[(x-16)*U,(16-y)*U];
+  const sh=new T.Shape();sh.moveTo(...P(6,26));sh.bezierCurveTo(...P(6,15),...P(13,8),...P(26,6));sh.bezierCurveTo(...P(24,18),...P(17,25),...P(6,26));
+  const v=new T.Path(),w=.62;v.moveTo(...P(9.2-w,22.8-w));v.lineTo(...P(17.4-w,14.6-w));v.lineTo(...P(17.4+w,14.6+w));v.lineTo(...P(9.2+w,22.8+w));v.closePath();sh.holes.push(v);
+  const D=.9,geo=new T.ExtrudeGeometry(sh,{depth:D,curveSegments:56,bevelEnabled:true,bevelThickness:.2,bevelSize:.13,bevelSegments:5});geo.translate(0,0,-D/2);
+  const mat=paint({roughness:.42,metalness:0,clearcoat:.45,clearcoatRoughness:.2,envMapIntensity:.18,transparent:true,emissive:0xe0145f,emissiveIntensity:.6},0xff2a78);
+  const mesh=new T.Mesh(geo,mat);
+  const op=sh.getSpacedPoints(220).map(q=>new T.Vector3(q.x,q.y,D/2+.21)),lg=new T.BufferGeometry().setFromPoints(op);
+  const lm=new T.LineBasicMaterial({color:0xffd6e6,transparent:true,depthWrite:false}),line=new T.Line(lg,lm);
+  const vp=v.getPoints().concat([v.getPoints()[0]]).map(q=>new T.Vector3(q.x,q.y,D/2+.21)),vl=new T.Line(new T.BufferGeometry().setFromPoints(vp),lm);
+  const gc2=document.createElement('canvas');gc2.width=gc2.height=128;{const x=gc2.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,92,154,.9)');g.addColorStop(.35,'rgba(255,92,154,.35)');g.addColorStop(1,'rgba(255,92,154,0)');x.fillStyle=g;x.fillRect(0,0,128,128)}
+  const halo=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(gc2),blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:0}));halo.scale.set(11,11,1);halo.position.z=-1.2;
+  const grp=new T.Group();grp.add(halo,mesh,line,vl);grp.position.y=3.6;inner.add(grp);
+  Object.assign(LG,{grp,mesh,mat,line,vl,lm,halo,N:op.length,VN:vp.length})}
  // flame
  const fm=new T.ShaderMaterial({uniforms:{uT:{value:0},uC1:{value:new T.Color('#ffd9a0')},uC2:{value:new T.Color('#ff4a2f')}},vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 vU;uniform float uT;uniform vec3 uC1,uC2;void main(){float x=(vU.x-.5)*7.,d=(1.-vU.y)*10.-1.6;float w=.25+.009*sin(d*2.6-uT*22.)+.006*sin(d*5.3-uT*37.)+.012*d;float on=smoothstep(-.1,.12,d),end=1.-smoothstep(4.8,8.,d);float core=exp(-pow(x/w,2.)*1.5)*on*end,mid=exp(-pow(x/(w*1.9),2.))*on*end;float halo=exp(-(x*x*.62+pow((d-1.6)*.36,2.)))*(1.-smoothstep(6.,8.4,d));float ed=smoothstep(0.,.12,vU.x)*smoothstep(1.,.88,vU.x)*smoothstep(1.,.9,vU.y);vec3 c=(vec3(1.15,1.1,1.)*core+uC1*mid*.95+uC2*halo*.62)*ed;gl_FragColor=vec4(c,clamp(max(c.r,max(c.g,c.b)),0.,1.));}',transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor});
  const flame=new T.Group(),fo=new T.Mesh(new T.PlaneGeometry(7,10),fm),fi=fo;fo.position.y=1.6-5;flame.add(fo);
@@ -641,7 +639,7 @@ async function initScene(onP){const T=window.THREE;const cv=$('#stage');if(!T)re
    const near=Math.exp(-(dx*dx*.17+Math.max(0,dy)*.3))*heat;tmp.copy(CC).lerp(CM,clamp(near*1.5+.07*heat)).lerp(CH,clamp((near-.5)*1.5));q.m.material.color.copy(tmp);q.m.material.opacity=op*Math.min(1,L*9)*clamp((1-L)*2.6)*(q.back?.85:.95)}
   base.scale.set(5.5,3.4,1);base.position.set(0,.35,0);base.material.opacity=op*heat*.5};
  onP(.96,'Final checks');
- const st={wire,wU,net,mars,rM,rA,drawSmoke,lamp,bellM,cam,R,scene,rocket,inner,flame,fo,fi,glow,stars,earth,eM,eC,moon,Vh:6.3,Vw:11};
+ const st={LG,wire,wU,net,mars,rM,rA,drawSmoke,lamp,bellM,cam,R,scene,rocket,inner,flame,fo,fi,glow,stars,earth,eM,eC,moon,Vh:6.3,Vw:11};
  st.size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();st.Vh=Math.tan(cam.fov*Math.PI/360)*cam.position.z;st.Vw=st.Vh*cam.aspect};
  st.size();return st}
 
@@ -742,9 +740,9 @@ function tick(now){const dt=Math.min(.033,(now-lastT)/1000);lastT=now;const y=sc
  {const v=Math.min(ramp(cp,.05,.93,.09),S.cl),e=$('#cloudTx');e.style.opacity=v.toFixed(3);e.style.visibility=v<.01?'hidden':'visible';e.style.transform=`translateY(${((.5-cp)*70).toFixed(1)}px)`}
  if(G){const g=G;g.stars.material.opacity=S.stars;g.stars.position.y=prog*30;
   // rocket
-  if(o.R){if(!!o.R.c!==!!S.inC){S.inC=!!o.R.c;S.snapR=true}if(S.snapR){S.rk={x:o.R.x,y:o.R.y,s:o.R.s,rz:o.R.rz,z:o.R.z||0};S.snapR=false}else{S.rk.x=lerp(S.rk.x,o.R.x,k);S.rk.y=lerp(S.rk.y,o.R.y,k);S.rk.s=lerp(S.rk.s,o.R.s,k);S.rk.rz=lerp(S.rk.rz,o.R.rz,k);S.rk.z=lerp(S.rk.z||0,o.R.z||0,k)}g.rocket.visible=true;const sh=o.shake&&!RM?o.shake:0;g.rocket.position.set(S.rk.x+(Math.random()-.5)*sh,S.rk.y+(Math.random()-.5)*sh*.5,S.rk.z||0);g.rocket.scale.setScalar(S.rk.s);g.rocket.rotation.z=S.rk.rz;g.inner.rotation.y=RM?0:Math.sin(now/2200)*.28}
+  if(o.R){if(!!o.R.c!==!!S.inC){S.inC=!!o.R.c;S.snapR=true}if(S.snapR){S.rk={x:o.R.x,y:o.R.y,s:o.R.s,rz:o.R.rz,z:o.R.z||0};S.snapR=false}else{S.rk.x=lerp(S.rk.x,o.R.x,k);S.rk.y=lerp(S.rk.y,o.R.y,k);S.rk.s=lerp(S.rk.s,o.R.s,k);S.rk.rz=lerp(S.rk.rz,o.R.rz,k);S.rk.z=lerp(S.rk.z||0,o.R.z||0,k)}g.rocket.visible=true;const sh=o.shake&&!RM?o.shake:0;g.rocket.position.set(S.rk.x+(Math.random()-.5)*sh,S.rk.y+(Math.random()-.5)*sh*.5,S.rk.z||0);g.rocket.scale.setScalar(S.rk.s);g.rocket.rotation.z=S.rk.rz*.3;{const L=g.LG,bt=RM?1:clamp((now-(S.lgT0||now+1))/2600),d=sm(clamp(bt/.5)),f=sm(clamp((bt-.32)/.45)),gl=bt<1?Math.sin(clamp((bt-.55)/.45)*Math.PI):0;L.line.geometry.setDrawRange(0,Math.max(2,Math.round(d*L.N)));L.vl.geometry.setDrawRange(0,f>0?L.VN:0);L.mesh.scale.set(1,1,.04+.96*f);L.mat.opacity=f;L.mesh.visible=f>.01;L.lm.opacity=lerp(1,.35,f);L.halo.material.opacity=.35+gl*.65;L.halo.scale.setScalar(9+gl*5+(RM?0:Math.sin(now/900)*.6));g.inner.rotation.y=RM?0:Math.sin(now/2200)*.32+(1-f)*1.6;L.grp.position.y=3.6+(RM?0:Math.sin(now/1300)*.12)}}
   else{g.rocket.visible=false;S.snapR=true}
-  S.flame=lerp(S.flame||0,o.flame,fe(.15));S.blue=lerp(S.blue||0,o.blue,fe(.08));g.flame.visible=S.flame>.02;const fl=S.flame*(RM?1:(.92+Math.random()*.16));g.flame.scale.set(1,fl,1);g.fo.material.uniforms.uT.value=now/1000;g.fi.material.uniforms.uT.value=now/1000;
+  S.flame=lerp(S.flame||0,o.flame,fe(.15));S.blue=lerp(S.blue||0,o.blue,fe(.08));g.flame.visible=false;const fl=S.flame*(RM?1:(.92+Math.random()*.16));g.flame.scale.set(1,fl,1);g.fo.material.uniforms.uT.value=now/1000;g.fi.material.uniforms.uT.value=now/1000;
   g.fo.material.uniforms.uC1.value.setRGB(lerp(1,.75,S.blue),lerp(.85,.85,S.blue),lerp(.63,1,S.blue));g.fo.material.uniforms.uC2.value.setRGB(lerp(1,.22,S.blue),lerp(.2,.42,S.blue),lerp(.16,1,S.blue));g.glow.material.opacity=S.flame*.45;g.lamp.intensity=fl*2.2;g.lamp.color.copy(g.fo.material.uniforms.uC1.value);g.bellM.emissiveIntensity=S.flame*.9;g.glow.material.color.setRGB(lerp(1,.6,S.blue),lerp(.8,.75,S.blue),lerp(.65,1,S.blue));
   if(o.LA&&o.LA.f>.005){const q=o.LA;g.mars.visible=true;g.mars.position.set(q.mx*2,q.my*2,-20);g.mars.scale.setScalar(q.ms*2);g.rM.material.uniforms.uO.value=q.f;g.rM.material.uniforms.uF.value=q.heat;g.rA.material.uniforms.uC.value.setRGB(.8,.36,.17).multiplyScalar(clamp(q.f*2.5-1.5));if(!RM)g.rM.rotation.y+=dt*.012;g.drawSmoke(q.sx,q.sy,q.ss,q.pw,q.heat*(RM?1:.94+Math.random()*.06),q.f,RM?3:now/1000)}else{g.mars.visible=false;g.drawSmoke(0,0,1,0,0,0,0)}
   if(S.cl>.004){const c=cloudP(y),n=RM?0:now/1000;g.wire.visible=true;g.wU.uO.value=S.cl;g.wU.uT.value=n*.7+c*12;g.wire.position.y=-7-c*1.2;g.net.position.set(Math.sin(n*.11)*.7,6.2+c*1.2+Math.cos(n*.13)*.5,0);g.net.rotation.z=Math.sin(n*.05)*.05}else g.wire.visible=false;
@@ -753,7 +751,7 @@ function tick(now){const dt=Math.min(.033,(now-lastT)/1000);lastT=now;const y=sc
   if(o.M){if(!!o.M.c!==!!S.inM){S.inM=!!o.M.c;S.snapM=true}if(S.snapM){S.mk={...o.M};S.snapM=false}else{S.mk.x=lerp(S.mk.x,o.M.x,k);S.mk.y=lerp(S.mk.y,o.M.y,k);S.mk.s=lerp(S.mk.s,o.M.s,k)}g.moon.visible=true;g.moon.position.set(S.mk.x,S.mk.y,o.M.z||-2);g.moon.material.opacity=o.M.f==null?1:o.M.f;g.moon.material.color.set(o.M.c?0xa8d4f2:0xffffff);g.moon.scale.setScalar(S.mk.s);g.moon.rotation.y+=RM?0:dt*.03}else{g.moon.visible=false;S.snapM=true}
   g.R.render(g.scene,g.cam);
   // smoke plume from the engine during liftoff
-  if(FL&&o.plume&&g.rocket.visible){const v=new THREE.Vector3(0,-.2,0);g.rocket.localToWorld(v);v.project(g.cam);const sx=v.x*.5+.5,sy=v.y*.5+.5;if(sy>-.1){FL.splat(sx+(Math.random()-.5)*.03,Math.max(.01,sy),(Math.random()-.5)*1200,-500-Math.random()*500,[.07,.07,.075])}}
+  if(0&&FL&&o.plume&&g.rocket.visible){const v=new THREE.Vector3(0,-.2,0);g.rocket.localToWorld(v);v.project(g.cam);const sx=v.x*.5+.5,sy=v.y*.5+.5;if(sy>-.1){FL.splat(sx+(Math.random()-.5)*.03,Math.max(.01,sy),(Math.random()-.5)*1200,-500-Math.random()*500,[.07,.07,.075])}}
  }
  if(FL){if(mx>=0){const dx=mx-pmx,dy=my-pmy;if(Math.abs(dx)+Math.abs(dy)>0){FL.splat(mx,my,dx*P_F,dy*P_F,[.07,.07,.075]);pmx=mx;pmy=my}}
   if(now-lastAuto>3400){lastAuto=now;const ax=.2+Math.random()*.6,ay=.25+Math.random()*.5,an=Math.random()*6.28;FL.splat(ax,ay,Math.cos(an)*700,Math.sin(an)*700,[.035,.035,.038])}
@@ -845,7 +843,7 @@ async function boot(){measure();cloudBg();milkyBg();groundBg();onP(.03);
  if(!RM){try{FL=initFluid($('#fluid'))}catch(e){FL=null}}if(!FL)$('#fluid').style.display='none';
  await Promise.race([Promise.all([MOB?'lightspeed-m':'lightspeed'].map(n=>{const im=new Image();im.src='work/'+n+'.webp';return im.decode().catch(()=>{})})),new Promise(r=>setTimeout(r,4000))]);
  onP(1,'Ready for launch');await new Promise(r=>setTimeout(r,650));
- started=true;ldNum.textContent='100';ldBar.style.width='100%';$('#loader').classList.add('done');document.body.classList.add('lit');
+ started=true;S.lgT0=performance.now();ldNum.textContent='100';ldBar.style.width='100%';$('#loader').classList.add('done');document.body.classList.add('lit');
  measure();if(0){for(let i=0;i<5;i++){const an=i/5*6.28;FL.splat(.5+Math.cos(an)*.05,.42+Math.sin(an)*.05,Math.cos(an)*1500,Math.sin(an)*1500,[.09,.09,.095])}}
  lastT=performance.now();requestAnimationFrame(tick)}
 addEventListener('resize',()=>{measure();if(G)G.size();if(FL)FL.resize()});
