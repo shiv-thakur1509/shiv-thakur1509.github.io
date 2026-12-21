@@ -18,6 +18,8 @@
 <meta property="og:image" content="https://shiv-thakur1509.github.io/work/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does set-up take?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a few working days after our first call."}}, {"@type": "Question", "name": "Is my data safe?", "acceptedAnswer": {"@type": "Answer", "text": "Each business sees only its own data, team members get only the access you give them, and you can export your data at any time."}}, {"@type": "Question", "name": "Who pays for WhatsApp messages?", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp Business messages are billed by Meta to your own WhatsApp Business account at Meta's rates. Our plan does not include Meta's message charges."}}, {"@type": "Question", "name": "Can I cancel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Plans are monthly. If you stop, your CRM becomes read-only and you can still export your data."}}]}</script>
+<link rel="preload" as="image" href="../work/lightspeed-m.webp" media="(max-width:760px)">
+<link rel="preload" as="image" href="../work/lightspeed.webp" media="(min-width:761px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -36,6 +38,7 @@ header .w{display:flex;align-items:center;gap:18px;height:72px}
 header nav{display:flex;gap:22px;font-size:15px}header nav a{text-decoration:none;color:#d3d3d6}header nav a:hover{color:#fff}
 .hero{position:relative;padding:76px 0 44px;isolation:isolate}
 #demo,.sec,.end,footer{position:relative;z-index:1}.hero::before{content:"";pointer-events:none;position:absolute;inset:-72px 0 -420px;z-index:-1;background:linear-gradient(180deg,rgba(5,5,6,.5),rgba(5,5,6,.72) 55%,#050506),url(../work/lightspeed.webp) 50% 40%/cover}
+@media(max-width:760px){.hero::before{background:linear-gradient(180deg,rgba(5,5,6,.5),rgba(5,5,6,.72) 55%,#050506),url(../work/lightspeed-m.webp) 50% 40%/cover}}
 .hero h1{font-size:clamp(36px,5.6vw,82px);max-width:15ch}
 .hero p{max-width:58ch;font-size:18px;color:#dcdce0;margin:22px 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -124,7 +127,7 @@ footer{background:#2a0610;padding:26px 0;font-size:14px;color:#d9c4ca}footer .w{
 .bk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-top:24px;max-width:820px}.bk .w2{grid-column:1/-1}
 .bk label,.bkt{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#b8b8be}.bkt>div{display:flex;gap:8px}.bkt select{flex:0 0 108px}
 .bk input:not([type=checkbox]),.bk select{min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:#0a0a0e;color:#eee;font-size:16px;width:100%}
-.bk .cs{flex-direction:row;align-items:flex-start;gap:10px}.bk .cs input{width:20px;height:20px;accent-color:#FF5C9A;flex:none}
+.bk .bkc{flex-direction:row;align-items:flex-start;gap:10px}.bk .bkc input{width:20px;height:20px;accent-color:#FF5C9A;flex:none}
 .bk .err{color:#ff8a8a;font-size:14px}.bk .err a{color:#fff}.ok-box{border:1px solid rgba(95,212,154,.4);border-radius:18px;padding:24px;margin-top:24px;background:rgba(95,212,154,.06)}.ok-box p{color:#b8b8be;margin-top:8px}.ok-box a{color:#FF5C9A}
 @media(max-width:640px){.bk{grid-template-columns:1fr}}
 </style>
@@ -159,7 +162,7 @@ footer{background:#2a0610;padding:26px 0;font-size:14px;color:#d9c4ca}footer .w{
 <label class="w2">Best time to call (optional)<input name="message" maxlength="300" placeholder="e.g. weekdays after 4 pm"></label>
 <input type="hidden" name="services" value="CRM">
 <div hidden><label>Leave this empty<input type="checkbox" name="trap_ok" value="1" tabindex="-1" autocomplete="off"></label></div>
-<label class="cs w2"><input type="checkbox" name="consent" value="1" required><span>I agree to be contacted about this demo. My details are used only to reply.</span></label>
+<label class="bkc w2"><input type="checkbox" name="consent" value="1" required><span>I agree to be contacted about this demo. My details are used only to reply.</span></label>
 <p class="err w2" role="alert"></p>
 <div class="w2"><button class="pill w1" type="submit">Book my demo</button></div>
 </form>

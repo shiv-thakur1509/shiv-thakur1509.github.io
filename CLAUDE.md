@@ -1,4 +1,7 @@
 # Editing this site
-- After editing the root `index.html`, run `python3 tools/harden.py`. Its scripts are fingerprinted in the security policy; without this the page's scripts stop working.
+- After editing ANY `.html` file, run `python3 tools/harden.py`. Every page's inline scripts are fingerprinted in its security policy (no 'unsafe-inline'); without this the edited script stops working.
+- Contact details, backend address (`apiBase`), client portal link (`portalUrl`), social links and proof numbers live in `site-config.js`. When `apiBase` is set, also set `API_BASE` in `tools/harden.py`.
+- Prices only come from `crm/kit.js`. Never invent client names, stats, reviews or badges; add them to `site-config.js` only when real.
+- The old rocket scroll story lives at `/launch/` (noindex).
 - Run it after adding new pages too.
 - Demo pages made for real businesses must keep `noindex,nofollow`. Do not add them to `sitemap.xml`.
