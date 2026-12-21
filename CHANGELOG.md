@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-21 — Visual pass (Prompt 2, branch `phase-8-visuals`)
+
+- **Shared header and footer:** `partials/header.part` and `partials/footer.part`, copied into the main pages by `python3 tools/build.py` (which also runs `harden.py`). The header no longer wraps at 1280 px, and footer headings are in the right order.
+- **Home:** a hero built in CSS with a CRM dashboard on a laptop and a Business Passport on a phone, both marked as sample data. Also added: my own SVG icon set (`assets/icons.svg`) for the 10 industries in place of emoji, a small picture for each of the 4 service outcomes, sections that fade in as you scroll (off for reduced motion, no layout shift), and pricing with a Plans / Compare features switch (full table from `crm/kit.js`, first-month offer badge, currency switch). Footer social links now show as icons when filled in.
+- **Proof layouts, hidden until real data exists:** case studies (result number, optional before/after photos, story, link) and reviews (shown only with source and date). New `reviews` and `passportLooks` fields in `site-config.js`. The Organization JSON-LD gets `sameAs` from your social links on each build.
+- **Business Passport:** three example passports on phones (made-up businesses, labelled), four real QR styles that open the page (classic, dots, logo centre, dark; all checked with a decoder), and pictures of printed cards, counter stands and NFC tap cards. There is a gallery for the 9 ready-made looks, hidden until they are listed in `site-config.js`.
+- **Free audit:** a results screen with an animated score ring, category bars, fixes grouped by area with a priority label, and a "Get this fixed" panel. `?demo=1` shows a clearly marked sample. The no-backend form is in the HTML from the start (CLS 0.08 → 0).
+- **CRM page:** the business picker and tour steps are in the HTML from the start, with space kept for the country line (CLS 0.08 → 0.01). The Club demo is unchanged.
+- **Concept pages:** a slim bar back to the main site at the top and bottom. Root `favicon.ico` added.
+- **Demo-business pages:** every picture built in JavaScript now gets width and height (`tools/img_sizes.py`).
+- **Mobile Lighthouse (local run, Google Fonts blocked in the test machine):** Home 100/98/100/100 → 99/100/100/100 · CRM 97/100/100/100 → 99/100/100/100 · Audit 98/98/100/100 → 100/100/100/100 · Business Passport 100/98/100/100 → 99/100/100/100.
+- **Known issue (not changed):** 59 demo-business pages refer to 939 photo files that are not in the repo (on `main` either), so those photos show as broken. The list is in the pull request notes.
+
 ## 2026-12-21 — Website rebuild (Prompt 1, phases 1–7)
 
 ### Phase 1 · Security and speed (`phase-1-security`)

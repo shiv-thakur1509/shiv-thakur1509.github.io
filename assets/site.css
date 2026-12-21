@@ -228,7 +228,7 @@ legend{font-size:14px;color:var(--mut);margin-bottom:8px;padding:0}
 footer{border-top:1px solid var(--line);padding:48px 0 32px;color:var(--mut);font-size:14px}
 .fg{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
 @media(max-width:760px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}}
-footer h4{color:var(--ink);font:600 13px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px}
+footer h4,footer .fh{color:var(--ink);font:600 13px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px}
 footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
@@ -403,11 +403,11 @@ a.card.ind:hover .ii{transform:rotate(-6deg) scale(1.06);background:rgba(255,92,
 .bpp .pp{font-size:clamp(7px,1.6vw,10px);border-radius:23px}
 .bpn{position:absolute;bottom:0;left:0;right:0;text-align:center;color:var(--mut);font-size:11px}
 .pli{width:86%;display:flex;justify-content:space-between;gap:6%;margin-top:6%;padding:5% 6%;border-radius:10px;background:rgba(0,0,0,.04);font-size:.95em}
-.pli span{opacity:.6}
+.pli span{color:inherit}
 .pqr img{width:30%;flex:none}
 .t-salon .pp{background:#f6f0fa;color:#2a1838}.t-salon .pcov{background:radial-gradient(circle at 70% 30%,#e7b7ff,transparent 55%),linear-gradient(135deg,#7c3aed,#c084fc)}.t-salon .plogo{background:#2a1838;border-color:#f6f0fa}.t-salon .pbtn span{background:#e9ddf3}.t-salon .pbtn .c{background:#2a1838}.t-salon .pbtn .w{background:#25D366}
 .t-clinic .pp{background:#f2f7fb;color:#0e2433}.t-clinic .pcov{background:radial-gradient(circle at 20% 40%,#a7e3ff,transparent 55%),linear-gradient(135deg,#0ea5e9,#2563eb)}.t-clinic .plogo{background:#0e2433;border-color:#f2f7fb}.t-clinic .pbtn span{background:#dbe9f3}.t-clinic .pbtn .c{background:#0e2433}.t-clinic .pbtn .w{background:#25D366}
-.t-clinic .ptag,.t-salon .ptag{color:inherit;opacity:.6}
+.t-salon .ptag{color:#5d4a70}.t-clinic .ptag{color:#3d5868}
 .qrs figure{margin:0;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:18px;display:flex;flex-direction:column;gap:14px;transition:transform .3s,border-color .3s}
 .qrs figure:hover{transform:translateY(-3px);border-color:var(--line2)}
 .qrs img{width:100%;aspect-ratio:1;border-radius:12px}
@@ -481,3 +481,4 @@ a.card.ind:hover .ii{transform:rotate(-6deg) scale(1.06);background:rgba(255,92,
 .fixit p{margin:0}
 .fixit .btn{width:100%}
 @media(max-width:860px){.fixit{order:-1;position:static}}
+.offer b{white-space:nowrap}
