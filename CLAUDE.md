@@ -5,3 +5,5 @@
 - The old rocket scroll story lives at `/launch/` (noindex).
 - Run it after adding new pages too.
 - Demo pages made for real businesses must keep `noindex,nofollow`. Do not add them to `sitemap.xml`.
+- Shared header and footer: edit them only in `partials/header.part` and `partials/footer.part`, then run `python3 tools/build.py`. It copies them into the main pages listed in `PAGES` in that script (between the `<!-- header:start/end -->` and `<!-- footer:start/end -->` markers), marks the current menu link, writes the social links from `site-config.js` into the Organization JSON-LD (`sameAs`), and then runs `harden.py` for you. To give a new main page the shared header/footer, add it to `PAGES`.
+- Concept pages (`concepts/*`) keep their own design; `assets/concept-bar.css` adds the slim bar back to the main site at the top and bottom.
