@@ -1,5 +1,8 @@
 /* Free Website Audit page. The real checks run on the server (SITE_CONFIG.apiBase + /api/audit).
-   The browser only checks that the address looks usable. */
+   The browser only checks that the address looks usable.
+   Expected answer: { score: 0-100, groups?: { speed: 0-100, google: 0-100, mobile: 0-100, security: 0-100 },
+                      fixes: [ 'text' | { title, detail?, group?: 'speed'|'google'|'mobile'|'security', impact?: 'high'|'medium'|'low' } ] }
+   Preview the result screen without a backend: /audit/?demo=1 (clearly marked as a sample). */
 (function () {
   'use strict';
   var T = window.TT, $ = T.$, esc = T.esc, C = window.SITE_CONFIG || {};
@@ -7,7 +10,8 @@
   var f = $('#auditForm'), url = $('#aUrl'), err = $('#aErr'), out = $('#aOut'), contact = $('#aContact');
   var q = new URLSearchParams(location.search).get('url');
   if (q) url.value = q.slice(0, 300);
-  if (!live) { contact.hidden = false; $('#aMode').textContent = 'Leave your details and we will email or WhatsApp you the full audit, usually within one working day.'; $('#aBtn').textContent = 'Send me my audit'; }
+  /* the page is written for "no backend yet"; switch to the instant check when apiBase is live */
+  if (live) { contact.hidden = true; $('#aMode').textContent = 'We check the page from our server. Nothing is installed and nothing on your site is changed.'; $('#aBtn').textContent = 'Check my site'; }
 
   function norm(v) {
     v = (v || '').trim();
@@ -74,18 +78,43 @@
     $('h3', out).focus();
   }
 
-  function show(site, d) {
-    var s = Math.max(0, Math.min(100, Math.round(d.score))), col = s >= 80 ? 'var(--green)' : s >= 50 ? 'var(--mango)' : '#ff6b6b';
-    var fixes = Array.isArray(d.fixes) ? d.fixes.slice(0, 30) : [];
-    out.innerHTML = '<div class="card" style="display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center">' +
-      '<div style="width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(' + col + ' ' + (s * 3.6) + 'deg,rgba(255,255,255,.08) 0)"><div style="width:96px;height:96px;border-radius:50%;background:var(--card);display:grid;place-items:center"><b class="dsp" style="font-size:34px">' + s + '</b></div></div>' +
-      '<div><h2 style="font-size:28px">Score ' + s + ' / 100</h2><p>' + esc(site) + '</p></div></div>' +
-      (fixes.length ? '<h3 style="margin:32px 0 14px">What to fix</h3><ol class="fixes">' + fixes.map(function (x) {
-        var t = typeof x === 'string' ? { title: x } : (x || {});
-        return '<li class="card"><b>' + esc(t.title || '') + '</b>' + (t.detail ? '<p>' + esc(t.detail) + '</p>' : '') + '</li>';
-      }).join('') + '</ol>' : '<p style="margin-top:20px">No major problems found. Nice work.</p>') +
-      '<div class="cta-row"><a class="btn p" href="' + esc(fixLink(site, s)) + '">Get this fixed →</a><button class="btn" type="button" id="again">Check another site</button></div>';
-    $('#again', out).addEventListener('click', function () { out.hidden = true; url.value = ''; url.focus(); });
-    out.querySelector('h2').setAttribute('tabindex', '-1'); out.querySelector('h2').focus();
+  var GROUPS = [['speed', 'Speed'], ['google', 'Google basics'], ['mobile', 'Mobile'], ['security', 'Trust and security']];
+  var IMP = { high: ['Fix first', 'hi'], medium: ['Worth fixing', 'md'], low: ['Nice to have', 'lo'] };
+  function show(site, d, sample) {
+    var s = Math.max(0, Math.min(100, Math.round(d.score))), tone = s >= 80 ? 'good' : s >= 50 ? 'ok' : 'bad';
+    var word = s >= 80 ? 'Good shape' : s >= 50 ? 'Needs work' : 'Losing customers';
+    var fixes = (Array.isArray(d.fixes) ? d.fixes.slice(0, 30) : []).map(function (x) { return typeof x === 'string' ? { title: x } : (x || {}); });
+    var by = {}; fixes.forEach(function (f) { var g = GROUPS.some(function (x) { return x[0] === f.group; }) ? f.group : 'other'; (by[g] = by[g] || []).push(f); });
+    var gs = d.groups || {}, R = 52, L = 2 * Math.PI * R;
+    var bars = GROUPS.filter(function (g) { return typeof gs[g[0]] === 'number'; }).map(function (g) {
+      var v = Math.max(0, Math.min(100, Math.round(gs[g[0]]))); return '<div class="gb2"><span>' + g[1] + '</span><u><i class="' + (v >= 80 ? 'good' : v >= 50 ? 'ok' : 'bad') + '" style="--w:' + v + '%"></i></u><b>' + v + '</b></div>';
+    }).join('');
+    var list = GROUPS.concat([['other', 'Other']]).filter(function (g) { return by[g[0]]; }).map(function (g) {
+      return '<div class="fg2"><h3>' + g[1] + ' <span class="mono">' + by[g[0]].length + (by[g[0]].length === 1 ? ' fix' : ' fixes') + '</span></h3><ol class="fixes">' + by[g[0]].map(function (t) {
+        var im = IMP[t.impact]; return '<li class="card">' + (im ? '<span class="imp ' + im[1] + '">' + im[0] + '</span>' : '') + '<b>' + esc(t.title || '') + '</b>' + (t.detail ? '<p>' + esc(t.detail) + '</p>' : '') + '</li>';
+      }).join('') + '</ol></div>';
+    }).join('');
+    out.innerHTML = (sample ? '<p class="sample mono">Sample result for a made-up site. Run a real check above.</p>' : '') +
+      '<div class="card ares"><div class="ring ' + tone + '" role="img" aria-label="Score ' + s + ' out of 100"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="' + R + '" class="rt"/><circle cx="60" cy="60" r="' + R + '" class="fl" style="stroke-dasharray:' + L.toFixed(1) + ';--off:' + (L * (1 - s / 100)).toFixed(1) + ';--len:' + L.toFixed(1) + '"/></svg><div><b>' + s + '</b><span>/ 100</span></div></div>' +
+      '<div class="asum"><span class="mono verdict ' + tone + '">' + word + '</span><h2 tabindex="-1">Score ' + s + ' out of 100</h2><p class="aurl">' + esc(site) + '</p>' + (bars ? '<div class="gbars">' + bars + '</div>' : '') + '</div></div>' +
+      (fixes.length ? '<div class="alist"><div>' + list + '</div><aside class="card fixit"><h3>Want us to fix it?</h3><p>We fix these for you and send you a new score when it is done. Free quote, no obligation.</p><a class="btn p" href="' + esc(fixLink(site, s)) + '">Get this fixed →</a><button class="btn" type="button" id="again">Check another site</button></aside></div>'
+        : '<div class="card" style="margin-top:20px"><p style="color:var(--ink)">No major problems found. Nice work.</p><div class="cta-row"><a class="btn p" href="' + esc(fixLink(site, s)) + '">Talk to us about growth →</a><button class="btn" type="button" id="again">Check another site</button></div></div>');
+    out.hidden = false;
+    $('#again', out).addEventListener('click', function () { out.hidden = true; f.hidden = false; url.value = ''; url.focus(); });
+    requestAnimationFrame(function () { out.querySelector('.ares').classList.add('go'); });
+    if (!sample) out.querySelector('h2').focus();
+  }
+
+  /* preview of the result screen, clearly marked as a sample */
+  if (new URLSearchParams(location.search).get('demo') === '1') {
+    show('https://sample-bakery.example', { score: 62, groups: { speed: 48, google: 71, mobile: 83, security: 55 }, fixes: [
+      { group: 'speed', impact: 'high', title: 'The home page takes about 6 seconds to load on a phone', detail: 'Three photos are over 2 MB each. Resized, the page would load in under 2 seconds.' },
+      { group: 'speed', impact: 'medium', title: 'Fonts block the page from showing', detail: 'Text stays invisible until the fonts arrive. Showing a fallback font first fixes this.' },
+      { group: 'google', impact: 'high', title: 'The home page has no description for Google', detail: 'Google picks random text for your search result instead of a line that makes people click.' },
+      { group: 'google', impact: 'low', title: 'No sitemap.xml', detail: 'A sitemap helps Google find every page.' },
+      { group: 'mobile', impact: 'low', title: 'Two buttons are too close together on small phones' },
+      { group: 'security', impact: 'high', title: 'The site also opens without HTTPS', detail: 'Browsers mark it "Not secure". Sending everyone to the https address fixes it.' },
+      { group: 'security', impact: 'medium', title: 'Two links point to pages that no longer exist' }
+    ] }, true);
   }
 })();

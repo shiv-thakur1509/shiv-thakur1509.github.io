@@ -66,13 +66,14 @@
 <span class="eyebrow mono">Free tool</span>
 <h1>Free website audit</h1>
 <p class="lead">Get a score out of 100 and a plain-language list of what to fix: page titles, Google basics, mobile, speed, images, links, social sharing and security.</p>
+<p style="margin-top:18px"><a class="pink" href="?demo=1#aOut">See a sample result →</a></p>
 </div></section>
 <section style="padding-top:8px"><div class="wrap" style="max-width:860px">
 <div class="form-card">
 <form id="auditForm" class="form" data-leads-fallback data-api novalidate>
 <label class="f w2">Website address<input class="fi" id="aUrl" name="url" type="text" inputmode="url" placeholder="yourbusiness.com" maxlength="300" autocomplete="url" required></label>
-<p class="w2" id="aMode" style="color:var(--mut);font-size:14px">We check the page from our server. Nothing is installed and nothing on your site is changed.</p>
-<div class="w2 form" id="aContact" hidden style="padding:0">
+<p class="w2" id="aMode" style="color:var(--mut);font-size:14px">Leave your details and we will email or WhatsApp you the full audit, usually within one working day.</p>
+<div class="w2 form" id="aContact" style="padding:0">
 <label class="f">Your name<input class="fi" name="name" maxlength="100" autocomplete="name"></label>
 <label class="f">Phone or WhatsApp<input class="fi" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel"></label>
 <label class="f w2">Email (optional)<input class="fi" name="email" type="email" maxlength="200" autocomplete="email"></label>
@@ -80,17 +81,16 @@
 <div hidden><label>Leave this empty<input type="checkbox" name="trap_ok" value="1" tabindex="-1" autocomplete="off"></label></div>
 </div>
 <p class="err w2" id="aErr" role="alert"></p>
-<div class="w2"><button class="btn p" id="aBtn" type="submit" style="width:100%">Check my site</button></div>
+<div class="w2"><button class="btn p" id="aBtn" type="submit" style="width:100%">Send me my audit</button></div>
 </form>
 </div>
 <div id="aOut" aria-live="polite" style="margin-top:28px" hidden></div>
 <div class="grid g3" style="margin-top:48px">
-<div class="card"><h3>Google basics</h3><p>Title, description, headings, sitemap, robots.txt and social sharing tags.</p></div>
-<div class="card"><h3>Mobile and speed</h3><p>Mobile setup, page size, load time and image alt text.</p></div>
-<div class="card"><h3>Trust and security</h3><p>HTTPS, redirects, broken links and security headers.</p></div>
+<div class="card"><svg class="ii" width="28" height="28" aria-hidden="true"><use href="../assets/icons.svg#i-found"/></svg><h3 style="margin-top:12px">Google basics</h3><p>Title, description, headings, sitemap, robots.txt and social sharing tags.</p></div>
+<div class="card"><svg class="ii" width="28" height="28" aria-hidden="true"><use href="../assets/icons.svg#i-leads"/></svg><h3 style="margin-top:12px">Mobile and speed</h3><p>Mobile setup, page size, load time and image alt text.</p></div>
+<div class="card"><svg class="ii" width="28" height="28" aria-hidden="true"><use href="../assets/icons.svg#i-close"/></svg><h3 style="margin-top:12px">Trust and security</h3><p>HTTPS, redirects, broken links and security headers.</p></div>
 </div>
 </div></section>
-<style>.fixes{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}.fixes .card{padding:16px 18px}</style>
 </main>
 <!-- footer:start -->
 <footer>
