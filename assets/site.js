@@ -16,12 +16,25 @@
   $$('[data-mail]').forEach(function (a) { if (C.email) { a.href = 'mailto:' + C.email; if (a.hasAttribute('data-show')) a.textContent = C.email; } else a.hidden = true; });
   $$('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
 
-  /* social links: only the ones that are filled in */
+  /* social links: only the ones that are filled in, with icons from assets/icons.svg */
+  var sprite = (function () { try { return new URL('icons.svg', document.currentScript.src).href; } catch (e) { return 'assets/icons.svg'; } })();
+  window.TT.sprite = sprite;
   $$('[data-social]').forEach(function (box) {
     var s = C.social || {}, names = { instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn', youtube: 'YouTube', google: 'Google' }, html = '';
-    Object.keys(names).forEach(function (k) { if (/^https:\/\//.test(s[k] || '')) html += '<a class="btn sm" href="' + esc(s[k]) + '" target="_blank" rel="noopener me">' + names[k] + '</a>'; });
+    Object.keys(names).forEach(function (k) { if (/^https:\/\//.test(s[k] || '')) html += '<a href="' + esc(s[k]) + '" target="_blank" rel="noopener me" aria-label="' + names[k] + '"><svg aria-hidden="true"><use href="' + esc(sprite) + '#s-' + k + '"/></svg></a>'; });
     if (html) box.innerHTML = html; else box.hidden = true;
   });
+
+  /* reveal sections as they scroll in (CSS does nothing when reduced motion is on) */
+  var rv = $$('[data-rv]');
+  if (rv.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    rv.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add('in'); else io.observe(el); });
+    document.documentElement.classList.add('rv-on');
+    /* a jump link (e.g. #contact) shows its target at once */
+    var show = function () { var t = location.hash && document.getElementById(location.hash.slice(1)); if (t) $$('[data-rv]', t).concat(t.hasAttribute('data-rv') ? [t] : []).forEach(function (el) { el.classList.add('in'); }); };
+    addEventListener('hashchange', show); show();
+  }
 
   /* mobile menu */
   var mb = $('#menuBtn'), mn = $('#mnav');

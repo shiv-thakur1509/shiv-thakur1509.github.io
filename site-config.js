@@ -16,5 +16,10 @@ window.SITE_CONFIG = {
   proofLine: '',                      // e.g. '4.9 on Google from 60 reviews'
   stats: [],                          // e.g. [['120+','websites launched'],['₹2 Cr','ad spend managed']]
   partners: [],                       // e.g. [['Google Partner','work/badge-google.svg']]
-  caseStudies: []                     // e.g. [{n:'Client name',ind:'Clinic',num:'3x',what:'more bookings in 90 days',story:'...'}]
+  caseStudies: [],                    // e.g. [{n:'Client name',ind:'Clinic',num:'3x',what:'more bookings in 90 days',story:'...',
+                                      //        before:'work/case-before.jpg',after:'work/case-after.jpg',url:'https://...'}]  (before/after optional)
+  /* TODO: reviews you really received. Each needs text, name, source and date, or it is not shown. */
+  reviews: [],                        // e.g. [{text:'...',name:'Asha R.',biz:'Asha Salon',source:'Google',date:'Nov 2026',rating:5,url:'https://...'}]
+  /* TODO: the ready-made Business Passport looks from your OS. Empty = the gallery stays hidden. */
+  passportLooks: []                   // e.g. [['Look name','#background','#text','#accent'], ...]  (up to 9)
 };
