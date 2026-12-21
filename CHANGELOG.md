@@ -22,11 +22,11 @@
 - `crm/?ind=club` style links open the right demo. FAQ (set-up, data safety, WhatsApp costs billed by Meta, cancellation) with FAQ JSON-LD. Book-a-demo form. Smaller hero image on phones (Performance 89 → 97).
 
 ### Phase 5 + 6 · Services, Client Login, Free Website Audit
-- `/qr-profile/` Business QR Profile service page with enquiry form; in menu and footer.
+- `/business-passport/` Business Passport service page with enquiry form; in menu and footer.
 - Client login links to `SITE_CONFIG.portalUrl`; when empty it shows "Client portal coming soon" with a WhatsApp link.
 - `/audit/`: calls `apiBase + /api/audit` and shows the score, fixes and "Get this fixed" (pre-fills the home form). Without a backend it collects contact details and sends the request to the Google Sheet.
 
 ### Phase 7 · SEO and accessibility
-- Unique titles/descriptions, canonical, OG and Twitter tags on every main page; Organization (logo, email, contactPoint), ProfessionalService, Service and FAQ JSON-LD; sitemap adds `/audit/` and `/qr-profile/`; favicon and logo from the existing brand mark.
+- Unique titles/descriptions, canonical, OG and Twitter tags on every main page; Organization (logo, email, contactPoint), ProfessionalService, Service and FAQ JSON-LD; sitemap adds `/audit/` and `/business-passport/`; favicon and logo from the existing brand mark.
 - Skip link, visible focus, labels on every field, reduced motion support.
-- Mobile Lighthouse: Home 100/98/100/100 · CRM 97/96+/100/100 · Audit 98/98/100/100 · QR Profile 100/98/100/100.
+- Mobile Lighthouse: Home 100/98/100/100 · CRM 97/96+/100/100 · Audit 98/98/100/100 · Business Passport 100/98/100/100.
