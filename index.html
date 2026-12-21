@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <!-- security:start -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-J85Hfq1eC0J/u7mJjfxuboyRQrZgn4HRVJjoK+68r3c='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-odjjlml3OI7/X802FY9mlDB5p0LCNW0vy4tvT6sZTeY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- security:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Transcendence | Website Design, SEO, Google &amp; Meta Ads Agency</title>
-<meta name="claude:search" content="The official website of The Transcendence, a website-building and digital marketing agency. Visitors scroll through a rocket launch story: countdown, liftoff through clouds, space, Earth and a landing, while learning about websites, 3D experiences, Google and Meta ads, SEO, social content, WhatsApp marketing and reporting. Dark cinematic 3D scene with smoke that follows the cursor, HUD frame, wide bold type, services accordion, concept work and a contact form. Similar to an award-style agency site or immersive scroll story.">
+<meta name="claude:search" content="The official website of The Transcendence, a website-building and digital marketing agency. Visitors watch the brand logo build itself and travel with them through a launch story: countdown, clouds, space, Earth and a landing, while learning about websites, the Smart Visiting Card (one QR or NFC card for a whole business), 3D experiences, Google and Meta ads, SEO, social content, WhatsApp marketing and reporting. Dark cinematic 3D scene with smoke that follows the cursor, HUD frame, wide bold type, services accordion, concept work and a contact form. Similar to an award-style agency site or immersive scroll story.">
 <meta name="description" content="The Transcendence builds websites, 3D experiences and custom CRMs, then brings in customers with SEO, Google and Meta ads, social content and WhatsApp.">
 <link rel="canonical" href="https://shiv-thakur1509.github.io/">
 <meta property="og:type" content="website">
@@ -268,6 +268,121 @@ main{position:relative;z-index:4}
 </section>
 
 <style>
+#scan{--bl:#2f7bff;--bl2:#7db3ff;--bd:#061a3d}
+#scan .sc-box{position:relative;border:1px solid rgba(125,179,255,.28);border-radius:32px;padding:clamp(22px,4.5vw,64px);background:radial-gradient(ellipse 70% 60% at 85% 10%,rgba(47,123,255,.35),transparent 60%),radial-gradient(ellipse 60% 60% at 0% 100%,rgba(20,70,190,.3),transparent 65%),linear-gradient(160deg,rgba(6,18,46,.92),rgba(3,8,22,.94));overflow:hidden;box-shadow:0 40px 120px -40px rgba(47,123,255,.45)}
+#scan .sc-eb{font:500 12px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--bl2)}
+#scan h2{font-size:clamp(34px,5.2vw,78px);margin-top:14px}
+#scan h2 em{font-style:normal;color:var(--bl2)}
+#scan .sc-lead{color:#d4def3;font-size:clamp(16px,1.4vw,19px);max-width:46ch;margin:18px 0 0}
+#scan .sc-g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(28px,5vw,56px)}
+@media(max-width:900px){#scan .sc-g{grid-template-columns:1fr}}
+#scan .sc-why{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+#scan .sc-why li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:16px 18px;border-radius:18px;background:rgba(125,179,255,.06);border:1px solid rgba(125,179,255,.14)}
+#scan .sc-why i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(47,123,255,.18);color:var(--bl2);font:700 15px "JetBrains Mono",monospace;font-style:normal}
+#scan .sc-why b{display:block;font-size:16px;color:#fff}
+#scan .sc-why span{display:block;color:#b9c6e2;font-size:14.5px;margin-top:3px;line-height:1.5}
+#scan .sc-demo{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px}
+#scan .sc-stage{position:relative;width:100%;max-width:470px;height:560px}
+#scan .sc-card{position:absolute;left:0;top:70px;z-index:2;width:min(230px,50%);aspect-ratio:1.7/1;border-radius:14px;background:linear-gradient(135deg,#0f3a8c,#061a3d);border:1px solid rgba(125,179,255,.35);box-shadow:0 30px 50px rgba(0,0,0,.55);padding:14px;display:flex;gap:12px;color:#fff;transform:rotate(-8deg);overflow:hidden}
+#scan .sc-card .qr{width:44%;flex:none;border-radius:6px;overflow:hidden;position:relative}
+#scan .sc-card .qr svg{display:block;width:100%;height:auto}
+#scan .sc-card .qr::after{content:"";position:absolute;left:0;right:0;height:3px;top:0;background:linear-gradient(90deg,transparent,#7db3ff,transparent);box-shadow:0 0 12px #2f7bff;opacity:0}
+#scan.scanning .sc-card .qr::after{animation:scLine 1s ease-in-out 2}
+@keyframes scLine{0%{top:0;opacity:1}100%{top:100%;opacity:1}}
+#scan .sc-card .t{display:flex;flex-direction:column;justify-content:flex-end;font-size:10px;line-height:1.35;color:#cfe0ff}
+#scan .sc-card .t b{font:800 12px Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;color:#fff}
+#scan .sc-ph{position:absolute;right:0;top:0;width:min(270px,60%);aspect-ratio:9/19;border-radius:38px;padding:9px;background:linear-gradient(150deg,#2b3242,#0d1018);box-shadow:0 50px 90px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.1)}
+#scan .sc-scr{position:relative;height:100%;border-radius:30px;overflow:hidden;background:var(--pbg);color:var(--pink2);transition:background .4s}
+#scan .sc-cam{position:absolute;inset:0;display:grid;place-items:center;background:#000;color:#fff;font:500 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-align:center;transition:opacity .4s;z-index:3}
+#scan .sc-cam i{display:block;width:110px;height:110px;margin:0 auto 14px;border:2px solid #7db3ff;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.4)}
+#scan.opened .sc-cam{opacity:0;pointer-events:none}
+#scan .sc-pg{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-bottom:14px}
+#scan .sc-pg>*{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+#scan.opened .sc-pg>*{opacity:1;transform:none}
+#scan.opened .sc-pg>*:nth-child(2){transition-delay:.1s}#scan.opened .sc-pg>*:nth-child(3){transition-delay:.2s}#scan.opened .sc-pg>*:nth-child(4){transition-delay:.3s}#scan.opened .sc-pg>*:nth-child(5){transition-delay:.4s}#scan.opened .sc-pg>*:nth-child(6){transition-delay:.5s}#scan.opened .sc-pg>*:nth-child(7){transition-delay:.6s}#scan.opened .sc-pg>*:nth-child(8){transition-delay:.7s}#scan.opened .sc-pg>*:nth-child(9){transition-delay:.8s}
+#scan .p-cov{width:100%;height:21%;flex:none;background:var(--pcov);transition:background .4s}
+#scan .p-lg{width:23%;aspect-ratio:1;margin-top:-11.5%;border-radius:50%;background:var(--pac);color:var(--pon);display:grid;place-items:center;font:800 15px Archivo,sans-serif;border:4px solid var(--pbg);transition:background .4s,border-color .4s}
+#scan .p-nm{font:800 15px/1.1 Archivo,sans-serif;font-stretch:120%;text-transform:uppercase;margin-top:8px;color:var(--pink2)}
+#scan .p-tg{font-size:10.5px;opacity:.7;margin-top:3px}
+#scan .p-bt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:88%;margin-top:12px}
+#scan .p-bt span{font-size:10px;font-weight:600;text-align:center;padding:8px 2px;border-radius:999px;background:var(--psoft)}
+#scan .p-bt .a{background:var(--pac);color:var(--pon)}#scan .p-bt .w{background:#25D366;color:#06210f}
+#scan .p-rw{width:88%;display:flex;align-items:center;gap:9px;margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--psoft);font-size:10.5px;font-weight:600}
+#scan .p-rw small{display:block;font-weight:400;opacity:.65;font-size:9.5px}
+#scan .p-rw .g{width:24px;height:24px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 13px Arial,sans-serif;color:#4285F4;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#scan .p-so{display:flex;gap:8px;margin-top:10px}
+#scan .p-so i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--psoft);color:var(--pac)}
+#scan .p-so svg{width:15px;height:15px}
+#scan .p-sv{width:88%;margin-top:auto;text-align:center;padding:9px;border-radius:12px;background:var(--pac);color:var(--pon);font-size:11px;font-weight:700}
+#scan .sc-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+#scan .sc-ctl .l{font:500 11px "JetBrains Mono",monospace;letter-spacing:.1em;color:#b9c6e2;width:100%;text-align:center}
+#scan .sc-th{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:#fff;font-size:13px;cursor:pointer}
+#scan .sc-th u{width:22px;height:22px;border-radius:50%;background:var(--sw);border:2px solid rgba(255,255,255,.6)}
+#scan .sc-th[aria-pressed=true]{border-color:var(--bl2);background:rgba(47,123,255,.22)}
+#scan .sc-go{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--bl);color:#fff;font:600 12px "JetBrains Mono",monospace;letter-spacing:.1em;cursor:pointer;box-shadow:0 10px 30px -8px rgba(47,123,255,.8)}
+#scan .sc-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,48px)}
+#scan .sc-steps div{padding:16px 18px;border-radius:16px;border-top:2px solid var(--bl);background:rgba(125,179,255,.05)}
+#scan .sc-steps b{display:block;font:500 11px "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--bl2)}
+#scan .sc-steps span{display:block;margin-top:6px;color:#e2e9f7;font-size:15px}
+#scan .sc-fm{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+#scan .sc-fm span{padding:7px 13px;border-radius:999px;border:1px solid rgba(125,179,255,.3);color:#cfe0ff;font:500 11.5px "JetBrains Mono",monospace}
+#scan .sc-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+#scan .sc-cta button{min-height:48px;padding:0 24px;border-radius:999px;border:0;background:#fff;color:#061a3d;font-weight:700;font-size:15px;cursor:pointer}
+#scan .sc-cta small{color:#b9c6e2;font-size:13px}
+@media(max-width:600px){#scan .sc-stage{height:470px}#scan .sc-ph{width:216px;right:-4px}#scan .sc-card{top:318px;left:-6px;width:168px;padding:10px;gap:8px}#scan .sc-card .t b{font-size:10px}#scan .sc-steps{grid-template-columns:1fr}#scan .p-nm{font-size:13px}#scan .p-tg{font-size:9px}#scan .p-bt span{font-size:8.5px;padding:7px 1px}#scan .p-rw{font-size:9.5px;padding:7px 8px}#scan .p-rw small{font-size:8.5px}#scan .p-so i{width:26px;height:26px}#scan .p-sv{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#scan .sc-pg>*{transition:none}#scan.scanning .sc-card .qr::after{animation:none}}
+</style>
+<section class="act flow" id="scan" aria-label="Smart Visiting Card">
+<div class="wrap">
+<div class="sc-box reveal">
+<span class="sc-eb">NEW SERVICE · SMART VISITING CARD</span>
+<h2>One scan.<br><em>Your whole business.</em></h2>
+<p class="sc-lead">Hand over a card or put a stand on your counter. One scan opens everything about your business on your customer's phone, and saves you in their contacts. No app needed.</p>
+<div class="sc-g">
+<div>
+<ul class="sc-why">
+<li><i>01</i><div><b>Never lost like a paper card</b><span>One tap on "Save contact" puts your name, number, address and links straight into their phone.</span></div></li>
+<li><i>02</i><div><b>Every link in one place</b><span>Call, WhatsApp, Google Maps and reviews, Instagram, Facebook, YouTube, LinkedIn, your website and your menu or price list.</span></div></li>
+<li><i>03</i><div><b>More Google reviews</b><span>A "Rate us on Google" button right after a good visit, when customers are happiest.</span></div></li>
+<li><i>04</i><div><b>Change it any time, no reprint</b><span>The QR stays the same; the page behind it can change. New offer, new number or new menu, updated the same day.</span></div></li>
+<li><i>05</i><div><b>See what works</b><span>How many people scanned, when, and which button they tapped.</span></div></li>
+</ul>
+<div class="sc-fm" aria-label="Formats"><span>Printed visiting card</span><span>Counter and table stand</span><span>Sticker</span><span>NFC tap card</span></div>
+</div>
+<div class="sc-demo">
+<div class="sc-stage" aria-hidden="true">
+<div class="sc-card"><div class="qr"><svg viewBox="-2 -2 33 33" shape-rendering="crispEdges" aria-hidden="true"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path d="M0 0h7v1h-7zM10 0h1v1h-1zM12 0h2v1h-2zM16 0h2v1h-2zM19 0h2v1h-2zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM14 1h4v1h-4zM19 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h6v1h-6zM16 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h7v1h-7zM19 3h2v1h-2zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h3v1h-3zM12 4h1v1h-1zM14 4h1v1h-1zM17 4h4v1h-4zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h3v1h-3zM18 5h3v1h-3zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM10 7h2v1h-2zM13 7h2v1h-2zM16 7h2v1h-2zM19 7h2v1h-2zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM14 8h4v1h-4zM24 8h1v1h-1zM27 8h1v1h-1zM7 9h4v1h-4zM14 9h2v1h-2zM17 9h1v1h-1zM21 9h3v1h-3zM25 9h1v1h-1zM28 9h1v1h-1zM0 10h2v1h-2zM3 10h1v1h-1zM5 10h5v1h-5zM11 10h3v1h-3zM17 10h1v1h-1zM21 10h1v1h-1zM26 10h3v1h-3zM2 11h1v1h-1zM7 11h2v1h-2zM16 11h4v1h-4zM27 11h1v1h-1zM1 12h1v1h-1zM4 12h3v1h-3zM8 12h3v1h-3zM12 12h1v1h-1zM15 12h3v1h-3zM21 12h3v1h-3zM25 12h1v1h-1zM27 12h2v1h-2zM2 13h4v1h-4zM8 13h1v1h-1zM10 13h4v1h-4zM22 13h1v1h-1zM25 13h1v1h-1zM28 13h1v1h-1zM0 14h3v1h-3zM4 14h1v1h-1zM6 14h1v1h-1zM9 14h3v1h-3zM14 14h1v1h-1zM18 14h1v1h-1zM20 14h6v1h-6zM27 14h2v1h-2zM0 15h2v1h-2zM8 15h1v1h-1zM11 15h4v1h-4zM16 15h3v1h-3zM21 15h1v1h-1zM23 15h3v1h-3zM27 15h1v1h-1zM4 16h3v1h-3zM8 16h3v1h-3zM12 16h1v1h-1zM14 16h4v1h-4zM21 16h2v1h-2zM25 16h1v1h-1zM27 16h2v1h-2zM1 17h1v1h-1zM5 17h1v1h-1zM7 17h3v1h-3zM11 17h1v1h-1zM14 17h1v1h-1zM16 17h3v1h-3zM20 17h3v1h-3zM25 17h2v1h-2zM28 17h1v1h-1zM0 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM12 18h2v1h-2zM24 18h1v1h-1zM27 18h2v1h-2zM1 19h4v1h-4zM7 19h2v1h-2zM10 19h2v1h-2zM15 19h1v1h-1zM17 19h1v1h-1zM19 19h3v1h-3zM23 19h3v1h-3zM27 19h1v1h-1zM0 20h1v1h-1zM3 20h2v1h-2zM6 20h2v1h-2zM9 20h3v1h-3zM15 20h3v1h-3zM20 20h5v1h-5zM8 21h6v1h-6zM16 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h3v1h-3zM0 22h7v1h-7zM9 22h2v1h-2zM14 22h1v1h-1zM16 22h1v1h-1zM18 22h3v1h-3zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h6v1h-6zM16 23h2v1h-2zM20 23h1v1h-1zM24 23h2v1h-2zM27 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h2v1h-2zM11 24h1v1h-1zM14 24h4v1h-4zM20 24h5v1h-5zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM9 25h1v1h-1zM14 25h1v1h-1zM17 25h2v1h-2zM20 25h1v1h-1zM23 25h2v1h-2zM26 25h3v1h-3zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h2v1h-2zM14 26h1v1h-1zM16 26h1v1h-1zM23 26h3v1h-3zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h3v1h-3zM14 27h1v1h-1zM17 27h5v1h-5zM24 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h4v1h-4zM16 28h2v1h-2zM19 28h4v1h-4zM24 28h2v1h-2zM27 28h2v1h-2z" fill="#061a3d"/></svg></div><div class="t"><b>Your Business</b>Scan me</div></div>
+<div class="sc-ph"><div class="sc-scr" id="scScr">
+<div class="sc-cam"><div><i></i>POINT CAMERA AT QR</div></div>
+<div class="sc-pg">
+<div class="p-cov"></div>
+<div class="p-lg">YB</div>
+<div class="p-nm">Your Business</div><div class="p-tg">Café · Open today 8 am – 11 pm</div>
+<div class="p-bt"><span class="a">Call</span><span class="w">WhatsApp</span><span>Directions</span></div>
+<div class="p-rw"><span class="g">G</span><div>Rate us on Google<small>Your Google reviews and map</small></div></div>
+<div class="p-so"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></svg></i><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21Z"/></svg></i><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg></i><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 9h3v11h-3ZM6 3.8a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM10 9h2.9v1.5c.4-.8 1.4-1.7 3-1.7 3.2 0 3.8 2.1 3.8 4.8V20h-3v-5.6c0-1.3 0-3-1.8-3s-2 1.4-2 2.9V20H10Z"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg></i></div>
+<div class="p-rw"><span class="g" style="color:var(--pac)">☰</span><div>Menu and today's offer<small>Prices, photos, new launches</small></div></div>
+<div class="p-sv">＋ Save contact</div>
+</div>
+</div></div>
+</div>
+<div class="sc-ctl">
+<span class="l">HOW YOUR CUSTOMER SEES IT · PICK A LOOK</span>
+<button class="sc-th" type="button" data-th="ocean" aria-pressed="true" style="--sw:#2f7bff"><u></u>Ocean</button>
+<button class="sc-th" type="button" data-th="rose" aria-pressed="false" style="--sw:#ff5c9a"><u></u>Rose</button>
+<button class="sc-th" type="button" data-th="ivory" aria-pressed="false" style="--sw:#f4efe6"><u></u>Ivory</button>
+<button class="sc-th" type="button" data-th="night" aria-pressed="false" style="--sw:#14161c"><u></u>Night</button>
+<button class="sc-go" type="button" id="scGo">↻ SCAN AGAIN</button>
+</div>
+</div>
+</div>
+<div class="sc-steps"><div><b>STEP 01 · SCAN</b><span>Any phone camera, or a tap on an NFC card.</span></div><div><b>STEP 02 · OPEN</b><span>Your business page opens straight away, in your colours.</span></div><div><b>STEP 03 · ACT</b><span>Call, WhatsApp, review, follow or save you, in one tap.</span></div></div>
+<div class="sc-cta"><button type="button" id="scCta">Get my Smart Visiting Card →</button><small>We design it, print it, and update it whenever you need.</small></div>
+</div>
+</div>
+</section>
+
+<style>
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:6vh}
 .step{padding:26px;border-radius:14px;background:rgba(12,12,15,.72);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px)}
 .step .mono{font-size:11px;color:var(--pink)}
@@ -465,6 +580,7 @@ const CONFIG={
 const SERVICES=[
  {k:'Websites',t:'Websites that turn visitors into enquiries.',d:'We plan, design and build fast, mobile-first websites with clear menus, strong content and enquiry forms that drop every lead straight into your dashboard.',tags:['Design','Development','CMS','Hosting'],get:['Site map, wireframes and design','Mobile-first build with a CMS you can edit','Enquiry and booking forms with lead tracking','Domain, hosting, SSL and monthly maintenance']},
  {k:'CRM',demo:'crm/',t:'Every lead and customer in one simple place.',d:'A customised CRM built around how your business works, so no enquiry gets lost and you always know who to call next.',tags:['Real estate','Clinics','Cafes & restaurants','Gyms & salons','Home services','Retail'],get:['Stages and fields made for your type of business','Good leads in green, wrong ones in red, at one tap','Bookings, jobs, quotes and payments tracked together','WhatsApp follow-up straight from each lead']},
+ {k:'Smart Visiting Card',demo:'#scan',t:'Your whole business in one scan.',d:'A QR or NFC card that opens your business on the customer\'s phone: call and WhatsApp buttons, Google Maps and reviews, every social link, your menu or price list, and one tap to save your contact.',tags:['QR code','NFC tap card','Google reviews','All social links','Scan counts'],get:['Your business page in your colours, with logo and photos','A branded QR code that never needs reprinting','Printed visiting cards, counter stands or NFC tap cards','Scan counts and which buttons people tap']},
  {k:'3D Experiences',t:'Brands that move.',d:'Immersive 3D and scroll-story websites, product spins and launch pages that make people stop scrolling and start exploring.',tags:['Three.js','WebGL','Motion','Spline'],get:['Interactive 3D hero scenes','Scroll-driven storytelling pages','3D product viewers','Tuned to run smoothly on phones']},
  {k:'Performance Ads',t:'Google and Meta ads that earn their budget.',d:'Search, Performance Max, Facebook and Instagram campaigns, set up with proper tracking and tuned every week against your cost per lead.',tags:['Google Ads','Meta Ads','Retargeting','Tracking'],get:['Campaign structure and audience research','Ad copy, creatives and landing pages','Conversion tracking on every enquiry','Weekly optimisation and budget pacing']},
  {k:'SEO & Local',t:'Be found when customers search.',d:'On-page SEO, helpful content and Google Business Profile care, so you show up in search results and on the map when it matters.',tags:['SEO','Business Profile','Search Console','Reviews'],get:['Technical and on-page SEO','Keyword and content plan','Google Business Profile posts and updates','Review replies and local listings']},
@@ -472,7 +588,7 @@ const SERVICES=[
  {k:'WhatsApp & Email',t:'Follow up before the lead goes cold.',d:'WhatsApp Business and email campaigns, instant lead alerts and follow-up flows that bring customers back for repeat purchases.',tags:['WhatsApp','Email','Automation','Loyalty'],get:['Instant lead alerts to your phone','Approved WhatsApp templates and broadcasts','Email newsletters and offers','Repeat-purchase and win-back flows']},
  {k:'Analytics & Reports',t:'Every dollar, accounted for.',d:'A live dashboard for every client and a clear monthly report: where the ad money went, what it brought back and what happens next.',tags:['GA4','Dashboards','Monthly reports','JARVIS'],get:['Live leads and campaign dashboard','Source tracking from ad to customer','Monthly report in plain language','AI recommendations, approved by you']}
 ];
-const STATS=[['8','Services','From website to WhatsApp, one team'],['1','Dashboard','Every lead and dollar, live for each client'],['2','Ad platforms','Google and Meta, tracked to the lead'],['4','Steps','From the first call to the first customer']];
+const STATS=[['9','Services','From website to WhatsApp, one team'],['1','Dashboard','Every lead and dollar, live for each client'],['2','Ad platforms','Google and Meta, tracked to the lead'],['4','Steps','From the first call to the first customer']];
 const STEPS=[['Free strategy call','Tell us about your business, customers and goals. We look at your current website and ads before we meet.'],['Plan and proposal','A clear scope, timeline and price, with only the services you actually need.'],['Build and launch','We design, build and set up tracking, ads and content, and show you everything before it goes live.'],['Grow and report','Weekly tuning, a live dashboard and a monthly report you can read in five minutes.']];
 const FEATS=[
  {k:'01 · 3D EXPERIENCE',h:'Websites that feel alive',p:'Scroll stories, 3D scenes and motion that make a first visit memorable, built to load fast on a phone.',tags:['Three.js','WebGL','Next.js'],mock:'3d'},
@@ -500,6 +616,7 @@ const frame=()=>new Promise(r=>requestAnimationFrame(()=>r()));
 
 /* ================= mockups ================= */
 function mock(kind,seed){
+ if(kind==='qr')return `<div class="mk" style="display:flex;align-items:center;justify-content:center;gap:22px"><div style="width:130px;height:130px;flex:none;border-radius:12px;overflow:hidden;display:block"><svg style="display:block;width:130px;height:130px" viewBox="-2 -2 33 33" shape-rendering="crispEdges" aria-hidden="true"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path d="M0 0h7v1h-7zM10 0h1v1h-1zM12 0h2v1h-2zM16 0h2v1h-2zM19 0h2v1h-2zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM14 1h4v1h-4zM19 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h6v1h-6zM16 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h7v1h-7zM19 3h2v1h-2zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h3v1h-3zM12 4h1v1h-1zM14 4h1v1h-1zM17 4h4v1h-4zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h3v1h-3zM18 5h3v1h-3zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM10 7h2v1h-2zM13 7h2v1h-2zM16 7h2v1h-2zM19 7h2v1h-2zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM14 8h4v1h-4zM24 8h1v1h-1zM27 8h1v1h-1zM7 9h4v1h-4zM14 9h2v1h-2zM17 9h1v1h-1zM21 9h3v1h-3zM25 9h1v1h-1zM28 9h1v1h-1zM0 10h2v1h-2zM3 10h1v1h-1zM5 10h5v1h-5zM11 10h3v1h-3zM17 10h1v1h-1zM21 10h1v1h-1zM26 10h3v1h-3zM2 11h1v1h-1zM7 11h2v1h-2zM16 11h4v1h-4zM27 11h1v1h-1zM1 12h1v1h-1zM4 12h3v1h-3zM8 12h3v1h-3zM12 12h1v1h-1zM15 12h3v1h-3zM21 12h3v1h-3zM25 12h1v1h-1zM27 12h2v1h-2zM2 13h4v1h-4zM8 13h1v1h-1zM10 13h4v1h-4zM22 13h1v1h-1zM25 13h1v1h-1zM28 13h1v1h-1zM0 14h3v1h-3zM4 14h1v1h-1zM6 14h1v1h-1zM9 14h3v1h-3zM14 14h1v1h-1zM18 14h1v1h-1zM20 14h6v1h-6zM27 14h2v1h-2zM0 15h2v1h-2zM8 15h1v1h-1zM11 15h4v1h-4zM16 15h3v1h-3zM21 15h1v1h-1zM23 15h3v1h-3zM27 15h1v1h-1zM4 16h3v1h-3zM8 16h3v1h-3zM12 16h1v1h-1zM14 16h4v1h-4zM21 16h2v1h-2zM25 16h1v1h-1zM27 16h2v1h-2zM1 17h1v1h-1zM5 17h1v1h-1zM7 17h3v1h-3zM11 17h1v1h-1zM14 17h1v1h-1zM16 17h3v1h-3zM20 17h3v1h-3zM25 17h2v1h-2zM28 17h1v1h-1zM0 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM12 18h2v1h-2zM24 18h1v1h-1zM27 18h2v1h-2zM1 19h4v1h-4zM7 19h2v1h-2zM10 19h2v1h-2zM15 19h1v1h-1zM17 19h1v1h-1zM19 19h3v1h-3zM23 19h3v1h-3zM27 19h1v1h-1zM0 20h1v1h-1zM3 20h2v1h-2zM6 20h2v1h-2zM9 20h3v1h-3zM15 20h3v1h-3zM20 20h5v1h-5zM8 21h6v1h-6zM16 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h3v1h-3zM0 22h7v1h-7zM9 22h2v1h-2zM14 22h1v1h-1zM16 22h1v1h-1zM18 22h3v1h-3zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h6v1h-6zM16 23h2v1h-2zM20 23h1v1h-1zM24 23h2v1h-2zM27 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h2v1h-2zM11 24h1v1h-1zM14 24h4v1h-4zM20 24h5v1h-5zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM9 25h1v1h-1zM14 25h1v1h-1zM17 25h2v1h-2zM20 25h1v1h-1zM23 25h2v1h-2zM26 25h3v1h-3zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h2v1h-2zM14 26h1v1h-1zM16 26h1v1h-1zM23 26h3v1h-3zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h3v1h-3zM14 27h1v1h-1zM17 27h5v1h-5zM24 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h4v1h-4zM16 28h2v1h-2zM19 28h4v1h-4zM24 28h2v1h-2zM27 28h2v1h-2z" fill="#061a3d"/></svg></div><div style="display:flex;flex-direction:column;gap:8px;min-width:150px">${['Call','WhatsApp','Rate us on Google','Instagram · Facebook','Save contact'].map((t,i)=>`<span class="ln" style="padding:8px 12px;border-radius:999px;background:${i===4?'#2f7bff':'rgba(255,255,255,.08)'};font-size:13px">${t}</span>`).join('')}</div></div>`;
  if(kind==='3d')return `<div class="mk persp"><div class="orb" style="width:240px;height:240px"></div><div class="orb" style="width:340px;height:340px"></div><div class="cube3"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>`;
  if(kind==='crm')return `<div class="mk"><div class="row" style="flex:1">${[['New',[['Site visit','#5fd49a'],['Wrong number','#ff6a5a']]],['Contacted',[['Implant enquiry','#5fd49a']]],['Won',[['Table for 12','#5fd49a'],['Trial class','#5fd49a']]]].map(([h,c])=>`<div class="kp" style="display:flex;flex-direction:column;gap:7px"><span>${h}</span>${c.map(([t,k])=>`<i style="display:block;font-style:normal;font-size:12px;line-height:1.3;padding:8px 9px;border-radius:7px;background:rgba(255,255,255,.07);border-left:3px solid ${k}">${t}</i>`).join('')}</div>`).join('')}</div></div>`;
  if(kind==='dash')return `<div class="mk"><div class="row"><div class="kp"><b>48</b><span>Leads this month</span></div><div class="kp"><b>$22</b><span>Cost per lead</span></div><div class="kp"><b>3.2×</b><span>Return on ad spend</span></div></div><div class="bars">${[38,52,44,70,58,86,64,92,74,60,80,96].map(h=>`<i style="height:${h}%"></i>`).join('')}</div><div class="ln"><span>New lead · Implant enquiry</span><span class="chip">Google Ads</span></div><div class="ln"><span>New lead · Trial class</span><span class="chip y">Instagram</span></div></div>`;
@@ -512,7 +629,7 @@ function mock(kind,seed){
  if(kind==='rep')return `<div class="mk"><div class="row"><div class="kp"><b>$740</b><span>Ad spend</span></div><div class="kp"><b>31</b><span>Leads</span></div><div class="kp"><b>9</b><span>New customers</span></div></div><div class="ln"><span>Google Ads</span><span style="flex:1;margin:0 10px;height:8px;border-radius:9px;background:linear-gradient(90deg,#ff5c9a 68%,rgba(255,255,255,.08) 68%)"></span><span>68%</span></div><div class="ln"><span>Instagram</span><span style="flex:1;margin:0 10px;height:8px;border-radius:9px;background:linear-gradient(90deg,#f2a03d 32%,rgba(255,255,255,.08) 32%)"></span><span>32%</span></div><div class="ln"><span>Plan · Move $120 to Implants search</span><span class="chip g">Next month</span></div></div>`;
  return '';
 }
-const SVC_MOCK=['web','crm','3d','ads','seo','social','wa','rep'];
+const SVC_MOCK=['web','crm','qr','3d','ads','seo','social','wa','rep'];
 function workVis(w,i){if(w.img)return `<div class="wk"><img src="${esc(w.img)}" alt="${esc(w.alt||w.n)}" loading="lazy" decoding="async"></div>`;const [a,b,c]=w.c;return `<div class="wk" style="background:${a}"><div style="position:absolute;left:7%;top:12%;width:48%"><div style="height:clamp(10px,1.6vw,18px);width:90%;border-radius:4px;background:${c}"></div><div style="height:clamp(10px,1.6vw,18px);width:60%;border-radius:4px;background:${c};margin-top:8px"></div><div style="height:7px;width:70%;border-radius:4px;background:${c};opacity:.45;margin-top:16px"></div><div style="height:7px;width:55%;border-radius:4px;background:${c};opacity:.3;margin-top:7px"></div><div style="height:clamp(22px,2.6vw,32px);width:42%;border-radius:999px;background:${b};margin-top:18px"></div></div><div style="position:absolute;right:-6%;bottom:-14%;width:52%;aspect-ratio:1;border-radius:${['50%','28px','50% 50% 12px 12px','40%'][i%4]};background:radial-gradient(circle at 35% 30%,${c},${b} 55%,${a} 100%);box-shadow:0 30px 60px rgba(0,0,0,.35)"></div><div style="position:absolute;left:7%;bottom:9%;display:flex;gap:6px">${[0,1,2].map(k=>`<i style="width:clamp(30px,4vw,54px);height:clamp(30px,4vw,54px);border-radius:10px;background:${k?c+'33':b+'66'}"></i>`).join('')}</div></div>`}
 
 /* ================= render content ================= */
@@ -525,7 +642,7 @@ const mq=(arr)=>{const one=`<div>${arr.map((t,i)=>`<span class="${i%2?'':'f'}">$
 $('#mq1').innerHTML=mq(TOOLS1);$('#mq2').innerHTML=mq(TOOLS2);
 $('#ctChips').innerHTML=SERVICES.map((s,i)=>`<label><input type="checkbox" name="services" value="${esc(s.k)}"><span>${esc(s.k)}</span></label>`).join('');
 $('#mlinks').innerHTML=MENU.map(([id,l],i)=>`<li><a ${id.endsWith('/')?`href="${id}"`:`href="#${id}" data-go="${id}"`}><span>${String(i+1).padStart(2,'0')}</span>${esc(l)}</a></li>`).join('');
-$('#ftDl').innerHTML=[['Company',CONFIG.brand+(CONFIG.subCompany?' · '+CONFIG.subCompany:'')],['Email',CONFIG.email],['Phone',CONFIG.phone],['Based in',CONFIG.city],['Services','Websites, CRM, 3D, ads, SEO, content, WhatsApp, reports']].filter(([a,b])=>b).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+$('#ftDl').innerHTML=[['Company',CONFIG.brand+(CONFIG.subCompany?' · '+CONFIG.subCompany:'')],['Email',CONFIG.email],['Phone',CONFIG.phone],['Based in',CONFIG.city],['Services','Websites, CRM, Smart Visiting Card, 3D, ads, SEO, content, WhatsApp, reports']].filter(([a,b])=>b).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
 $('#ruler').innerHTML=Array.from({length:26},()=>'<i></i>').join('')+'<b id="rulerB"></b>';
 $('#seg').innerHTML=Array.from({length:10},()=>'<i></i>').join('');
 
@@ -703,7 +820,7 @@ const ramp=(t,a,b,f=.035)=>Math.min(a<=0?1:clamp((t-a)/f),b>=1?1:clamp((b-t)/f))
 function applyTexts(i,t){for(const o of TEXTS[i]){const v=ramp(t,o.a,o.b);o.el.style.opacity=v.toFixed(3);o.el.style.visibility=v<.01?'hidden':'visible';if(o.mode==='blur')o.el.style.filter=`blur(${((1-v)*14).toFixed(1)}px)`;else o.el.style.transform=`translateY(${((1-v)*26).toFixed(1)}px)`;o.el.style.pointerEvents=v>.5?'':'none'}}
 
 /* ================= main loop ================= */
-const NAVMAP={launch:'visual',sky:'visual',performance:'performance',real:'why',system:'why',services:'service',process:'service',works:'works',platforms:'works',contact:'contact'};
+const NAVMAP={launch:'visual',sky:'visual',performance:'performance',real:'why',system:'why',services:'service',scan:'service',process:'service',works:'works',platforms:'works',contact:'contact'};
 const S={rk:{x:0,y:-7,s:1,rz:0},ek:{x:0,y:-20,s:1},mk:{x:0,y:10,s:1},sky:0,neb:0,cl:0,stars:1,snapR:true,snapE:true,snapM:true};
 let GL=null,FL=null,started=false,countDone=false,lastT=performance.now(),mx=-1,my=-1,pmx=0,pmy=0,lastAuto=0,curId='';
 const countEl=$('#count');
@@ -846,6 +963,12 @@ async function boot(){measure();cloudBg();milkyBg();groundBg();onP(.03);
  started=true;S.lgT0=performance.now();ldNum.textContent='100';ldBar.style.width='100%';$('#loader').classList.add('done');document.body.classList.add('lit');
  measure();if(0){for(let i=0;i<5;i++){const an=i/5*6.28;FL.splat(.5+Math.cos(an)*.05,.42+Math.sin(an)*.05,Math.cos(an)*1500,Math.sin(an)*1500,[.09,.09,.095])}}
  lastT=performance.now();requestAnimationFrame(tick)}
+/* Smart Visiting Card: scan demo and looks */
+{const sec=$('#scan'),scr=$('#scScr'),TH={ocean:['#ffffff','#2f7bff','#ffffff','#0b1f44','#eaf2ff','linear-gradient(135deg,#2f7bff,#0f3a8c)'],rose:['#fff7fa','#ff5c9a','#1b0a12','#2a1220','#fde6ef','linear-gradient(135deg,#ff5c9a,#f2a03d)'],ivory:['#f7f2ea','#1c1a17','#f7f2ea','#1c1a17','#ebe3d6','linear-gradient(135deg,#d9c7a8,#a88d64)'],night:['#101217','#7db3ff','#061a3d','#f1f3f8','#1c2029','linear-gradient(135deg,#1b2a4a,#0a0f1c)']};
+ const look=k=>{const t=TH[k];scr.style.setProperty('--pbg',t[0]);scr.style.setProperty('--pac',t[1]);scr.style.setProperty('--pon',t[2]);scr.style.setProperty('--pink2',t[3]);scr.style.setProperty('--psoft',t[4]);scr.style.setProperty('--pcov',t[5]);$$('#scan .sc-th').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===k))};
+ look('ocean');let tm=[];const run=()=>{tm.forEach(clearTimeout);tm=[];sec.classList.remove('opened','scanning');if(RM){sec.classList.add('opened');return}void sec.offsetWidth;sec.classList.add('scanning');tm.push(setTimeout(()=>sec.classList.add('opened'),1900),setTimeout(()=>sec.classList.remove('scanning'),2100))};
+ $$('#scan .sc-th').forEach(b=>b.addEventListener('click',()=>look(b.dataset.th)));$('#scGo').addEventListener('click',run);$('#scCta').addEventListener('click',()=>openContact('Smart Visiting Card'));
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){run();io.disconnect()}},{threshold:.2});io.observe($('#scan .sc-stage'))}else run()}
 addEventListener('resize',()=>{measure();if(G)G.size();if(FL)FL.resize()});
 addEventListener('load',measure);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
