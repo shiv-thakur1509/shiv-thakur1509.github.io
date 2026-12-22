@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- security:start -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- security:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northway Advisory · Concept website by The Transcendence</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--ink:#14213D;--mut:#5B6475;--acc:#C8963E;--card:#FFFFFF;--line:#E4DED3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{position:sticky;top:0;z-index:10;background:rgba(247,244,238,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:Fraunces,serif;font-size:22px;font-weight:600}
+.logo span{color:var(--acc)}
+.links{display:flex;gap:28px;font-weight:500;font-size:15px}
+.links a:hover{color:var(--acc)}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:14px 26px;border-radius:999px;font-weight:600;border:0;cursor:pointer;font-size:15px;transition:transform .2s,background .2s}
+.btn:hover{background:var(--acc);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.hero{padding:96px 0 80px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;color:var(--acc)}
+.hero h1{font-size:clamp(40px,5.4vw,68px)}
+.hero p{color:var(--mut);font-size:18px;max-width:520px}
+.cta{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+.art{aspect-ratio:4/5;border-radius:28px;background:radial-gradient(circle at 30% 25%,#D9B56F 0,transparent 45%),radial-gradient(circle at 75% 80%,#2C3E66 0,transparent 55%),linear-gradient(150deg,#1B2A4A,#14213D);position:relative;overflow:hidden;box-shadow:0 40px 80px -30px rgba(20,33,61,.45)}
+.art .chip{position:absolute;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 18px 40px -18px rgba(0,0,0,.4);font-size:14px}
+.art .c1{left:-14px;bottom:60px}.art .c2{right:22px;top:34px}
+.chip b{display:block;font-family:Fraunces,serif;font-size:26px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:36px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{text-align:center}.stats b{font-family:Fraunces,serif;font-size:34px;display:block}.stats span{color:var(--mut);font-size:14px}
+section{padding:96px 0}
+.head{max-width:620px;margin-bottom:48px}
+.head h2{font-size:clamp(32px,4vw,46px)}
+.head p{color:var(--mut)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(20,33,61,.3)}
+.ico{width:48px;height:48px;border-radius:14px;background:#F3E6CC;display:grid;place-items:center;margin-bottom:20px;font-size:22px}
+.card p{color:var(--mut);margin:0}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about .art{aspect-ratio:1}
+.list{list-style:none;padding:0;margin:24px 0 0}
+.list li{padding:10px 0 10px 32px;position:relative;border-bottom:1px solid var(--line)}
+.list li::before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:700}
+.dark{background:var(--ink);color:#fff}
+.dark .head p,.dark .mut{color:#AAB3C5}
+.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.quote{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:32px;font-family:Fraunces,serif;font-size:20px}
+.quote small{display:block;font-family:Inter,sans-serif;font-size:14px;color:#AAB3C5;margin-top:16px}
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px;display:grid;gap:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-size:13px;font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#FBFAF7}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+.ok{display:none;background:#EAF5EC;color:#1E6B34;padding:14px;border-radius:12px;font-weight:500}
+.info p{margin:0 0 14px}.info b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--acc)}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.hero,.about,.contact{grid-template-columns:1fr}.grid3,.quotes{grid-template-columns:1fr}.links{display:none}.row{grid-template-columns:1fr}.hero{padding-top:56px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#">Northway<span>.</span></a>
+  <nav class="links"><a href="#services">Services</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="#contact">Book a call</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div class="reveal">
+    <div class="eyebrow">Business advisory · Since 2012</div>
+    <h1>Clear advice for growing businesses.</h1>
+    <p>We help owners plan, organise and grow with practical guidance on finance, operations and strategy. No jargon, just a clear next step.</p>
+    <div class="cta"><a class="btn" href="#contact">Request an appointment</a><a class="btn ghost" href="#services">Our services</a></div>
+  </div>
+  <div class="art reveal" aria-hidden="true">
+    <div class="chip c2"><b>4.9★</b>Client rating</div>
+    <div class="chip c1"><b>24h</b>Reply to every enquiry</div>
+  </div>
+</div>
+
+<div class="wrap"><div class="stats reveal">
+  <div><b>350+</b><span>Businesses advised</span></div>
+  <div><b>12 yrs</b><span>In practice</span></div>
+  <div><b>98%</b><span>Would recommend us</span></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <div class="head reveal"><div class="eyebrow">What we do</div><h2>Services built around your goals</h2><p>Pick one service or combine them. Every plan starts with a free 30-minute call.</p></div>
+  <div class="grid3">
+    <div class="card reveal"><div class="ico">📊</div><h3>Financial planning</h3><p>Budgets, cash-flow forecasts and pricing reviews that show where your money goes.</p></div>
+    <div class="card reveal"><div class="ico">⚙️</div><h3>Operations</h3><p>Simpler processes, better tools and clear roles so the team runs smoothly.</p></div>
+    <div class="card reveal"><div class="ico">🧭</div><h3>Growth strategy</h3><p>Market research and a 12-month plan with goals you can measure every quarter.</p></div>
+  </div>
+</div></section>
+
+<section id="about" style="padding-top:0"><div class="wrap about">
+  <div class="art reveal" aria-hidden="true"></div>
+  <div class="reveal">
+    <div class="eyebrow">About us</div>
+    <h2 style="font-size:clamp(32px,4vw,46px)">A small team that treats your business like our own.</h2>
+    <p class="mut" style="color:var(--mut)">Our advisors have run businesses themselves, so we know what it takes. We listen first, then give you a plan you can act on.</p>
+    <ul class="list"><li>Fixed, transparent pricing</li><li>One dedicated advisor</li><li>Meetings in person or online</li></ul>
+  </div>
+</div></section>
+
+<section id="reviews" class="dark"><div class="wrap">
+  <div class="head reveal"><div class="eyebrow">Reviews</div><h2>What clients say</h2><p>Sample reviews for this concept. Your real reviews go here.</p></div>
+  <div class="quotes">
+    <div class="quote reveal">“They turned a messy year into a clear plan. Our margins are up and I finally sleep at night.”<small>Sample client · Retail owner</small></div>
+    <div class="quote reveal">“Practical, friendly and fast. Every meeting ended with a list of things we could do that week.”<small>Sample client · Service business</small></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+  <div class="info reveal">
+    <div class="eyebrow">Get in touch</div>
+    <h2 style="font-size:clamp(32px,4vw,46px)">Book an appointment</h2>
+    <p style="color:var(--mut)">Tell us a little about your business and we will reply within one working day.</p>
+    <p><b>Phone</b>(555) 012-3456</p>
+    <p><b>Email</b>hello@northway.example</p>
+    <p><b>Hours</b>Mon to Fri, 9am to 5pm</p>
+  </div>
+  <form class="reveal" id="f">
+    <div class="row"><label>Name<input required placeholder="Your name"></label><label>Email<input type="email" required placeholder="you@company.com"></label></div>
+    <div class="row"><label>Phone<input placeholder="Optional"></label>
+    <label>Service<select><option>Financial planning</option><option>Operations</option><option>Growth strategy</option><option>Not sure yet</option></select></label></div>
+    <label>Preferred date<input type="date"></label>
+    <label>Message<textarea rows="4" placeholder="How can we help?"></textarea></label>
+    <button class="btn" type="submit">Send enquiry</button>
+    <div class="ok" id="ok">Thank you! Your enquiry has been received. We will reply within one working day.</div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© Northway Advisory · Concept design</span><span>Designed by The Transcendence</span></div></footer>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block';this.reset();});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>

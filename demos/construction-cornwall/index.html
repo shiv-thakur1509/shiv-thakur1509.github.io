@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- security:start -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- security:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Stone Construction · Concept website by The Transcendence</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F3EF;--ink:#1F2421;--mut:#646B66;--acc:#D96C2B;--slate:#2E3A36;--line:#DDD8CF;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,sans-serif;font-weight:800;line-height:1.05;margin:0 0 .5em;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:20;background:rgba(245,243,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font:800 20px Archivo;text-transform:uppercase;letter-spacing:.04em}.logo span{color:var(--acc)}
+.links{display:flex;gap:26px;font-weight:600;font-size:15px}
+.burger{display:none;background:none;border:0;font-size:26px;cursor:pointer}
+.btn{display:inline-block;background:var(--acc);color:#fff;font-weight:700;padding:14px 24px;border-radius:6px;border:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:#B9561C}
+.btn.o{background:transparent;border:2px solid #fff}
+.hero{min-height:78vh;display:flex;align-items:flex-end;color:#fff;padding:0 0 72px;background:linear-gradient(180deg,rgba(20,26,24,.2),rgba(20,26,24,.85)),repeating-linear-gradient(135deg,#46534E 0 2px,transparent 2px 22px),linear-gradient(135deg,#55625C,#2E3A36)}
+.hero h1{font-size:clamp(40px,6vw,78px);max-width:860px;text-transform:uppercase}
+.hero p{font-size:19px;max-width:560px;color:#E4E6E3}
+.hero .cta{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);background:var(--slate);color:#fff}
+.trust div{padding:26px;border-right:1px solid rgba(255,255,255,.1)}
+.trust b{font:800 30px Archivo;display:block;color:var(--acc)}
+section{padding:92px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.head h2{font-size:clamp(30px,4vw,48px);text-transform:uppercase;margin:0}
+.head p{color:var(--mut);max-width:440px;margin:0}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.filters button{background:#fff;border:1px solid var(--line);padding:9px 18px;border-radius:999px;font:600 14px Inter;cursor:pointer}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.proj{background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+.proj:hover{transform:translateY(-5px);box-shadow:0 24px 50px -28px rgba(0,0,0,.35)}
+.ph{aspect-ratio:4/3;position:relative}
+.ph::after{content:attr(data-tag);position:absolute;left:14px;top:14px;background:rgba(255,255,255,.92);font:700 12px Inter;padding:5px 10px;border-radius:4px;text-transform:uppercase;letter-spacing:.06em}
+.p1{background:linear-gradient(160deg,#C9B79C,#7D6B52)}.p2{background:linear-gradient(160deg,#9FB0A8,#4D5E57)}.p3{background:linear-gradient(160deg,#D7C7B0,#9A7F5E)}
+.p4{background:linear-gradient(160deg,#B7BFC4,#5F6B73)}.p5{background:linear-gradient(160deg,#C8A98A,#6E513A)}.p6{background:linear-gradient(160deg,#A6B39A,#55634B)}
+.proj .t{padding:18px 20px}.proj h3{font-size:19px;margin:0 0 4px}.proj span{color:var(--mut);font-size:14px}
+.services{background:#fff}
+.sv{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{border:1px solid var(--line);border-radius:12px;padding:36px;background:var(--bg)}
+.box h3{font-size:28px;text-transform:uppercase}
+.box ul{padding-left:18px;color:var(--mut)}
+.box .btn{margin-top:10px}
+.cta-band{background:var(--acc);color:#fff;text-align:center;padding:72px 0}
+.cta-band h2{font-size:clamp(28px,4vw,44px);text-transform:uppercase}
+.cta-band .btn{background:var(--ink)}
+footer{background:var(--ink);color:#B8BDB9;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){.gallery{grid-template-columns:1fr 1fr}.sv{grid-template-columns:1fr}.trust{grid-template-columns:1fr 1fr}.links{display:none}.links.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--bg);padding:20px 24px;border-bottom:1px solid var(--line)}.burger{display:block}.nav .btn{display:none}}
+@media(max-width:560px){.gallery{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#">Harbour<span>Stone</span></a>
+  <nav class="links" id="menu"><a href="#projects">Projects</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="#contact">Free site visit</a>
+  <button class="burger" aria-label="Menu" id="burger">☰</button>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Homes built properly across Cornwall</h1>
+  <p>New builds, extensions and renovations finished on time, with one team from first sketch to final handover.</p>
+  <div class="cta"><a class="btn" href="#projects">See our projects</a><a class="btn o" href="#contact">Talk to us</a></div>
+</div></div>
+<div class="trust">
+  <div><b>20+</b>Years building</div><div><b>140</b>Projects finished</div><div><b>10 yr</b>Structural warranty</div><div><b>5★</b>Local reviews</div>
+</div>
+
+<section id="projects"><div class="wrap">
+  <div class="head"><h2>Our projects</h2><p>Every gallery laid out the same way, so visitors can browse your work easily on any phone.</p></div>
+  <div class="filters" id="filters">
+    <button class="on" data-f="all">All</button><button data-f="new">New builds</button><button data-f="ext">Extensions</button><button data-f="reno">Renovations</button>
+  </div>
+  <div class="gallery" id="gallery">
+    <div class="proj" data-c="new"><div class="ph p1" data-tag="New build"></div><div class="t"><h3>Coastal family home</h3><span>4 bed · Near Truro</span></div></div>
+    <div class="proj" data-c="ext"><div class="ph p2" data-tag="Extension"></div><div class="t"><h3>Single-storey kitchen extension</h3><span>Open-plan · Falmouth area</span></div></div>
+    <div class="proj" data-c="reno"><div class="ph p3" data-tag="Renovation"></div><div class="t"><h3>Granite cottage restoration</h3><span>Listed building · St Ives area</span></div></div>
+    <div class="proj" data-c="new"><div class="ph p4" data-tag="New build"></div><div class="t"><h3>Development of 3 homes</h3><span>Energy efficient · Bodmin area</span></div></div>
+    <div class="proj" data-c="ext"><div class="ph p5" data-tag="Extension"></div><div class="t"><h3>Two-storey side extension</h3><span>Extra bedroom · Newquay area</span></div></div>
+    <div class="proj" data-c="reno"><div class="ph p6" data-tag="Renovation"></div><div class="t"><h3>Farmhouse full refurbishment</h3><span>Rewire & re-roof · Penzance area</span></div></div>
+  </div>
+</div></section>
+
+<section id="services" class="services"><div class="wrap">
+  <div class="head"><h2>Services</h2><p>Each service has its own page with clear steps, photos and a contact button.</p></div>
+  <div class="sv">
+    <div class="box"><h3>Extensions</h3><p style="color:var(--mut)">More space without moving house. We handle drawings, planning and building control.</p><ul><li>Kitchen and living extensions</li><li>Two-storey and wraparound</li><li>Garage conversions</li></ul><a class="btn" href="#contact">Discuss your extension</a></div>
+    <div class="box"><h3>Property development</h3><p style="color:var(--mut)">From plot to finished homes, managed by one experienced team.</p><ul><li>Site appraisal and planning</li><li>Groundworks to handover</li><li>Energy-efficient specification</li></ul><a class="btn" href="#contact">Plan your development</a></div>
+  </div>
+</div></section>
+
+<div class="cta-band" id="contact"><div class="wrap">
+  <h2>Planning a build in Cornwall?</h2>
+  <p>Book a free site visit and get an honest estimate.</p>
+  <a class="btn" href="#">Call 01234 567890</a>
+</div></div>
+
+<footer><div class="wrap"><span>© Harbour Stone Construction · Concept design</span><span>Designed by The Transcendence</span></div></footer>
+<script>
+document.getElementById('burger').onclick=function(){document.getElementById('menu').classList.toggle('open');};
+document.querySelectorAll('#filters button').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('#filters button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');
+  var f=b.dataset.f;document.querySelectorAll('#gallery .proj').forEach(function(p){p.style.display=(f==='all'||p.dataset.c===f)?'':'none';});
+};});
+</script>
+</body>
+</html>
