@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <!-- security:start -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kBO0p2FH56cmzoWW7bqPzes55RtjWtEajC6GgC2I8Pk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ze2XhmCJ0Zmo9lzZr7yxQEkzYf23BBbFXoT5WbtJvwU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- security:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Transcendence | Website Design, SEO, Google &amp; Meta Ads Agency</title>
-<meta name="claude:search" content="The official website of The Transcendence, a website and digital marketing agency. A short home page: a glowing glass crystal held in a cage of black rods, nine glass service cards that slide sideways as you scroll, a view of Earth, and a contact form. The menu opens a page for each service. Dark teal 3D scene with thin, quiet lettering.">
+<meta name="claude:search" content="The official website of The Transcendence, a website and digital marketing agency. A short home page: a glowing glass crystal held in a cage of black rods, nine glass service cards that slide sideways as you scroll, a raised 3D world map in amethyst and ice blue, and a contact form. The menu opens a page for each service. Dark teal 3D scene with thin, quiet lettering.">
 <meta name="description" content="The Transcendence builds websites, 3D experiences and custom CRMs, then brings in customers with SEO, Google and Meta ads, social content and WhatsApp.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='150 50 758 778'><g stroke='%23ffe6c4' stroke-width='16' stroke-linejoin='round'><path d='M353,143L543,195L566,428L397,590L210,530L190,306z' fill='%234a1a52'/><path d='M543,195L685,123L850,266L877,487L737,568L566,428z' fill='%237a4484'/><path d='M500,70L685,123L543,195L353,143z' fill='%23c9a6d0'/><path d='M210,530L397,590L568,730L548,807L365,745L200,608z' fill='%2335102f'/><path d='M568,730L737,568L877,487L850,568L687,725L548,807z' fill='%233a1242'/><path d='M190,306L210,530L200,608L180,390z' fill='%23220820'/><path d='M566,428L737,568L568,730L397,590z' fill='%239a62a6'/></g></svg>">
 <link rel="canonical" href="https://shiv-thakur1509.github.io/">
@@ -169,9 +169,10 @@ main{position:relative;z-index:4}
 .stat b sup{font-size:.4em;vertical-align:top;margin-left:4px;color:var(--pink)}
 .stat h3{font-size:clamp(17px,1.6vw,24px)}
 .stat p{margin:6px 0 0;color:var(--mut);font-size:14px}
-#real{height:220vh}
-.real-t{position:absolute;left:0;right:0;top:30vh;text-align:center;font-size:clamp(40px,6.6vw,110px)}
-.real-s{position:absolute;left:0;right:0;top:calc(30vh + clamp(52px,7.6vw,124px));text-align:center;font-size:18px;color:#ddd}
+#real{height:165vh;margin-top:-50vh}
+@media(max-width:760px){#real{height:auto}#real>.pin{position:relative;height:66vh}}
+.real-t{position:absolute;left:0;right:0;top:var(--rt,42vh);text-align:center;font-size:clamp(40px,6.6vw,110px)}
+.real-s{position:absolute;left:0;right:0;top:calc(var(--rt,42vh) + clamp(52px,7.6vw,124px));text-align:center;font-size:18px;color:#ddd}
 .real-s small{display:block;color:var(--mut);font-size:14px;margin-top:6px}
 @media(max-width:760px){.hero-side{left:5.5vw;right:auto;width:52vw;bottom:25vh}.hero-side p{font-size:14px}.start{bottom:13vh}.hero-t{top:19vh;font-size:clamp(40px,12vw,64px)}.stat{grid-template-columns:minmax(0,1fr);gap:4px}.stats{top:16vh;bottom:13vh;width:72vw}.join{top:15vh;max-width:86vw}.join p{font-size:15.5px;margin-top:12px}.hero-side{width:84vw;bottom:21.5vh}.hero-t{top:15vh}}
 </style>
@@ -191,7 +192,7 @@ main{position:relative;z-index:4}
 </section>
 
 <section class="act pinned" id="real" aria-label="We make it real">
-<div class="pin"><h2 class="real-t shadow" data-t=".1,.96" data-mode="blur">We make it real</h2><p class="real-s shadow" data-t=".38,.96">Your website, live and open to customers anywhere.<small>We design it, build it, launch it and keep improving it.</small></p></div>
+<div class="pin"><h2 class="real-t shadow" data-t="0,1">We make it real</h2><p class="real-s shadow" data-t="0,1">Your website, live and open to customers anywhere.<small>We design it, build it, launch it and keep improving it.</small></p></div>
 </section>
 
 <style>
@@ -567,14 +568,34 @@ vec3 pj(vec3 p,vec2 w){float a[5];p*=.4472;w*=.72*uOp;p.xy=p.xy;vec2 k=ro(uT*.9)
  const halo=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(gc),transparent:true,depthWrite:false}));halo.scale.set(11,11,1);halo.position.y=CY;halo.renderOrder=0;craft.add(halo);
  const trail=new T.Mesh(new T.PlaneGeometry(5,13),new T.ShaderMaterial(Object.assign({uniforms:{uT:{value:0},uA:{value:0}},vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float uT,uA;varying vec2 vU;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}void main(){float x=(vU.x-.5)*2.,d=1.-vU.y,w=mix(.42,.1,d),g=exp(-x*x/(w*w))*smoothstep(0.,.1,d)*pow(1.-d,1.6);float st=pow(h(vec2(floor(vU.x*46.),3.)),3.);float fl=.5+.5*sin(d*16.-uT*9.+floor(vU.x*46.)*2.3);vec3 c=mix(vec3(.85,.95,1.),vec3(.25,.6,.9),d*1.2)*g*(.28+st*fl*1.1);gl_FragColor=vec4(c*uA,0.);}'},GL5)));trail.position.y=CY-7.4;trail.renderOrder=0;craft.add(trail);
  // planets
- onP(.06,'Mapping the planet');
- const load=u=>new Promise(ok=>new T.TextureLoader().load(u,t=>{t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());t.wrapS=T.RepeatWrapping;ok(t)},undefined,()=>ok(null)));
- const [eDay,eLit,eCl]=await Promise.all([load('work/earth-day.jpg'),load('work/earth-lights.jpg'),load('work/earth-clouds.jpg')]);onP(.4,'Switching on the cities');
- const tex=c=>{const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;return t};
- const SUN=new T.Vector3(-.9,.26,-.3).normalize(),VS='varying vec2 vU;varying vec3 vN;void main(){vU=uv;vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
- const earth=new T.Group(),eM=new T.Mesh(new T.SphereGeometry(4,128,96),new T.ShaderMaterial({uniforms:{uD:{value:eDay},uN:{value:eLit},uC:{value:eCl},uL:{value:SUN},uS:{value:0}},vertexShader:VS,fragmentShader:'uniform sampler2D uD,uN,uC;uniform vec3 uL;uniform float uS;varying vec2 vU;varying vec3 vN;void main(){vec3 n=normalize(vN);float l=dot(n,uL),day=smoothstep(-.16,.4,l);vec3 d=texture2D(uD,vU).rgb;float cl=texture2D(uC,vU+vec2(uS,0.)).r,s=texture2D(uN,vU).r;vec3 lit=mix(d*vec3(.8,.92,1.25),vec3(.8,.78,1.),cl*.85)*(.2+1.7*max(l,0.)+.5*day);vec3 ng=d*vec3(.13,.17,.40)+vec3(.004,.016,.075)+cl*vec3(.012,.018,.045);ng+=mix(vec3(1.,.56,.13),vec3(1.,.9,.52),smoothstep(.18,.7,s))*pow(s,.9)*2.5*(1.-cl*.3);vec3 c=mix(ng,lit,day);float f=pow(1.-max(n.z,0.),3.4);c+=vec3(.08,.66,1.)*f*(.3+1.9*smoothstep(-.55,.7,l));gl_FragColor=vec4(c,1.);}'}));earth.add(eM);const eC=eM;
- const atm=new T.Mesh(new T.SphereGeometry(4,64,64),new T.ShaderMaterial({uniforms:{uC:{value:new T.Color(.1,.62,1)}},vertexShader:'varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 vN;uniform vec3 uC;void main(){float i=pow(clamp(.62-dot(vN,vec3(0.,0.,1.)),0.,1.6),4.2)*(.22+1.1*smoothstep(-.5,.95,dot(normalize(vN.xy+.0001),vec2(-.96,.28))));vec3 c=uC*i;gl_FragColor=vec4(c,clamp(i,0.,1.));}',side:T.BackSide,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor,transparent:true,depthWrite:false}));atm.scale.setScalar(1.1);earth.add(atm);
- earth.rotation.z=.22;earth.rotation.x=.38;earth.visible=false;scene.add(earth);
+ onP(.06,'Mapping the world');
+ // world map: every landmass is a raised block of dark amethyst glass over a teal glow. Map units: 1200 x 624, 116 to one scene unit
+ const map=new T.Group(),mU={uT:{value:0},uTex:{value:null},uUp:{value:1}},MD=.36;map.visible=false;scene.add(map);
+ const [land,mTex]=await Promise.all([fetch('work/world-land.json').then(r=>r.json()).catch(()=>null),new Promise(ok=>new T.TextureLoader().load('work/world-tex.webp',ok,undefined,()=>ok(null)))]);onP(.5,'Raising the continents');
+ if(land&&mTex){mTex.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());mU.uTex.value=mTex;
+  const pts=f=>{const o=[];for(let i=0;i<f.length;i+=2)o.push(new T.Vector2((f[i]/10-600)/116,(300-f[i+1]/10)/116));return o};
+  const shp=land.map(p=>{const q=new T.Shape(pts(p[0]));p.slice(1).forEach(h=>q.holes.push(new T.Path(pts(h))));return q}),lgm=new T.ExtrudeGeometry(shp,{depth:MD,bevelEnabled:false,curveSegments:1});
+  // the texture stacks three grey layers: glow, lit rim, city lights
+  const TX='uniform sampler2D uTex;uniform float uT,uUp;varying vec3 vP,vN,vW;float tx(float k){vec2 u=vec2((vP.x*116.+750.)/1500.,(450.-vP.y*116.)/924.);return texture2D(uTex,vec2(u.x,1.-(k+clamp(u.y,.002,.998))/3.)).r;}vec3 tone(float x){return mix(vec3(.20,.72,.92),vec3(.66,.42,.95),smoothstep(-3.6,4.2,x));}';
+  const VX='uniform float uUp;varying vec3 vP,vN,vW;void main(){vP=position;vN=normalize(normalMatrix*normal);vec3 p=position;p.z*=uUp;vec4 m=modelViewMatrix*vec4(p,1.);vW=m.xyz;gl_Position=projectionMatrix*m;}';
+  const top=new T.ShaderMaterial({uniforms:mU,vertexShader:VX,fragmentShader:TX+`void main(){vec3 n=normalize(vN),v=normalize(-vW);float r=tx(1.),c=tx(2.);vec3 ac=tone(vP.x);
+   vec3 b=mix(vec3(.15,.07,.21),vec3(.045,.13,.18),smoothstep(-2.,2.4,vP.y+vP.x*-.18));b*=.8+.35*smoothstep(-2.4,2.4,vP.y);
+   float sw=fract((vP.x*.8+vP.y*.5)*.09-uT*.07);b+=mix(ac,vec3(1.),.35)*(exp(-pow((sw-.5)*26.,2.))*.2+exp(-pow((sw-.5)*8.,2.))*.07);
+   b+=ac*r*.75+vec3(.85,.96,1.)*pow(r,3.)*.75;b+=mix(vec3(.7,.93,1.),vec3(1.,.86,.66),step(.6,fract(vP.x*7.3+vP.y*3.1)))*c*1.15;gl_FragColor=vec4(b,1.);}`});
+  const side=new T.ShaderMaterial({uniforms:mU,vertexShader:VX,fragmentShader:TX+`void main(){float h=vP.z/${MD.toFixed(2)};vec3 n=normalize(vN),ac=tone(vP.x);float l=.5+.5*dot(n,normalize(vec3(-.55,.1,.6)));
+   vec3 c=mix(ac*.95,vec3(.13,.06,.2),smoothstep(0.,.55,h));c=mix(c,ac*.8+.12,smoothstep(.5,1.,h));c*=.45+.85*l;c+=vec3(.85,.97,1.)*smoothstep(.93,1.,h)*.55;gl_FragColor=vec4(c,1.);}`});
+  map.add(new T.Mesh(lgm,[top,side]));
+  const ADD={transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor};
+  const fl=new T.PlaneGeometry(1500/116,924/116);fl.translate(0,(300-312)/116,0);
+  map.add(new T.Mesh(fl,new T.ShaderMaterial(Object.assign({uniforms:mU,vertexShader:VX,fragmentShader:TX+`void main(){float g=tx(0.);vec3 ac=tone(vP.x);vec2 q=vP.xy/vec2(6.3,3.7);float e=1.-smoothstep(.35,1.,length(q));float dt=1.-smoothstep(.09,.17,length(fract(vP.xy*5.)-.5));float w=.6+.4*sin(length(vP.xy)*1.6-uT*1.1);
+   vec3 c=ac*(g*.62+g*g*1.5)+vec3(.85,.97,1.)*pow(g,4.)*.6;c+=ac*dt*e*(.16+.34*w);c+=mix(vec3(.04,.17,.22),vec3(.12,.07,.2),smoothstep(-4.,4.,vP.x))*e*.9;gl_FragColor=vec4(c,max(c.r,max(c.g,c.b)));}`},ADD))));
+  // light trails from Jaipur
+  const RX=[1,.9986,.9954,.99,.9822,.973,.96,.9427,.9216,.8962,.8679,.835,.7986,.7597,.7186],RY=[0,.062,.124,.186,.248,.31,.372,.434,.4958,.5571,.6176,.6769,.7346,.7903,.8435],pr=(lo,la)=>{const a=Math.abs(la)/5,i=a|0,f=a-i;return new T.Vector3((560+lo*3.5*lerp(RX[i],RX[i+1],f)-600)/116,(300-352+Math.sign(la)*lerp(RY[i],RY[i+1],f)*326)/116,MD+.01)};
+  const home=pr(75.8,26.9),CT=[[-.1,51.5],[-74,40.7],[-118.2,34],[-46.6,-23.5],[28,-26.2],[55.3,25.2],[103.8,1.35],[139.7,35.7],[151.2,-33.9]].map(c=>pr(...c));
+  CT.forEach((c,i)=>{const L=home.distanceTo(c),m=home.clone().lerp(c,.5);m.z+=.25+L*.3;const g=new T.TubeGeometry(new T.QuadraticBezierCurve3(home,m,c),48,.014,5,false);
+   map.add(new T.Mesh(g,new T.ShaderMaterial(Object.assign({uniforms:{uT:mU.uT,uUp:mU.uUp,uO:{value:i*.37}},vertexShader:'varying float vU;void main(){vU=uv.x;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float uT,uO,uUp;varying float vU;void main(){float d=fract(uT*.22+uO)*1.5-vU;float p=step(0.,d)*exp(-d*7.);vec3 c=(vec3(.45,.8,.95)*.2+vec3(.9,.98,1.)*p*1.1)*smoothstep(.75,1.,uUp);gl_FragColor=vec4(c,c.b);}'},ADD))))});
+  const pg2=new T.PlaneGeometry(.46,.46);[home,...CT].forEach((c,i)=>{const q=new T.Mesh(pg2,new T.ShaderMaterial(Object.assign({uniforms:{uT:mU.uT,uUp:mU.uUp,uO:{value:i*.23}},vertexShader:'varying vec2 vU;void main(){vU=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float uT,uO,uUp;varying vec2 vU;void main(){float d=length(vU),k=fract(uT*.4+uO),a=smoothstep(.2,.12,d)+exp(-pow((d-k*.9)*14.,2.))*(1.-k)*.8;a*=smoothstep(.75,1.,uUp);gl_FragColor=vec4(vec3(.8,.96,1.)*a,a);}'},ADD)));q.position.copy(c);q.position.z+=.01;if(!i)q.scale.setScalar(1.5);map.add(q)});
+ }
  // black rods and joints around the logo, chrome shards and blue ribbons inside, one cold light at the centre
  const lite=new T.Group(),cage=new T.Group(),shell=new T.Group(),heart=new T.Group();cage.position.y=lite.position.y=CY;craft.add(cage,lite);cage.add(shell);lite.add(heart);
  const rh=(i,k)=>hash3(i,k,(window.SEED||417)),JN=MOB?64:104,J=[];for(let i=0;i<JN;i++){const y=1-2*(i+.5)/JN,q=Math.sqrt(1-y*y),a=i*2.39996+rh(i,1)*.9,r=3.5+Math.pow(rh(i,2),1.5)*2.7;J.push(new T.Vector3(Math.cos(a)*q*r*1.06,(y+(rh(i,5)-.5)*.16)*r*.95,Math.sin(a)*q*r))}
@@ -594,8 +615,11 @@ vec3 pj(vec3 p,vec2 w){float a[5];p*=.4472;w*=.72*uOp;p.xy=p.xy;vec2 k=ro(uT*.9)
  const fc2=document.createElement('canvas');fc2.width=fc2.height=256;{const x=fc2.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'rgba(240,250,255,1)');g.addColorStop(.12,'rgba(190,230,255,.6)');g.addColorStop(.4,'rgba(80,160,215,.16)');g.addColorStop(1,'rgba(30,90,140,0)');x.fillStyle=g;x.fillRect(0,0,256,256);x.globalCompositeOperation='lighter';for(const an of [.2,1.77,.98,2.5]){x.save();x.translate(128,128);x.rotate(an);const l=x.createLinearGradient(-122,0,122,0);l.addColorStop(0,'rgba(170,220,255,0)');l.addColorStop(.5,'rgba(235,248,255,.9)');l.addColorStop(1,'rgba(170,220,255,0)');x.fillStyle=l;x.fillRect(-122,-.9,244,1.8);x.restore()}}
  const flare=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(fc2),blending:T.AdditiveBlending,transparent:true,depthWrite:false,depthTest:false,opacity:.8}));flare.position.set(-.5,.2,1.2);flare.scale.set(4.6,4.6,1);flare.renderOrder=6;lite.add(flare);
  onP(.96,'Final checks');
- const st={rib,lite,LC,cage,shell,heart,lamp,flare,cam,R,scene,rocket:craft,core,cU,halo,trail,stars,earth,eM,eC,Vh:6.3,Vw:11};
- st.size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();st.Vh=Math.tan(cam.fov*Math.PI/360)*cam.position.z;st.Vw=st.Vh*cam.aspect};
+ const st={rib,lite,LC,cage,shell,heart,lamp,flare,cam,R,scene,rocket:craft,core,cU,halo,trail,stars,map,mU,pinEl:$('#real .pin'),hasMap:!!(land&&mTex),Vh:6.3,Vw:11};
+ st.size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();st.Vh=Math.tan(cam.fov*Math.PI/360)*cam.position.z;st.Vw=st.Vh*cam.aspect;
+  // map and heading are laid out as one centred block, whatever the screen shape
+  const vh_=$('#real .pin').offsetHeight,px=h/(2*st.Vh),tl=w<=760?.62:.74,ms=Math.min(st.Vw*(w<=760?.19:.176),st.Vh*.285),mh=4.68*ms*Math.cos(tl)*px*1.06,tt=$('.real-t'),su=$('.real-s'),th=tt.offsetHeight,gap=Math.max(6,h*.012),all=mh+gap+th+su.offsetHeight+20,y0=Math.max(w<=760?24:88,(vh_-all)/2+(w<=760?0:20));
+  st.ml={s:ms,t:tl,y:st.Vh*(1-2*(y0+mh/2)/h)};if(st.hasMap)document.documentElement.style.setProperty('--rt',(y0+mh+gap).toFixed(0)+'px')};
  st.size();return st}
 
 /* ================= scroll engine ================= */
@@ -613,7 +637,7 @@ function applyTexts(i,t){for(const o of TEXTS[i]){const v=ramp(t,o.a,o.b,o.el.id
 
 /* ================= main loop ================= */
 
-const S={rk:{x:0,y:-7,s:1,rz:0},ek:{x:0,y:-20,s:1},mk:{x:0,y:10,s:1},sky:0,neb:0,cl:0,stars:1,snapR:true,snapE:true,snapM:true};
+const S={rk:{x:0,y:-7,s:1,rz:0},mk:{x:0,y:10,s:1},sky:0,neb:0,cl:0,stars:1,snapR:true,snapE:true,snapM:true};
 let ovlOpen=false,GL=null,started=false,countDone=false,lastT=performance.now(),mx=-1,my=-1,pmx=0,pmy=0,lastAuto=0,curId='';
 const CY=3.6;
 function stateFor(a,t,st){const Vh=st?st.Vh:6.3,Vw=st?st.Vw:11;const o={R:null,E:null,M:null,sky:0,neb:0,cl:0,stars:1,flame:0,blue:0,shake:0,plume:0};
@@ -622,7 +646,7 @@ function stateFor(a,t,st){const Vh=st?st.Vh:6.3,Vw=st?st.Vw:11;const o={R:null,E
   const sv=sm(clamp((t-.12)/.24)),out=clamp((t-.62)/.38),e=out*out;
   const ly=Vh*(1-2*(MOB?122:142)/H),ls=(MOB?37:50)/(H/2/Vh)/2.45;o.R=MOB?{x:lerp(Vw*.06,0,sv),y:lerp(.35,ly,sv)+e*(Vh+9),s:lerp(.43,ls,sv),rz:0,c:1}:{x:lerp(Vw*.27,0,sv),y:lerp(.1,ly,sv)+e*(Vh+10),s:lerp(.98,ls,sv),rz:0,c:1};
   o.R.y-=CY*o.R.s;o.LA={up:sv};o.dk=sv;o.open=.62;o.spin=.1+sv*.25+out;o.stars=clamp((t-.7)/.3);break}
- case 'real':{o.E={x:0,y:lerp(-Vh-8,-Vh-3.3,sm(clamp((t-.08)/.72))),s:1.65};o.neb=1-clamp(t/.3);break}
+ case 'real':{o.neb=1-clamp(t/.3)*.6;break}
  case 'contact':{const g=$('#ground').getBoundingClientRect();const gy=g.top+g.height*.16;const gw=(.5-gy/H)*2*Vh;const land=clamp((H-a.el.getBoundingClientRect().top)/(H*.85));o.R={x:0,y:lerp(gw+10,gw+(MOB?1.35:1.05),sm(land)),s:MOB?.2:.3,rz:0};o.flame=land<.97?1-land*.5:0;o.blue=0;o.stars=1;break}
  }
  return o}
@@ -645,8 +669,9 @@ function tick(now){const dt=Math.min(.033,(now-lastT)/1000);lastT=now;adapt(now)
   else{g.rocket.visible=false;S.snapR=true}
   S.flame=lerp(S.flame||0,o.flame,fe(.1));g.trail.visible=S.flame>.02;g.trail.material.uniforms.uA.value=S.flame;g.trail.material.uniforms.uT.value=RM?0:now/1000;g.halo.material.opacity=.9+(RM?0:Math.sin(now/1700)*.06);
   g.cage.visible=g.lite.visible=!!o.LA;if(o.LA){g.rib.visible=!(o.dk>.4);g.cage.scale.setScalar(lerp(1,(MOB?.95:1.5)/S.rk.s,S.dk=lerp(S.dk||0,o.dk,fe(.12))));g.LC.uC.value.set(S.rk.x,S.rk.y+CY*S.rk.s,-20);g.LC.uR.value=lerp(2.68,MOB?6.4:7.6,S.dk)*S.rk.s;const n=RM?0:now/1000;g.shell.rotation.set(.12+Math.sin(n*.13)*.08+S.hy*-.25,n*.055+S.hx*.5,Math.sin(n*.1)*.05);g.heart.rotation.set(n*.05,n*-.11,0);const fl=1+(RM?0:Math.sin(n*1.3)*.07+Math.sin(n*3.1)*.03);g.lamp.intensity=2.6*fl;g.flare.material.opacity=.8*fl*(1-o.dk*.35);g.flare.scale.setScalar(3.6*fl)}
-  // earth
-  if(o.E){const ke=a.pin?k:fe(.1);if(S.snapE){S.ek={...o.E};S.snapE=false}else{S.ek.x=lerp(S.ek.x,o.E.x,ke);S.ek.y=lerp(S.ek.y,o.E.y,ke);S.ek.s=lerp(S.ek.s,o.E.s,ke)}g.earth.visible=true;g.earth.position.set(S.ek.x,S.ek.y,0);g.earth.scale.setScalar(S.ek.s);g.eM.rotation.y=-2.3+(RM?0:Math.sin(now/30000)*.5);g.eM.material.uniforms.uS.value=RM?0:now/900000%1}else{g.earth.visible=false;S.snapE=true}
+  // world map: tied to its section, so it scrolls in and out with the heading
+  const ra=ACTS[1],off=-g.pinEl.getBoundingClientRect().top;g.map.visible=g.hasMap&&Math.abs(off)<H*1.05;
+  if(g.map.visible){const m=g.ml,p=RM?1:sm(clamp((y-ra.top+H*.75)/(H*(MOB?.62:1.05)))),n=RM?0:now/1000;S.wx=lerp(S.wx||0,mx<0||RM?0:mx-.5,fe(.06));S.wy=lerp(S.wy||0,mx<0||RM?0:my-.5,fe(.06));g.map.position.set(-.1*m.s,m.y+off/H*2*g.Vh,0);g.map.scale.setScalar(m.s);g.map.rotation.set(lerp(-1.3,-m.t,p)+S.wy*.16+Math.sin(n*.37)*.025,Math.sin(n*.29)*.06+S.wx*.28,lerp(.16,0,p));g.mU.uUp.value=lerp(.05,1,p);g.mU.uT.value=RM?1.2:n%3600}
   if(!ovlOpen)g.R.render(g.scene,g.cam);
  }
  // cursor ring
