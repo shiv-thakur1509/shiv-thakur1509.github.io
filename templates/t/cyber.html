@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<!-- security:start -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- security:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Lockstep Security</title><meta name="description" content="We find it before they do"><meta name="theme-color" content="#FF6B6B">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}html{background:#05090C}body{margin:0;background:linear-gradient(160deg,#05090C,#0B1A21);color:#f3f3f1;font:16px/1.6 'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}a{color:inherit}img{max-width:100%;display:block}.w{max-width:720px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:'JetBrains Mono',serif}h1{margin:14px 0 4px;font-size:30px;line-height:1.15}h2{font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:#FF6B6B;margin:0 0 10px}h3{font-size:17px;margin:0 0 6px}.tg{color:#a9a9b1;margin:0}
+.an{background:#FF6B6B;color:#101114;text-align:center;padding:9px 14px;font-size:14px;font-weight:600;margin:0 -18px}.an a{text-decoration:none}
+.cv{height:220px;background:linear-gradient(135deg,#FF6B6B,#16414F)}.lg{width:96px;height:96px;border-radius:24px;background:#1d1d24;overflow:hidden;display:grid;place-items:center;font:800 36px/1 'JetBrains Mono',sans-serif;color:#FF6B6B;box-shadow:0 8px 24px rgba(0,0,0,.25)}.lg img{width:100%;height:100%;object-fit:contain}.lg.ov{margin-top:-50px;border:3px solid #05090C}
+.cen{text-align:center;padding-top:26px}.cen .lg{margin:0 auto;border-radius:50%}.cvi{width:100%;height:160px;object-fit:cover;border-radius:18px;margin-bottom:-40px}
+.hero{position:relative;min-height:340px;display:flex;align-items:flex-end;background:linear-gradient(135deg,#FF6B6B,#16414F);color:#fff;overflow:hidden}.hero .hi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(0,0,0,.72))}.hc{position:relative;z-index:1;padding-bottom:26px;width:100%}.hero .tg{color:#eee}.lgo{width:72px;height:72px;border-radius:18px;object-fit:contain;background:#fff;padding:6px}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:22px 0}.bt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 14px;border-radius:4px;text-decoration:none;font-weight:600;font-size:15px;cursor:pointer;font-family:inherit;background:transparent;color:#FF6B6B;border:1.5px solid #FF6B6B}.lk{display:grid;gap:10px;margin:18px 0}
+section{margin:28px 0}.cd{background:#16161c;border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:16px}.it{display:grid;grid-template-columns:68px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}.it:last-child{border:0}.it:has(>u){grid-template-columns:1fr auto;padding:14px 0}.it u{display:none}.it img,.it i{width:68px;height:68px;border-radius:12px;object-fit:cover;background:rgba(255,255,255,.1)}.it small{color:#a9a9b1;display:block;line-height:1.4}.pr{font-weight:700;white-space:nowrap;color:#FF6B6B}
+.fd{display:flex;gap:14px;align-items:flex-start}.fd img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none}.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.gl img{aspect-ratio:1;object-fit:cover;border-radius:12px}
+.tm{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.tm .cd{text-align:center}.tm img,.tm i{width:72px;height:72px;border-radius:50%;object-fit:cover;margin:0 auto 8px;display:grid;place-items:center;background:#FF6B6B;color:#101114;font-style:normal;font-weight:800;font-size:26px}.tm small{display:block;color:#a9a9b1}
+.ts{margin-bottom:10px}.ts p{font-size:17px;margin:0 0 6px}.ts small{color:#a9a9b1}details.cd{margin-bottom:8px}summary{cursor:pointer;font-weight:600}.vd{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}.vd iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.mp{aspect-ratio:4/3}
+.sbs{display:flex;flex-wrap:wrap;gap:8px}.sb{padding:9px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.1);text-decoration:none;font-size:14px}ul.l{margin:0;padding-left:18px}p{margin:0 0 8px}.mt{color:#a9a9b1;white-space:pre-line}.mt b{color:#f3f3f1}
+form{display:grid;gap:10px}input,textarea,select{font:inherit;color:#f3f3f1;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px;width:100%}textarea{min-height:90px}.cs{display:flex;gap:8px;font-size:14px;color:#a9a9b1;align-items:flex-start}.cs input{width:18px;height:18px;flex:none}.ok{color:#3fb37f}.er{color:#e5484d;font-size:14px;margin:0}.lamp{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;font-size:14px;font-weight:600}.lamp[hidden]{display:none}.lamp::before{content:"";width:10px;height:10px;border-radius:50%;background:#8a8f94}.lamp.y::before{background:#22d3ee;box-shadow:0 0 12px 3px #22d3ee99}.lamp.n::before{background:#ff4b4b}#op{font-size:12px;padding:2px 8px;border-radius:999px;margin-left:6px}
+.hp h1{overflow-wrap:anywhere}.hp .ar svg{display:block;width:100%;height:auto}.mk{height:52px;width:auto;max-width:180px;object-fit:contain;margin-bottom:14px}.wd{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin-top:18px}
+.po{padding-top:64px;text-align:center}.po .mk{margin:0 auto 14px}.po .ar{width:min(190px,48vw);margin:0 auto 6px}.po .ar.ph{width:100%}.po .ar.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}.po h1{font-size:clamp(46px,14vw,92px);line-height:.98;margin:18px 0 10px}.po .tg,.mg .tg,.ac .tg{font-size:19px}
+.sp{background:#FF6B6B;color:#101114;padding:34px 0}.sp .w{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;align-items:center}.sp .ar{width:104px;height:104px;padding:16px;border-radius:24px;background:#05090C;overflow:hidden}.sp .ar img{width:100%;height:100%;object-fit:contain}.sp h1{font-size:clamp(28px,8vw,46px);line-height:1.05;margin:0 0 6px}.sp .tg{color:inherit}
+.ac{padding-top:34px;text-align:center}.ac .ar{width:min(290px,72vw);aspect-ratio:4/4.600;margin:0 auto 22px;border-radius:999px 999px 18px 18px;border:3px solid #FF6B6B;outline:2px solid #16414F;outline-offset:7px;background:#16414F44;display:grid;place-items:center;overflow:hidden}.ac .ar svg{width:58%}.ac .ar img{width:100%;height:100%;object-fit:cover}.ac .mk{margin:0 auto 10px}.ac h1{font-size:clamp(36px,10vw,60px);line-height:1.08;margin:28px 0 8px}
+.mg{padding-top:52px}.mg h1{font-size:clamp(46px,13vw,86px);line-height:1;margin:0 0 12px}.mg .ar{width:150px;margin:18px 0 0 auto}.mg .ar.ph{width:100%}.mg .ar.ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.fr{padding-top:26px}.fr .in{border:1px solid #FF6B6B;outline:3px double #FF6B6B;outline-offset:6px;margin:8px;padding:42px 18px;text-align:center}.fr .ar{width:92px;margin:0 auto 18px}.fr h1{font-size:clamp(30px,8.500vw,56px);line-height:1.12;margin:0 0 10px}
+.tk{padding-top:30px}.tk .in{display:grid;grid-template-columns:minmax(0,1fr) 112px;background:#1b1b20;border:3px solid #f3f3f1;border-radius:18px;transform:rotate(-1.500deg)}.tk .in>div{padding:22px 18px}.tk .ar{border-left:3px dashed #f3f3f1;display:grid;place-items:center}.tk .ar.ph{padding:0!important;overflow:hidden;border-radius:0 14px 14px 0}.tk .ar img{width:100%;height:100%;object-fit:cover}.tk h1{font-size:clamp(32px,9.500vw,58px);line-height:1;margin:0 0 8px}
+.hx-solid h1{text-shadow:3px 3px 0 #16414F}.hx-glow h1{text-shadow:0 0 22px #FF6B6B,0 0 60px #FF6B6B99;color:#FF6B6B}.hx-flicker h1{color:#FF6B6B;text-shadow:0 0 18px #FF6B6B88;animation:fk 5s infinite}@keyframes fk{0%,18%,22%,62%,66%,100%{opacity:1}20%,64%{opacity:.3}}.hx-wobble h1{animation:wb 4s ease-in-out infinite}@keyframes wb{0%,100%{transform:rotate(-1.200deg)}50%{transform:rotate(1.200deg)}}@media(prefers-reduced-motion:reduce){.hp h1{animation:none!important}}.fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}body>header,body>main,body>footer,body>.cv{position:relative;z-index:1}.fx{font:14px/1.500 'JetBrains Mono',monospace;color:#FF6B6B;-webkit-mask:linear-gradient(#000,transparent 92%);mask:linear-gradient(#000,transparent 92%)}.fx i{position:absolute;top:0;font-style:normal;white-space:pre;animation:cd linear infinite;opacity:.17}@keyframes cd{from{transform:translateY(-100%)}to{transform:translateY(100vh)}}@media(prefers-reduced-motion:reduce){.fx,.fx *,.fx::before,.sm{animation:none!important}}h2{font-size:27px;text-transform:none;letter-spacing:0;line-height:1.15;color:#f3f3f1;font-weight:700}h1{font-weight:700}body{font-size:16px}footer{color:#a9a9b1;font-size:13px;text-align:center;padding:34px 0 110px}.qk{position:fixed;z-index:9;left:50%;bottom:14px;transform:translateX(-50%);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:min(460px,calc(100% - 24px));padding:6px;border-radius:20px;background:#1c1c23;border:1px solid rgba(255,255,255,.1);box-shadow:0 14px 40px rgba(0,0,0,.3)}.qk a{display:grid;justify-items:center;gap:2px;padding:9px 4px;border-radius:14px;text-decoration:none;font-size:13px;font-weight:600;color:#f3f3f1}.qk a:first-child{background:#FF6B6B;color:#101114}</style></head><body><div class="fx" aria-hidden="true"><i style="left:0%;animation-duration:12.0s;animation-delay:-11.6s">}
+0
+&lt;
+/
+=
+=
+=
+}
+{
++
+1
+/
+;
+&lt;
+/
+0
+{
+#
+;
+;
+=
+{</i><i style="left:6.5%;animation-duration:16.9s;animation-delay:-20.7s">0
+{
+;
++
+0
+/
+&lt;
+=
+1
+;
+&gt;
+}
+&lt;
+0
++
+#
+&gt;
+}
+1
+#
+&gt;
+#</i><i style="left:13%;animation-duration:28.0s;animation-delay:-20.8s">/
+{
+;
+0
+&gt;
+&lt;
+}
+&lt;
+0
++
+&gt;
+;
++
+=
+&lt;
+/
+&gt;
+&gt;
+/
+#
+=
+{</i><i style="left:19.5%;animation-duration:12.8s;animation-delay:-1.4s">&lt;
+1
+}
+;
+/
+=
+1
+/
+1
+;
+;
+&gt;
+1
+&gt;
+&gt;
+#
+;
+/
+&lt;
++
+=
+}</i><i style="left:26%;animation-duration:20.5s;animation-delay:-6.7s">&gt;
+;
+&gt;
+1
+1
+&gt;
++
+}
+&lt;
+}
+&lt;
+=
+=
+{
+1
+#
+&lt;
+{
+#
+}
+&lt;
+/</i><i style="left:32.5%;animation-duration:12.0s;animation-delay:-0.5s">0
+;
+}
+#
+}
++
+&gt;
+=
+#
+1
++
+=
+{
+{
+=
+;
+=
+}
+=
+=
+1
+;</i><i style="left:39%;animation-duration:25.1s;animation-delay:-12.9s">;
+{
+#
+/
+1
+;
+/
+{
+=
+&gt;
+/
+1
+&lt;
+&lt;
++
+{
+}
+{
+}
+&gt;
++
+;</i><i style="left:45.5%;animation-duration:18.8s;animation-delay:-13.3s">/
+#
+0
+#
+#
+0
+#
+=
+;
+0
+&lt;
+&gt;
+&lt;
+{
+1
+/
+=
+&gt;
+#
+=
+{
+;</i><i style="left:52%;animation-duration:21.7s;animation-delay:-25.8s">}
+0
+=
+&gt;
+&lt;
+0
+;
++
+&lt;
+=
+/
+{
+&gt;
++
+1
+;
+}
++
+&lt;
+0
+;
+&lt;</i><i style="left:58.5%;animation-duration:24.9s;animation-delay:-20.1s">1
+{
+#
+#
+1
++
+&lt;
+/
+}
+=
+{
+0
+=
+#
+&gt;
+=
+&gt;
+&lt;
+/
+&lt;
+=
++</i><i style="left:65%;animation-duration:23.1s;animation-delay:-21.8s">1
+&lt;
+0
+}
+&gt;
++
+&gt;
+#
+0
+0
+=
+0
+=
+;
+=
+=
+{
+{
+#
+1
+0
+&lt;</i><i style="left:71.5%;animation-duration:18.5s;animation-delay:-24.1s">}
+}
+&lt;
+}
+=
+/
+}
+&gt;
+;
+1
+;
+;
++
+1
+1
+1
+1
+#
++
+0
+=
+/</i><i style="left:78%;animation-duration:21.8s;animation-delay:-24.6s">1
+#
+&lt;
+&lt;
+;
+1
+/
+&gt;
++
+#
++
+}
+/
+&gt;
+;
+;
+=
+=
++
+}
+/
+#</i><i style="left:84.5%;animation-duration:13.5s;animation-delay:-12.2s">;
+#
+;
+#
+}
+=
+&gt;
+1
+1
+=
+=
+#
+/
+=
++
+#
+&lt;
+0
+}
+&gt;
+{
+{</i><i style="left:91%;animation-duration:13.2s;animation-delay:-22.4s">0
+#
+/
+/
++
+0
+&gt;
+/
+0
+}
+=
+0
++
+}
+/
++
+&lt;
++
+/
+#
+&gt;
+#</i><i style="left:97.5%;animation-duration:13.9s;animation-delay:-4.3s">0
+0
+0
+1
+&gt;
++
++
+}
+;
+0
+&gt;
+{
+#
+#
+#
+#
+/
+{
+&lt;
++
+0
+}</i></div>
+<header class="w hp fr"><div class="in"><div class="ar"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M36 54V38a24 24 0 0148 0v16" fill="none" stroke="#FF6B6B" stroke-width="8"/><rect x="20" y="52" width="80" height="58" rx="8" fill="#FF6B6B"/><circle cx="60" cy="76" r="9" fill="#16414F"/><path d="M56 80h8l4 18H52z" fill="#16414F"/></svg></div><h1>Lockstep Security</h1><p class="tg">We find it before they do</p><p class="lamp" id="lamp" hidden></p></div></header><main class="w"><div class="ct"><a class="bt" href="#" data-off><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg>Call</a><a class="bt" href="#" data-off><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1112 20a8 8 0 01-3.700-.9zM9 9.500c0 3 2.500 5.500 5.500 5.500"/></svg>WhatsApp</a><a class="bt" href="#" id="vc"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.500-6 8-6M18 15v6M15 18h6"/></svg>Save contact</a><a class="bt" href="#" data-off><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.500 7-12a7 7 0 10-14 0c0 5.500 7 12 7 12zM12 11.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5z"/></svg>Directions</a><a class="bt" href="#" id="sh"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7l4-4 4 4M5 12v8h14v-8"/></svg>Share</a></div>
+<section><h2>What we check</h2><div class="cd" style="margin-bottom:10px"><div class="it"><u></u><div><b>Website check</b></div><span class="pr">$450</span></div><div class="it"><u></u><div><b>Full office audit</b></div><span class="pr">$2,900</span></div><div class="it"><u></u><div><b>Staff training</b></div><span class="pr">$600</span></div><div class="it"><u></u><div><b>Lost account help</b></div><span class="pr">$150</span></div></div></section>
+<section><h2>How we work</h2><div class="cd"><p class="mt">We test your site, email and staff the way an attacker would, with your written permission.</p></div></section>
+<section><h2>New</h2><div class="cd"><ul class="l"><li>Free password checklist</li></ul></div></section>
+<section><h2>Secure contact</h2><div class="cd"><p class="mt"><b>Hours</b> <span id="op"></span>
+Open 24 hours, every day</p><p class="mt" style="margin-top:8px"><b>Address</b>
+Level 2, Granite Court</p></div></section>
+<section><h2>Questions</h2><details class="cd"><summary>We think we were hacked. What now?</summary><p class="mt">Disconnect the computer from the internet, do not delete anything, and call us.</p></details></section>
+<section><h2>Report something strange</h2><div class="cd"><form id="f" novalidate><input name="name" maxlength="100" placeholder="Your name" autocomplete="name" aria-label="Your name"><input name="phone" maxlength="20" placeholder="Phone or WhatsApp" type="tel" autocomplete="tel" aria-label="Phone"><select name="svc" aria-label="Interested in"><option value="">Interested in…</option><option>Website check</option><option>Full office audit</option><option>Staff training</option><option>Lost account help</option></select><textarea name="message" maxlength="1000" placeholder="Message" aria-label="Message"></textarea><label class="cs"><input type="checkbox" name="consent"> I agree to be contacted about this enquiry.</label><div hidden><input type="checkbox" name="trap_ok" tabindex="-1"></div><button class="bt" type="submit">Send</button><p class="er" id="er" role="alert"></p></form></div></section>
+
+
+
+
+
+
+
+
+
+
+</main><nav class="qk" aria-label="Quick actions"><a href="#" data-off><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg>Call</a><a href="#" data-off><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1112 20a8 8 0 01-3.700-.9zM9 9.500c0 3 2.500 5.500 5.500 5.500"/></svg>WhatsApp</a><a href="#" data-off><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.500 7-12a7 7 0 10-14 0c0 5.500 7 12 7 12zM12 11.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5z"/></svg>Directions</a></nav><footer>Lockstep Security is a made-up business. A Doorlight template by The Transcendence.</footer>
+<script>(function(){var $=function(i){return document.getElementById(i)};var v="BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Lockstep Security\r\nORG:Lockstep Security\r\nTEL;TYPE=WORK,VOICE:555 0100\r\nADR;TYPE=WORK:;;Level 2, Granite Court;;;;\r\nURL:https://shiv-thakur1509.github.io/p/sample/\r\nEND:VCARD";var vc=$('vc');if(vc)vc.addEventListener('click',function(ev){ev.preventDefault();var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download="lockstep-security"+'.vcf';document.body.appendChild(a);a.click();a.remove()});
+var sh=$('sh');if(sh)sh.addEventListener('click',function(ev){ev.preventDefault();var d={title:document.title,url:location.href};if(navigator.share)navigator.share(d).catch(function(){});else if(navigator.clipboard){navigator.clipboard.writeText(location.href);sh.textContent='Link copied'}});
+var cu=$('cu');if(cu)cu.addEventListener('click',function(ev){ev.preventDefault();if(navigator.clipboard)navigator.clipboard.writeText(cu.getAttribute('data-u'));cu.textContent='Copied'});
+var op=$('op'),H=["Open 24 hours, every day"];if(!op&&$('lamp'))op=document.createElement('span');if(op&&H.length){var D=['sun','mon','tue','wed','thu','fri','sat'],n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes(),open=null;H.forEach(function(h){var s=h.toLowerCase(),t=s.match(/(\d{1,2})[:.]?(\d{2})?\s*(am|pm)?\s*[–-]\s*(\d{1,2})[:.]?(\d{2})?\s*(am|pm)?/);if(!t)return;var ds=s.match(/(sun|mon|tue|wed|thu|fri|sat)[a-z]*\s*(?:[–-]\s*(sun|mon|tue|wed|thu|fri|sat))?/);var inDay=true;if(ds){var a=D.indexOf(ds[1]),b=ds[2]?D.indexOf(ds[2]):a;inDay=a<=b?(d>=a&&d<=b):(d>=a||d<=b)}if(/daily|every day|all days/.test(s))inDay=true;if(!inDay)return;var cv=function(h,mi,ap){h=+h;mi=+(mi||0);if(ap==='pm'&&h<12)h+=12;if(ap==='am'&&h===12)h=0;return h*60+mi},o=cv(t[1],t[2],t[3]),c=cv(t[4],t[5],t[6]);if(c<=o)c+=1440;var mm=m<o?m+1440:m;if(mm>=o&&mm<c)open=true;else if(open===null)open=false});if(open!==null){op.textContent=open?'Open now':'Closed now';op.style.background=open?'#3fb37f33':'#e5484d33';op.style.color=open?'#3fb37f':'#e5484d';var la=$('lamp');if(la){la.hidden=false;la.textContent=open?'Open now':'Closed now';la.className='lamp '+(open?'y':'n')}}}
+var f=$('f');if(!f)return;f.addEventListener('submit',function(ev){ev.preventDefault();var er=$('er'),n=f.name.value.trim(),ph=f.phone.value.replace(/\D/g,'');er.textContent='';if(!n){er.textContent='Please add your name.';return}if(ph.length<8){er.textContent='Please add your phone number.';return}if(!f.consent.checked){er.textContent='Please tick the box.';return}
+f.innerHTML='<p class="ok">This is a sample, so nothing was sent.</p>';return;
+if(f.trap_ok.checked){f.innerHTML='<p class="ok">Thank you!</p>';return}var b=f.querySelector('button');b.disabled=true;var x=[f.svc&&f.svc.value?'Interested in: '+f.svc.value:'',f.date&&f.date.value?'Preferred date: '+f.date.value:'',f.message?f.message.value.trim():''].filter(Boolean).join('\n');
+fetch("#",{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:n,phone:(ph.length===10?'':'+')+ph,email:f.email?f.email.value.trim():'',message:x,business:"Lockstep Security",services:['Doorlight'],form:"qr:sample",utm_source:'Doorlight',landing:location.pathname,consent:true})}).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){f.innerHTML='<p class="ok">Thank you! We will contact you soon.</p>'}else throw 0}).catch(function(){b.disabled=false;er.innerHTML='Could not send. <a href="#" data-off>Message us on WhatsApp</a>.'})})})();</script>
+<script>document.addEventListener("click",function(e){if(e.target.closest("[data-off]"))e.preventDefault()})</script></body></html>

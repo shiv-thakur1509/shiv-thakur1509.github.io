@@ -23,7 +23,7 @@ for p in sorted(ROOT.rglob('*.html')):
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
         "font-src 'self' data: https://fonts.gstatic.com", "img-src 'self' data: blob:",
         "media-src 'self' data: blob:", f"connect-src {connect}",
-        "frame-src https://www.google.com" if 'www.google.com/maps' in s else "frame-src 'none'",
+        "frame-src https://www.google.com" if 'www.google.com/maps' in s else "frame-src 'self'" if 'data-gallery' in s else "frame-src 'none'",
         "object-src 'none'", "base-uri 'none'", "form-action 'self'", "upgrade-insecure-requests"])
     block = ('<!-- security:start -->\n<meta http-equiv="Content-Security-Policy" content="%s">\n'
              '<meta name="referrer" content="strict-origin-when-cross-origin">\n<!-- security:end -->\n') % csp
