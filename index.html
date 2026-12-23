@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- security:start -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-awpSYe+XzXPvP3Ho2IUIrSCC9zakNWfhjfH6EGzEXqU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1UGsy3Dp89Eg/Xp9oRy6br47XAwuNlXZVarKXGzKHOE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- security:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -324,6 +324,7 @@ main{position:relative;z-index:4}
 .ft-info{grid-template-columns:minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,.7fr)!important;gap:30px 48px!important;padding:40px 44px 22px!important;border-color:rgba(206,214,255,.34)!important;background:linear-gradient(120deg,rgba(120,205,238,.2),rgba(90,100,180,.12) 50%,rgba(150,104,226,.24)),rgba(7,14,26,.86)!important}
 .fb{margin:0;font:300 clamp(25px,2.7vw,40px)/1.12 "Open Sans","Segoe UI",system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase}
 body::after{content:"";position:fixed;left:0;right:0;top:0;height:84px;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(3,6,16,.96) 55%,rgba(3,6,16,.6) 78%,transparent)}
+@media(min-width:761px) and (max-width:1180px){.mid{left:auto;right:calc(2.6vw + 62px);transform:none;text-align:right}}
 .fs{margin:16px 0 0;max-width:30ch;color:#c3d0da}
 .fc{display:grid;gap:12px;align-content:start}.fc a{display:block;padding:12px 18px;border-radius:12px;text-decoration:none;border:1px solid rgba(206,214,255,.22);background:rgba(255,255,255,.05);font-size:17px;overflow-wrap:anywhere;transition:background .25s}.fc a:hover{background:rgba(170,180,255,.2)}.fc span{display:block;font-size:13.5px;color:#b4c5cf}
 .fl{display:grid;align-content:start;gap:2px}.fl a{padding:5px 0;text-decoration:none;color:#dbe6ec}.fl a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
@@ -670,7 +671,7 @@ function stateFor(a,t,st){const Vh=st?st.Vh:6.3,Vw=st?st.Vw:11;const o={R:null,E
   const ly=Vh*(1-2*(MOB?122:142)/H),ls=(MOB?37:50)/(H/2/Vh)/2.45;o.R=MOB?{x:lerp(Vw*.06,0,sv),y:lerp(.35,ly,sv)+e*(Vh+9),s:lerp(.43,ls,sv),rz:0,c:1}:{x:lerp(Vw*.27,0,sv),y:lerp(.1,ly,sv)+e*(Vh+10),s:lerp(.98,ls,sv),rz:0,c:1};
   o.R.y-=CY*o.R.s;o.LA={up:sv};o.dk=sv;o.open=.62;o.spin=.1+sv*.25+out;o.stars=clamp((t-.7)/.3);break}
  case 'real':{o.neb=1-clamp(t/.3)*.6;break}
- case 'contact':{const g=$('#ground').getBoundingClientRect();const gy=g.top+g.height*(MOB?0:.16);const gw=(.5-gy/H)*2*Vh;const land=clamp((H-a.el.getBoundingClientRect().top)/(H*.85));o.R={x:0,y:lerp(gw+10,gw+(MOB?1.35:1.05),sm(land)),s:MOB?.2:.3,rz:0};o.flame=land<.97?1-land*.5:0;o.blue=0;o.stars=1;break}
+ case 'contact':{const g=$('#ground').getBoundingClientRect();const gy=MOB?($('.ft-cta').getBoundingClientRect().bottom+$('.ft-info').getBoundingClientRect().top)/2+H*.057:g.top+g.height*.16;const gw=(.5-gy/H)*2*Vh;const land=clamp((H-a.el.getBoundingClientRect().top)/(H*.85));o.R={x:0,y:lerp(gw+10,gw+(MOB?0:1.05),sm(land)),s:MOB?.2:.3,rz:0};o.flame=land<.97?1-land*.5:0;o.blue=0;o.stars=1;break}
  }
  return o}
 // if frames run long, draw the 3D scene at a lower resolution
