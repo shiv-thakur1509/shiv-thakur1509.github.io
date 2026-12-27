@@ -157,8 +157,8 @@ details dl{margin:0 0 18px}details dt:first-child{margin-top:0}
 <aside id="panel" class="glass" aria-label="Study panel"><div id="bar"><button id="back">Back</button><button id="close">Close</button></div><div id="body" tabindex="-1"></div></aside>
 
 <script src="three.min.js"></script>
-<script src="figs.js"></script>
-<script src="scenes.js"></script>
+<script src="figs.js?v=be208e44"></script>
+<script src="scenes.js?v=2c3f20a9"></script>
 <script>
 {
 const $=i=>document.getElementById(i),B=document.body,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -392,7 +392,7 @@ const LB=[['skull',0,'22 bones around the brain','Right parietal'],['trachea-and
 ['cerebellum',1,'Balance, coordination'],['common-carotid-artery',1,'Pulse point of the neck','^Left'],['heart',1,'Pumps about 5 L a minute','Wall'],['stomach',1,'Acid and pepsin'],['kidneys',1,'Filter 180 L a day','^Left'],['median-nerve',1,'Runs in carpal tunnel','^Left'],['femoral-nerve',1,'Extends the knee','^Left'],['patella',1,'Largest sesamoid bone','^Left'],['common-fibular-nerve',1,'Injury: foot drop','^Left']],
 LC=[['dendrites',0,'Receive the signal','Dendrites A'],['cell-body-of-the-neuron',0,'Adds up the inputs','body A'],['axon-hillock',0,'Starts the action potential','hillock A'],['myelin-sheath',0,'Insulates the axon','Myelin A2'],['nucleus-of-the-neuron',1,'Holds the DNA','Nucleus A'],['node-of-ranvier',1,'Signal jumps from here','Node A1'],['axon-terminal-and-synapse',1,'Hands the signal over','Terminals'],['neurotransmitter',1,'Chemical messenger','Trans'],['axon',1,'Carries it onward','^cell:Axon B']];
 let LS=null;
-function labels(){const L=cell?LC:LB;LS=mic?SC[mic].lab.map(([id,sd,t,c])=>({id,sd,t,c:[...c]})):L.filter(l=>W>760||cell||!/trachea|radius|tarsal|cerebell|carotid|patella/.test(l[0])).map(([id,sd,t,re])=>{const ps=[...parts].filter(p=>p.m==id&&(!re||new RegExp(re,'i').test(p.n)));let x=0,y=0,z=0,n=0;const P=me.sex?fem:pos;for(const p of ps)for(let i=p.o;i<p.o+p.k;i+=3){x+=P[3*i];y+=P[3*i+1];z+=P[3*i+2];n++}n=n||1;let c=[x/n,y/n,z/n];if(/^(dendrites)$/.test(id)&&ps[0]){const i=ps[0].o+40;c=[P[3*i],P[3*i+1],P[3*i+2]]}return{id,sd,t,c}});
+function labels(){const L=cell?LC:LB;LS=mic?SC[mic].lab.filter(l=>ent[l[0]]).map(([id,sd,t,c])=>({id,sd,t,c:[...c]})):L.filter(l=>W>760||cell||!/trachea|radius|tarsal|cerebell|carotid|patella/.test(l[0])).map(([id,sd,t,re])=>{const ps=[...parts].filter(p=>p.m==id&&(!re||new RegExp(re,'i').test(p.n)));let x=0,y=0,z=0,n=0;const P=me.sex?fem:pos;for(const p of ps)for(let i=p.o;i<p.o+p.k;i+=3){x+=P[3*i];y+=P[3*i+1];z+=P[3*i+2];n++}n=n||1;let c=[x/n,y/n,z/n];if(/^(dendrites)$/.test(id)&&ps[0]){const i=ps[0].o+40;c=[P[3*i],P[3*i+1],P[3*i+2]]}return{id,sd,t,c}});
  const wide=W>1000,wd=mic&&W>1000?1.12:1,lw=W>760?Math.min(168,W*.15):88,cx=W/2,off=mic&&W>1120?Math.min(W*.33,Hh*.62):W>1120?Math.min(W*.34,Hh*.4+30,W/2-Math.max(W*.02,16)-Math.max(170,Math.min(230,W*.15))-lw-22):W>760?Math.min(W*.34,Hh*.4+30,W/2-lw-20):W/2-24;document.documentElement.style.setProperty('--lw',lw+'px');
  $('labs').innerHTML=LS.map(l=>`<button class="${l.sd?'r':'l'}" data-h="e-${l.id}"><b>${esc(ent[l.id].n.replace(' of the neuron','').replace(' and synapse',''))}</b><span>${esc(l.t)}</span></button>`).join('');$('lines').innerHTML=LS.map(()=>'<path fill="none" stroke="rgba(140,225,240,.62)"/><circle r="3.4" fill="#ff5fb8"/>').join('');
  const v=view(),f=v.f/(cell?G.d:homeD());[0,1].forEach(sd=>{const S=LS.filter(l=>l.sd==sd),g=W>1120?47:W>760?Math.min(62,(Hh-256)/8):34;S.forEach(l=>l.y=Hh/2-gy-(l.c[1]-(cell?CC.y:0))*f);S.sort((a,b)=>a.y-b.y);const top=W>760?(sd||cell||W<=1120?96:30):cell?84:100,bot=Hh-(cell&&W<=760?270:cell&&!sd?W>1180?275:340:W>1120?110:160);let p=top-g;S.forEach(l=>{l.y=Math.max(l.y-12,p+g);p=l.y});let q=bot+g;[...S].reverse().forEach(l=>{l.y=Math.min(l.y,q-g);q=l.y});S.forEach(l=>{const i=LS.indexOf(l),b=$('labs').children[i];l.x=sd?cx+off-(W>760?0:74):cx-off+(W>760?0:74);b.style.left=(sd?l.x+8:cell?l.x-8-b.offsetWidth+18:l.x-lw-8)+'px';b.style.top=l.y+'px'})})}
@@ -438,7 +438,7 @@ const views={
  t(id){const e=ent['t-'+id];if(!e)return mbbs();if(ready){const o=ent[HL[id]],set=o&&partsOf(o);if(set&&set.size){const g=light(set);fly(g,yawFor(g.c));G.d*=1.5}else if(HL[id]){const h=light(partsOf(ent.heart));fly(h,0);G.d*=1.5}else{light(null);home()}}
   const i=DEEP.indexOf(id),head=`<span class="kind">${esc(e.sub)}, ${esc(e.sec)}</span><h2>${esc(e.n)}</h2>`;if(i<0)return show(head+(TZ[e.id]?zl(...TZ[e.id]):'')+fields(e),1);
   const put=()=>{if(cur!='#t-'+id)return;const x=deepD.find(d=>d.id==id),lk=(k,t)=>k?`<a href="#t-${k}">${t}${esc(ent['t-'+k].n)}</a>`:'<span></span>';show(`<div class="dp">${head}${x.html}<div class="nx">${lk(DEEP[i-1],'Previous: ')}${lk(DEEP[i+1],'Next: ')}</div><p class="note">For study only. Not yet reviewed by a teacher. Compare with your textbook.</p></div>`,1);figs.mount($('body'));if(HL[id])shift()};
-  if(deepD)put();else{show(head+'<p class="sub">Opening the chapter</p>',1);get('deep.json',()=>{}).then(j=>{deepD=j;put()}).catch(()=>{if(cur=='#t-'+id)$('body').insertAdjacentHTML('beforeend','<p>The chapter could not load. Check your connection and open it again.</p>')})}},
+  if(deepD)put();else{show(head+'<p class="sub">Opening the chapter</p>',1);get('deep.json?v=3203d0f1',()=>{}).then(j=>{deepD=j;put()}).catch(()=>{if(cur=='#t-'+id)$('body').insertAdjacentHTML('beforeend','<p>The chapter could not load. Check your connection and open it again.</p>')})}},
  s(id){const all=E.filter(e=>e.sub&&sid(e.sub)==id);if(!all.length)return mbbs();if(ready){light(null);home()}const y=YEARS.find(y=>(y.s||[]).includes(all[0].sub)),secs=[...new Set(all.map(e=>e.sec))];
   const body=id=='anatomy'?`<h4 class="sec">In the 3D body</h4>`+PLURAL.map(([t,l])=>{const x=E.filter(e=>e.t==t);return`<details><summary>${l} (${x.length})</summary><div style="padding-bottom:16px">${chips(x)}</div></details>`}).join(''):'';
   show(`<span class="kind">MBBS ${y?y.n:''}</span><h2>${esc(all[0].sub)}</h2><p class="sub">${all.length} topics in ${secs.length} sections. Tap a topic to open it.</p>${secs.map(s=>`<h4 class="sec">${esc(s)}</h4>`+all.filter(e=>e.sec==s).map(topic).join('')).join('')}${body}<p class="note">For study only. Check against your textbook, current guidelines and Indian law.</p>`,1)},
@@ -526,7 +526,7 @@ function setBody(j,mj){
  if(R)for(const k in geo.attributes)geo.attributes[k].needsUpdate=true;hv++;ready=true}
 size();shift();ox=gx;oy=gy;requestAnimationFrame(frame);
 addEventListener('resize',()=>{size();shift();B.classList.remove('tags');if(ready&&W>1120&&!$('frames').children.length)frames()});
-Promise.all([get('content.json',n=>{got.a=n;prog()}),get('body.json',n=>{got.b=n;prog()}),get('mesh.json',n=>{got.c=n;prog()})]).then(([c,b,m])=>{
+Promise.all([get('content.json?v=31407df3',n=>{got.a=n;prog()}),get('body.json?v=df52e5fa',n=>{got.b=n;prog()}),get('mesh.json?v=f3ca0383',n=>{got.c=n;prog()})]).then(([c,b,m])=>{
  for(const r of c)if(r.k=='entry'){E.push(r);ent[r.id]=r}else if(r.k=='dept'){D.push(r);dep[r.id]=r}else reg[r.id]=r;
  const skip=/^(skin|colon|pons|axis|atlas|lens|ribs?|teeth|pelvis|spinalis|brachium|insula|penis|vagina|white matter|eye|ear)$/i;
  for(const e of E)for(const n of[e.n,...e.al])if(n.length>4&&!skip.test(n)||/^(heart|lung|lungs|liver|femur|tibia|ulna)$/i.test(n))names[n.toLowerCase()]??=e.id;
