@@ -26,7 +26,7 @@ a{color:inherit}h1,h2,h3,h4{margin:0;font-weight:200;letter-spacing:-.01em;line-
 :focus-visible{outline:2px solid #ff8a80;outline-offset:3px}
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column}
-.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 50%}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(7,1,2,.7),rgba(7,1,2,.25) 45%,transparent 60%);pointer-events:none}
 .top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:30px 5vw}
 .mk{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
@@ -109,8 +109,8 @@ a{color:inherit}h1,h2,h3,h4{margin:0;font-weight:200;letter-spacing:-.01em;line-
 .end h2{font-size:clamp(30px,3.8vw,54px);margin-bottom:26px}.end .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .more{padding:70px 0 0}.more h2{font-size:18px;font-weight:600;letter-spacing:.06em;margin-bottom:14px}.more div{display:flex;flex-wrap:wrap;gap:10px}.more .btn{min-height:40px;padding:0 18px;font-size:14px}
 footer{padding:50px 0 34px;text-align:center;color:#8e7676;font-size:13.5px}
-@media(max-width:900px){.hero::after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(transparent,rgba(7,1,2,.9) 50%);z-index:1}.sg{grid-template-columns:1fr}.sl{position:static}.big{font-size:90px}.top nav{gap:16px;font-size:14px}.pp{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.hero{min-height:0}.top{position:absolute;left:0;right:0;top:0}.hero::before{display:none}.hero picture{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:4/5;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}.hero picture img{position:absolute;inset:0}.hero::after{display:none}.hx{margin-top:-70px;padding-bottom:56px}.top{padding:22px}.top nav a:not(:last-child){display:none}
+@media(max-width:900px){.hero{min-height:0}.top{position:absolute;left:0;right:0;top:0}.hero::before{display:none}.hero picture{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:4/5;max-height:84svh;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}.hero picture img{position:absolute;inset:0;object-position:50% 45%}.hero::after{display:none}.hx{margin-top:-70px;padding-bottom:56px}.sg{grid-template-columns:1fr}.sl{position:static}.big{font-size:90px}.top nav{gap:16px;font-size:14px}.pp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.top{padding:22px}.top nav a:not(:last-child){display:none}
 .clips{grid-template-columns:repeat(3,minmax(0,1fr))}.wk{grid-template-columns:repeat(4,minmax(0,1fr))}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.bars div{grid-template-columns:110px 1fr}.layers div{grid-template-columns:96px 1fr}
 .wa thead{display:none}.wa tr{display:grid;grid-template-columns:1fr;padding:10px 0;border-top:1px solid var(--ln)}.wa td{border:0;padding:2px 4px}.brief dl div{grid-template-columns:1fr;gap:2px}.fn div{grid-template-columns:1fr;gap:2px}.fn div:nth-child(n){margin:0}.st{padding-top:90px}.ring{width:82vw}.ring a{font-size:12.5px;padding:7px 10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.clips span{opacity:1;transform:none}.layers i{width:var(--w)}}
@@ -118,7 +118,7 @@ footer{padding:50px 0 34px;text-align:center;color:#8e7676;font-size:13.5px}
 </head>
 <body>
 <header class="hero" id="top">
-<picture><source media="(max-width:640px)" srcset="art/mk-hero-m.webp"><img src="art/mk-hero.webp" alt="A glowing red film strip of ads, reels and charts spirals up out of a person’s head" width="2400" height="1350" fetchpriority="high"></picture>
+<picture><source media="(max-width:900px)" srcset="art/mk-hero-m.webp"><img src="art/mk-hero.webp" alt="A glowing red film strip of ads, reels and charts spirals up out of a person’s head" width="2400" height="1350" fetchpriority="high"></picture>
 <div class="top"><a class="mk" href="../index.html" aria-label="The Transcendence, home"><svg width="34" height="34" viewBox="150 50 758 778" aria-hidden="true"><g stroke="#ffe6c4" stroke-width="16" stroke-linejoin="round"><path d="M353,143L543,195L566,428L397,590L210,530L190,306z" fill="#4a1a52"/><path d="M543,195L685,123L850,266L877,487L737,568L566,428z" fill="#7a4484"/><path d="M500,70L685,123L543,195L353,143z" fill="#c9a6d0"/><path d="M210,530L397,590L568,730L548,807L365,745L200,608z" fill="#35102f"/><path d="M568,730L737,568L877,487L850,568L687,725L548,807z" fill="#3a1242"/><path d="M190,306L210,530L200,608L180,390z" fill="#220820"/><path d="M566,428L737,568L568,730L397,590z" fill="#9a62a6"/></g></svg><span>The Transcendence</span></a><nav aria-label="Main"><a href="../index.html">Home</a><a href="../index.html#services">Services</a><a href="../index.html#start-performance-ads">Contact</a></nav></div>
 <div class="hx"><span class="k">Marketing</span><h1><span>Don’t just boost.</span><span>Build the <b>flow.</b></span></h1><p>From the first research call to the monthly report: how we plan, create, post, advertise, follow up and measure, and why every step matters.</p><a class="btn" href="#flow">See the flow <span aria-hidden="true">→</span></a></div>
 </header>
