@@ -1,0 +1,10 @@
+Speech tools used by the video editor. All files run on the visitor's device.
+
+whisper-base/      Whisper base by OpenAI, ONNX files from onnx-community/whisper-base. Apache License 2.0.
+whisper-hinglish/  Whisper-Hindi2Hinglish-Swift by Oriserve, ONNX files from ishaan-g/whisper-hinglish-swift_timestamped. Apache License 2.0.
+kokoro/            Kokoro-82M v1.0 by hexgrad, ONNX files from onnx-community/Kokoro-82M-v1.0-ONNX. Apache License 2.0.
+lib/transformers.web.min.js   transformers.js 4.3.2 by Hugging Face. Apache License 2.0. Changed: its two onnxruntime imports point to the file next to it.
+lib/ort*           ONNX Runtime Web 1.31.0-dev by Microsoft. MIT License.
+lib/phonemizer.js  phonemizer 1.2.1 by Xenova. Apache License 2.0. It includes eSpeak NG, which is under the GNU GPL v3: https://github.com/espeak-ng/espeak-ng
+
+The Apache License 2.0 text is in ../mediapipe/LICENSE.txt

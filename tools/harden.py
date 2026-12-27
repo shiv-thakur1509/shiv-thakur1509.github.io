@@ -19,6 +19,7 @@ for p in sorted(ROOT.rglob('*.html')):
         connect = "'self' https://script.google.com https://script.googleusercontent.com"
     else:
         js, connect = "'unsafe-inline'", "'self'"
+        if '<!-- video-tool' in s: js, connect = js + " 'wasm-unsafe-eval'", connect + ' blob:'  # video editor: reads imported files, runs the AI tools
     csp = '; '.join(["default-src 'self'", f"script-src 'self' {js}",
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
         "font-src 'self' data: https://fonts.gstatic.com", "img-src 'self' data: blob:",

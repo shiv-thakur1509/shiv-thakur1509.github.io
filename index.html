@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- security:start -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KwXlrvj22wbJY7ouvYvlGZPivwfLiyhSXqZuNMdncyw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5c3+yTjt6cE0Tr+obr4gTNN6srY5rjcCrpgeKKlbIrM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- security:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -346,7 +346,7 @@ body::after{content:"";position:fixed;left:0;right:0;top:0;height:84px;z-index:4
 <div class="ft-info">
 <div class="fa"><p class="fb">The <br>Transcendence</p><p class="fs">Websites, 3D and marketing for businesses anywhere, from India.</p></div>
 <div class="fc" id="ftC"></div>
-<nav class="fl" aria-label="Footer"><a href="#services" data-go="services">Services</a><a href="services/websites.html#work">Our work</a><a href="crm/">CRM demo</a><a href="bookings/">Booking demo</a><a href="#contact" data-open-contact>Contact</a></nav>
+<nav class="fl" aria-label="Footer"><a href="#services" data-go="services">Services</a><a href="services/websites.html#work">Our work</a><a href="crm/">CRM demo</a><a href="bookings/">Booking demo</a><a href="editor/">Video editor</a><a href="#contact" data-open-contact>Contact</a></nav>
 <div class="copy"><span>© 2026 The Transcendence. All rights reserved.</span><span>Space photo: <a href="https://www.vecteezy.com/free-photos" rel="noopener" target="_blank">Vecteezy</a></span></div>
 </div>
 </footer>
@@ -520,7 +520,7 @@ function workVis(w,i){if(w.img)return `<div class="wk"><img src="${esc(w.img)}" 
 
 if(!RM&&matchMedia('(pointer:fine)').matches)document.querySelectorAll('.wc-i').forEach(e=>{e.addEventListener('pointermove',v=>{const r=e.getBoundingClientRect(),x=(v.clientX-r.left)/r.width,y=(v.clientY-r.top)/r.height;e.style.cssText=`--ry:${((x-.5)*9).toFixed(1)}deg;--rx:${((.5-y)*8).toFixed(1)}deg;--mx:${(x*100).toFixed(0)}%;--my:${(y*100).toFixed(0)}%`});e.addEventListener('pointerleave',()=>e.style.cssText='')});
 $('#ctChips').innerHTML=SERVICES.map((s,i)=>`<label><input type="checkbox" name="services" value="${esc(s.k)}"><span>${esc(s.k)}</span></label>`).join('');
-const MENU=[['services/websites.html','Websites'],['services/pulse-profile.html','Pulse Profile'],['services/marketing.html','Marketing'],['services/crm.html','CRM & Booking'],['services/invoice-generator.html','Invoice Generator']];
+const MENU=[['services/websites.html','Websites'],['services/pulse-profile.html','Pulse Profile'],['services/marketing.html','Marketing'],['services/crm.html','CRM & Booking'],['services/invoice-generator.html','Invoice Generator'],['editor/','Free video editor']];
 $('#mlinks').innerHTML=`<li><a href="#launch" data-go="launch">Home</a></li><li><a href="services/websites.html#work">Our work</a></li>`+MENU.map(([h,t])=>`<li><a href="${h}">${esc(t)}</a></li>`).join('')
 $('#ftC').innerHTML=`<a href="https://wa.me/${esc(CONFIG.whatsapp)}" target="_blank" rel="noopener"><span>WhatsApp or call</span>${esc(CONFIG.phone)}</a><a href="mailto:${esc(CONFIG.email)}"><span>Email</span>${esc(CONFIG.email)}</a>`;
 
