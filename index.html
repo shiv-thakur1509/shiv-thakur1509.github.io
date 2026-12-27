@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- security:start -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-adyDPMnGedlyEkrYx8Ox9M8jx57WGgeVrdJLs7yGMpo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mXQqzV52IUsbagbTUZKMiqKgopcAh/MHyu/kn4fms6w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- security:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -462,9 +462,9 @@ const SERVICES=[
  {k:'Social & Content',t:'Reels, shoots and a calendar that never stops.',d:'Content calendars, Reels, photoshoots, video and design for Instagram and Facebook, approved by you before anything goes live.',tags:['Reels','Photoshoots','Design','Calendar'],get:['Monthly content calendar','Reels scripting, shooting and editing','Product and brand photoshoots','Captions, design and scheduling']},
  {k:'WhatsApp & Email',t:'Follow up before the lead goes cold.',d:'WhatsApp Business and email campaigns, instant lead alerts and follow-up flows that bring customers back for repeat purchases.',tags:['WhatsApp','Email','Automation','Loyalty'],get:['Instant lead alerts to your phone','Approved WhatsApp templates and broadcasts','Email newsletters and offers','Repeat-purchase and win-back flows']},
  {k:'Analytics & Reports',t:'Every dollar, accounted for.',d:'A live dashboard for every client and a clear monthly report: where the ad money went, what it brought back and what happens next.',tags:['GA4','Dashboards','Monthly reports','JARVIS'],get:['Live leads and campaign dashboard','Source tracking from ad to customer','Monthly report in plain language','AI recommendations, approved by you']},
- {k:'QR Business',t:'One scan from paper to customer.',d:'Personalised QR codes in your brand colours for menus, Google reviews, WhatsApp, payments and digital business cards, with a count of every scan.',tags:['Menus','Reviews','Payments','Business cards'],get:['QR codes in your logo and brand colours','Menu, Google review, WhatsApp and payment QRs','A digital business card page behind every code','Scan counts by day, place and code']}
+ {k:'Pulse Profile',t:'A business card that stays alive.',d:'Custom business cards with your logo, linked to a QR code. One scan opens your live profile: call, WhatsApp, save your number, find you and leave a review.',tags:['Business cards','QR code','Live profile','Scan counts'],get:['Custom card design with your logo','Your live profile page behind the QR','Update details without reprinting','Scan counts by day and place']}
 ];
-const SLUG=['websites', 'crm', 'booking-page', '3d-experiences', 'performance-ads', 'seo-local', 'social-content', 'whatsapp-email', 'analytics-reports', 'qr-business'];
+const SLUG=['websites', 'crm', 'booking-page', '3d-experiences', 'performance-ads', 'seo-local', 'social-content', 'whatsapp-email', 'analytics-reports', 'pulse-profile'];
 const STATS=[['3','Service areas','Digital presence, marketing and CRM, one team'],['1','Dashboard','Every lead and dollar, live for each client'],['2','Ad platforms','Google and Meta, tracked to the lead'],['4','Steps','From the first call to the first customer']];
 const STEPS=[['Free strategy call','Tell us about your business, customers and goals. We look at your current website and ads before we meet.'],['Plan and proposal','A clear scope, timeline and price, with only the services you actually need.'],['Build and launch','We design, build and set up tracking, ads and content, and show you everything before it goes live.'],['Grow and report','Weekly tuning, a live dashboard and a monthly report you can read in five minutes.']];
 const FEATS=[
@@ -726,7 +726,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
  const sv=e.target.closest('[data-svc]');if(sv&&!e.target.closest('a[href]'))openSvc(+sv.dataset.svc);
  if(e.target.closest('[data-close]'))closeAll();
  if(e.target.classList&&e.target.classList.contains('ovl'))closeAll()});
-const startI=location.hash==='#start-bookings'?2:SLUG.indexOf(location.hash.replace('#start-',''));
+const startI=location.hash==='#start-bookings'?2:location.hash==='#start-qr-business'?9:SLUG.indexOf(location.hash.replace('#start-',''));
 if(location.hash.startsWith('#start-')&&startI>=0){const want=SERVICES[startI].k;history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{openContact(want);try{const x=JSON.parse(sessionStorage.getItem('tt_crm')||'null');const tp=sessionStorage.getItem('tt_tpl');if(tp&&(startI===0||startI===3)){const m=document.querySelector('#ctForm [name=message]');if(m&&!m.value)m.value=`I like the ${tp.slice(0,60)} template for my business.`;sessionStorage.removeItem('tt_tpl')}if(x&&(startI===1||startI===2)){const m=document.querySelector('#ctForm [name=message]');if(m&&!m.value)m.value=String(x.msg||'').slice(0,400);if(x.country&&!$('#ctTel').value)ccSet(x.country)}}catch(e){}},0)}
 $('#startBtn').addEventListener('click',()=>go('launch',DA+(DB-DA)*.09));
 $('#menuBtn').addEventListener('click',()=>{const m=$('#menu');if(m.classList.contains('open'))closeAll();else openOvl(m)});

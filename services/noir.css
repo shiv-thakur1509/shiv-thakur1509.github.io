@@ -1,0 +1,31 @@
+/* Black background with blue glass. Loaded after liquid.css on the Websites, Designs and Pulse Profile pages. */
+:root{--bg:#000;--ac:#6fb2ff;--red:#6fb2ff;--pink:#6fb2ff;--mut:#a9b6c8;
+ --bl-btn:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.04) 48%,rgba(255,255,255,0) 52%),linear-gradient(135deg,rgba(64,140,255,.78),rgba(22,78,214,.62) 60%,rgba(38,110,255,.72));
+ --bl-soft:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 50%),rgba(40,110,255,.16);
+ --bl-rim:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -6px 14px rgba(0,20,80,.35),inset 0 0 0 1px rgba(150,195,255,.25)}
+html,body{background:#000!important}
+body::before{background:radial-gradient(ellipse 70% 50% at 15% -5%,rgba(30,90,230,.2),transparent 70%),radial-gradient(ellipse 50% 40% at 95% 55%,rgba(20,70,210,.13),transparent 70%),#000!important}
+.g,.rl button,.seg{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(110,170,255,.14),transparent 62%),linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 45%,rgba(60,130,255,.07)),rgba(6,10,20,.66)!important;border-color:rgba(120,170,255,.24)!important;box-shadow:inset 1px 1px 0 rgba(255,255,255,.22),inset 0 0 18px rgba(60,130,255,.08),0 18px 50px rgba(0,0,0,.6)!important}
+.g::after{background:linear-gradient(118deg,rgba(255,255,255,.07),transparent 18%)}
+/* every button is blue glass */
+.pill,.ob,.tn a.on,.tags li,.g-f button,.g-b button,.g-b a,.menu .x{background:var(--bl-soft)!important;border:1px solid rgba(120,175,255,.45)!important;color:#eef5ff!important;box-shadow:var(--bl-rim),0 8px 24px rgba(0,30,110,.35)!important;-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}
+.pill.p,.pill.w,.mb,.seg button[aria-pressed=true],.rl button[aria-selected=true],.g-f [aria-pressed=true],.g-b [aria-pressed=true],.bb{background:var(--bl-btn)!important;color:#fff!important;font-weight:600;border:1px solid rgba(170,210,255,.8)!important;box-shadow:var(--bl-rim),0 0 30px rgba(40,120,255,.5)!important;text-shadow:0 1px 2px rgba(0,20,70,.4)}
+@media(hover:hover){.pill:hover,.ob:hover,.mb:hover,.g-f button:hover{filter:brightness(1.18);box-shadow:var(--bl-rim),0 0 40px rgba(60,140,255,.6)!important}}
+.seg{padding:5px}.seg button{color:#dbe7ff}
+.rl button{color:#e6eeff}
+/* websites hero frame and accents */
+.hw{background:#000!important}.hf{box-shadow:0 0 0 1px rgba(110,165,255,.22),0 30px 80px rgba(0,30,120,.35)!important}
+.nv nav a:hover,.nv nav a.on{border-color:#5aa2ff!important}
+.glow{background:radial-gradient(closest-side,rgba(60,140,255,.32),transparent)!important}
+.hb small{background:rgba(8,14,30,.62)!important;color:#dfe9ff!important;border:1px solid rgba(120,170,255,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.mb{box-shadow:var(--bl-rim),0 0 40px rgba(40,120,255,.7)!important}
+.rp .ex{border-left-color:#5aa2ff!important;background:rgba(60,130,255,.1)!important}
+.chk input{accent-color:#3d8bff}.meter i{background:linear-gradient(90deg,#1d5fe0,#8ec2ff)!important}
+.sim input,.sim select{background:#05080f!important;border-color:rgba(120,170,255,.3)!important}
+.res.me{border-color:#2f7bff!important;box-shadow:0 8px 24px rgba(47,123,255,.22)!important}
+.site .cv{background:linear-gradient(135deg,#071633,#1c5ed8)!important}.site .bt i{background:#e6efff!important;color:#123f9c!important}
+.menu{background:rgba(0,0,0,.78)!important}.menu li a:hover,.menu [aria-current]{color:#7fb8ff!important}
+.g-v{background:#05080f!important;border-color:rgba(120,170,255,.28)!important}.g-d:hover .g-v{border-color:#7fb4ff!important;box-shadow:0 0 44px rgba(50,130,255,.4)!important}
+.g-s{background:#000!important}
+footer{color:#8a96a8}
+:focus-visible{outline-color:#6fb2ff}
