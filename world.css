@@ -13,7 +13,7 @@
 .orbs i:nth-child(4){width:30px;height:30px;left:7vw;bottom:7vh;animation-delay:-10s}
 @keyframes drift{to{transform:translate(9vw,7vh) scale(1.15)}}
 @keyframes float{to{transform:translate(14px,-34px)}}
-.tn a{display:flex;align-items:center;min-height:36px;padding:0 12px;color:#d6e2e8;font:400 16px "Open Sans",system-ui,sans-serif;letter-spacing:.05em;text-decoration:none}
+.tn a{display:flex;align-items:center;min-height:36px;padding:0 12px;color:#d6e2e8;font:400 16px -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.05em;text-decoration:none}
 a.hm-c{display:inline-flex;align-items:center;text-decoration:none}
 /* words sit on clear glass */
 .hm-t,.hm-b,.real-s{border-radius:34px;border:1px solid rgba(255,255,255,.22);background:var(--lq-fill),rgba(10,22,40,.26);-webkit-backdrop-filter:var(--lq-blur);backdrop-filter:var(--lq-blur);box-shadow:var(--lq-rim),0 24px 60px rgba(0,4,14,.4)}
