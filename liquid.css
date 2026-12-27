@@ -1,0 +1,29 @@
+/* Liquid glass: one look for the home page and every service page. Loaded last. */
+:root{
+ --lq-blur:blur(18px) saturate(190%) brightness(1.08);
+ --lq-fill:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.04) 42%,rgba(150,220,245,.07) 70%,rgba(200,185,255,.13));
+ --lq-rim:inset 1.5px 1.5px 0 -.5px rgba(255,255,255,.65),inset -1.5px -1.5px 0 -.5px rgba(255,255,255,.35),inset 0 0 14px 1px rgba(210,240,255,.14);
+}
+/* panels */
+.g,.ovl .panel,.menu .g,.dc,.rl button,.seg,.g-s .g-b{-webkit-backdrop-filter:var(--lq-blur)!important;backdrop-filter:var(--lq-blur)!important}
+.g,.rl button,.seg{background:var(--lq-fill),rgba(9,24,33,.42)!important;border-color:rgba(255,255,255,.22)!important;box-shadow:var(--lq-rim),0 18px 48px rgba(0,6,12,.38)!important}
+.g{border-radius:30px}
+.rl button{border-radius:999px}.rl button[aria-selected=true]{background:var(--lq-fill),rgba(70,215,180,.3)!important;border-color:rgba(160,255,225,.7)!important}
+.ovl .panel{background:var(--lq-fill),rgba(8,20,28,.66)!important;box-shadow:var(--lq-rim),0 40px 100px rgba(0,0,0,.5)!important;border-radius:30px!important}
+/* home service cards */
+.dc{border-radius:32px;background:var(--lq-fill),rgba(9,22,32,.74);border-color:rgba(255,255,255,.26);box-shadow:var(--lq-rim),0 18px 44px rgba(0,4,8,.5)}
+.dc.on{background:var(--lq-fill),linear-gradient(150deg,rgba(150,222,248,.14),rgba(150,110,220,.2)),rgba(9,18,30,.76);box-shadow:var(--lq-rim),0 26px 90px rgba(104,84,200,.42)}
+.dc-l a{border-radius:999px;background:var(--lq-fill),rgba(120,200,232,.08);border-color:rgba(255,255,255,.24);box-shadow:var(--lq-rim)}
+/* buttons, chips, navigation */
+.pill,.hm-c,.ob,.lgn,.dc-x,.mb,.tn a.on,.tn button.on,.tags li,.tag{border-radius:999px!important;-webkit-backdrop-filter:var(--lq-blur);backdrop-filter:var(--lq-blur)}
+.pill,.hm-c.alt,.ob,.lgn,.tn a.on,.tn button.on,.tags li{background:var(--lq-fill),rgba(140,200,225,.08)!important;border:1px solid rgba(255,255,255,.26)!important;box-shadow:var(--lq-rim),0 8px 22px rgba(0,6,12,.28)}
+.pill.p,.pill.w,.hm-c:not(.alt),button.dc-x,.dc-x,.mb{background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0) 48%),linear-gradient(100deg,rgba(130,215,245,.88),rgba(205,250,238,.92) 55%,rgba(214,202,255,.9))!important;color:#06222c!important;border:1px solid rgba(255,255,255,.75)!important;box-shadow:inset 0 1px 1px #fff,inset 0 -5px 12px rgba(40,120,160,.22),0 0 34px rgba(140,230,230,.4)}
+.pill,.hm-c,.ob,.dc-x,.mb,.dc-l a,.rl button{transition:transform .25s,box-shadow .25s,filter .25s,background .25s}
+@media(hover:hover){.pill:hover,.hm-c:hover,.ob:hover,.mb:hover,.dc-l a:hover,.rl button:hover{transform:translateY(-2px);filter:brightness(1.12)}}
+/* form fields */
+.sim input,.sim select,.ovl input:not([type=checkbox]),.ovl select,.ovl textarea{border-radius:16px!important;box-shadow:inset 0 2px 8px rgba(0,0,0,.3),inset 0 -1px 0 rgba(255,255,255,.22)}
+/* light that follows the pointer */
+.g{--mx:20%;--my:-30%}
+.g{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(215,245,255,.17),transparent 62%),var(--lq-fill),rgba(9,24,33,.42)!important}
+@media(max-width:760px){:root{--lq-blur:blur(10px) saturate(170%)}.g{border-radius:24px}}
+@media(prefers-reduced-transparency:reduce){.g,.ovl .panel,.dc,.pill,.ob{background-color:#0d202b!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}

@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="service.css">
+<link rel="stylesheet" href="../liquid.css">
 </head>
 <body>
 <header class="top"><a class="mk1" href="../index.html" aria-label="The Transcendence, home"><svg width="38" height="38" viewBox="150 50 758 778" aria-hidden="true"><g stroke="#ffe6c4" stroke-width="16" stroke-linejoin="round"><path d="M353,143L543,195L566,428L397,590L210,530L190,306z" fill="#4a1a52"/><path d="M543,195L685,123L850,266L877,487L737,568L566,428z" fill="#7a4484"/><path d="M500,70L685,123L543,195L353,143z" fill="#c9a6d0"/><path d="M210,530L397,590L568,730L548,807L365,745L200,608z" fill="#35102f"/><path d="M568,730L737,568L877,487L850,568L687,725L548,807z" fill="#3a1242"/><path d="M190,306L210,530L200,608L180,390z" fill="#220820"/><path d="M566,428L737,568L568,730L397,590z" fill="#9a62a6"/></g></svg></a><nav class="tn" aria-label="Main"><a href="../index.html">Home</a><a class="on" href="../index.html#services">Services</a><a href="../index.html#start-booking-page">Contact</a></nav><a class="mid" href="../index.html" tabindex="-1"><span>The</span>Transcendence</a><button class="brg" id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button></header>
@@ -33,5 +34,6 @@
 <script>{const m=document.getElementById('menu'),b=document.getElementById('mb'),x=m.querySelector('.x'),t=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o);document.body.classList.toggle('lock',o);(o?x:b).focus()};b.onclick=()=>t(true);x.onclick=()=>t(false);m.onclick=e=>{if(e.target===m)t(false)};addEventListener('keydown',e=>{if(m.hidden)return;if(e.key==='Escape')t(false);if(e.key==='Tab'){const f=[...m.querySelectorAll('a,button')],l=f[f.length-1];if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f[0].focus()}}});window.SEED=484}</script>
 <script src="../vendor/three-0.128.0.min.js"></script>
 <script src="scene.js"></script>
+<script src="../liquid.js"></script>
 </body>
 </html>
