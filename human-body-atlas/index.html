@@ -9,7 +9,7 @@
 <meta name="claude:search" content="A 3D medical study site. A transparent glass human body with glowing airways, vessels and nerves on black: tap any part to zoom in and read about its nerves, bones, muscles, vessels and organs. Covers the MBBS course year by year, plus 25 clinical departments with dentistry, with conditions, tests and drugs. Has 3D close-ups of a blood vessel, a synapse, a nerve cell and a nerve-muscle junction. Opens with a spinning DNA helix that asks your name and department, then turns into the body. Interactive anatomy atlas, medical student notes.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2304030a%27/%3E%3Cpath d=%27M10 4c0 12 12 12 12 24M22 4c0 12-12 12-12 24%27 stroke=%27%236fe6f2%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Sora:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Sora:wght@300;400;600&family=Chakra+Petch:wght@500;600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#04030a;--ink:#e9fbfd;--mut:#93b9c1;--cy:#6fe6f2;--line:rgba(111,230,242,.2);--glass:rgba(3,16,20,.82);--deep:#04161b;
 --nerve:#7fd4ff;--artery:#ff6fae;--vein:#ae93ff;--bone:#e6f0ff;--cell:#8fb2ff;--muscle:#ff7d92;--organ:#ffa878;--joint:#cfe3e6;--condition:#6fe6f2}
@@ -28,7 +28,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
 #gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
 #gl.drag{cursor:grabbing}#gl.hit{cursor:pointer}
 #tip{position:fixed;z-index:3;pointer-events:none;padding:5px 11px;border-radius:99px;font-size:14px;transform:translate(-50%,-150%);white-space:nowrap}
-#bl{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.62;filter:blur(9px) saturate(1.35)}
+#bl{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.36;filter:blur(8px) saturate(1.4)}
 </style>
 <canvas id="gl" aria-label="3D human body. Tap any part to study it. The Departments button lists everything as text."></canvas>
 <canvas id="bl" aria-hidden="true"></canvas>
@@ -100,6 +100,16 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
 .cell:not(.open) #cap{opacity:1;visibility:visible}#cap h2{font-size:clamp(23px,2.2vw,30px)}#cap p{margin:6px 0 12px;color:#cfe3e8}#cap div{display:flex;gap:8px;flex-wrap:wrap}#labs button{text-shadow:0 0 8px #000,0 0 3px #000}.cell #labs button{background:rgba(4,3,12,.6);border-radius:9px;padding:4px 9px;margin:0 -9px;width:auto;max-width:calc(var(--lw) + 18px)}.cell #labs span{color:#c4dbe3}.cell #layers{display:none}#cap button{min-height:44px;padding:0 18px;border-radius:14px;text-shadow:none}#cap button:hover{background:#0b3a46}#cap .p{background:var(--cy);color:#00161a;font-weight:600}#cap .p:hover{background:#a5f3fa}
 .zi{display:grid;gap:12px;margin-top:18px}.zi a{position:relative;display:block;height:190px;border-radius:18px;overflow:hidden;color:#fff;text-decoration:none;background:#070b1a center/cover}.zi a::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(2,3,10,.88))}.zi b{position:absolute;z-index:1;left:18px;right:18px;bottom:36px;font:400 20px/1.2 Sora,sans-serif}.zi span{position:absolute;z-index:1;left:18px;right:18px;bottom:13px;font-size:14px;color:#cfe0ea}.zi a:hover{outline:2px solid var(--cy)}
 @media(min-width:1400px){.zi{grid-template-columns:1fr 1fr}}@media(max-width:1180px){#cap{bottom:98px}}@media(min-width:761px) and (max-width:1120px){#layers{top:auto;bottom:92px;left:50%;transform:translateX(-50%);display:flex;padding:4px;border-radius:16px;max-width:calc(100vw - 24px)}#layers button{padding:0 12px 0 10px;gap:8px;font-size:14px;white-space:nowrap}.open #layers{display:none}}@media(max-width:760px){#cap{bottom:84px}#cap p{font-size:14px;margin:4px 0 10px}}
+
+#labs button,.cell #labs button{--c:var(--cy);width:max-content;max-width:calc(var(--lw) + 22px);margin:0;padding:4px 11px 5px;border-radius:0;text-shadow:0 0 6px #000;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 20%,rgba(3,9,18,.74)),rgba(3,9,18,.5));clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%);box-shadow:inset 2px 0 var(--c),inset 0 1px color-mix(in srgb,var(--c) 34%,transparent)}
+#labs .l,.cell #labs .l{background:linear-gradient(270deg,color-mix(in srgb,var(--c) 20%,rgba(3,9,18,.74)),rgba(3,9,18,.5));clip-path:polygon(9px 0,100% 0,100% 100%,0 100%,0 9px);box-shadow:inset -2px 0 var(--c),inset 0 1px color-mix(in srgb,var(--c) 34%,transparent)}
+#labs b{font:600 15px/1.2 'Chakra Petch',Sora,sans-serif;letter-spacing:.015em;color:#f2fdff}@media(min-width:761px){#labs button,.cell #labs button{max-width:none}#labs b{white-space:nowrap}}#labs span,.cell #labs span{font:500 13px/1.2 'Chakra Petch',Figtree,sans-serif;color:color-mix(in srgb,var(--c) 62%,#e4f3f8)}
+#labs button:hover b{color:#fff}#labs button:hover{background:color-mix(in srgb,var(--c) 38%,#04101c)}
+.tags #labs button{animation:scan .5s calc(var(--i)*45ms) both cubic-bezier(.2,.8,.2,1)}@keyframes scan{from{opacity:0;transform:translateX(var(--sx))}}
+.ln path{fill:none;stroke:var(--c);stroke-opacity:.5;stroke-width:1}.ln .pu{stroke:color-mix(in srgb,var(--c) 45%,#fff);stroke-opacity:1;stroke-width:2;stroke-linecap:round;stroke-dasharray:.05 1.2;animation:pu 3.4s calc(var(--i)*-410ms) linear infinite}@keyframes pu{from{stroke-dashoffset:.06}to{stroke-dashoffset:-1.19}}
+.rt path{stroke-opacity:1;stroke-width:1.3}.rt .rg{stroke-width:1.5;animation:rg 2.6s calc(var(--i)*-300ms) ease-in-out infinite alternate}@keyframes rg{from{transform:scale(.86)}to{transform:scale(1.14)}}
+.ln.hi path{stroke-opacity:1;stroke-width:1.8}.ln.hi .rt{filter:drop-shadow(0 0 6px var(--c))}.ln.hi .rg{stroke-width:2.4}
+@media(max-width:760px){#labs button,.cell #labs button{padding:3px 7px;max-width:calc(var(--lw) + 6px)}#labs b{font:600 13px/1.15 'Chakra Petch',Figtree,sans-serif;letter-spacing:0}.rt .rg{stroke-width:1.2}}
 </style>
 <div id="aura"></div><svg id="lines" aria-hidden="true"></svg><div id="labs"></div><div id="frames" class="ui" aria-label="Close-up views"></div>
 <div id="cap" class="ui"></div>
@@ -163,7 +173,7 @@ details dl{margin:0 0 18px}details dt:first-child{margin-top:0}
 {
 const $=i=>document.getElementById(i),B=document.body,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 B.classList.add('pre');
-const NB=.6,N=359846,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NB=.4,N=359846,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const store={get(){try{return JSON.parse(localStorage.getItem('atlas')||'{}')}catch{return{}}},set(o){try{localStorage.setItem('atlas',JSON.stringify(o))}catch{}}};
 const me=store.get();
 const LAYERS=[['Skin','#5cc6f5'],['Bones','#e6f0ff'],['Muscles','#ff7d92'],['Organs','#ffa878'],['Vessels','#ff6fae'],['Nerves','#7fd4ff']];
@@ -220,30 +230,40 @@ if(R){
  float a=la*uG;if(hot>0.&&L>0)a=max(a,uF*uG);if(aS>.5&&aS<1.5)a*=1.-uSex;if(aS>1.5)a*=uSex;v*=a*mix(1.,.13,uF*(1.-min(1.,aH*2.)));if(L==1&&uF<.6)gl_Position.z=-gl_Position.w*.99;if(a<.004)gl_Position=vec4(2.,2.,2.,1.);}`,
  fragmentShader:`varying vec3 v;void main(){gl_FragColor=vec4(v,1.);}`});
  /* wet, solid surface for the selected part; at home the organs keep a dim version of it */
+ /* noise volume: 16 cells a side, 4 samples a cell, value and slope together, so one lookup replaces 32 hashes */
+ const g3=R.capabilities.isWebGL2&&THREE.DataTexture3D;let NZ='vec4 G4(vec3 x){return vec4(.5,0.,0.,0.);}';
+ if(g3){const S=64,K=16,q=S/K,V=new Float32Array(K*K*K),D=new Float32Array(S*S*S*4),sm=t=>t*t*(3-2*t),ds=t=>6*t*(1-t);for(let i=0;i<V.length;i++)V[i]=rnd();const v=(x,y,z)=>V[(z%K*K+y%K)*K+x%K];let o=0;
+  for(let z=0;z<S;z++)for(let y=0;y<S;y++)for(let x=0;x<S;x++){const X=(x+.5)/q,Y=(y+.5)/q,Z=(z+.5)/q,i=X|0,j=Y|0,k=Z|0,a=X-i,b=Y-j,c=Z-k,u=sm(a),w=sm(b),t=sm(c),A=v(i,j,k),B=v(i+1,j,k),C=v(i,j+1,k),E=v(i+1,j+1,k),F=v(i,j,k+1),H=v(i+1,j,k+1),I=v(i,j+1,k+1),J=v(i+1,j+1,k+1),
+   l=(p,q,t)=>p+(q-p)*t;D[o++]=l(l(l(A,B,u),l(C,E,u),w),l(l(F,H,u),l(I,J,u),w),t);D[o++]=ds(a)*l(l(B-A,E-C,w),l(H-F,J-I,w),t);D[o++]=ds(b)*l(l(C-A,E-B,u),l(I-F,J-H,u),t);D[o++]=ds(c)*l(l(F-A,H-B,u),l(I-C,J-E,u),w)}
+  const hf=new Uint16Array(D.length),fv=new Float32Array(1),iv=new Uint32Array(fv.buffer);for(let i=0;i<D.length;i++){fv[0]=D[i];const b=iv[0],e=(b>>>23&255)-112;hf[i]=(b>>>16&32768)|(e<=0?0:e<<10|b>>>13&1023)}
+  const t=new THREE.DataTexture3D(hf,S,S,S);t.format=THREE.RGBAFormat;t.type=THREE.HalfFloatType;t.internalFormat='RGBA16F';t.minFilter=t.magFilter=THREE.LinearFilter;t.wrapS=t.wrapT=t.wrapR=THREE.RepeatWrapping;t.unpackAlignment=1;t.needsUpdate=true;U.uN={value:t};NZ='precision highp sampler3D;uniform sampler3D uN;vec4 G4(vec3 x){return texture(uN,x*.0625);}'}
  ms=new THREE.ShaderMaterial({uniforms:U,transparent:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1.5,polygonOffsetUnits:2,
  vertexShader:`attribute vec3 aF,aN,aC;attribute float aL,aS,aH,aO,aW;uniform float uSex,uF,uG;uniform float uL[7];varying vec3 n,q,p,c;varying float a,l,k,z;
  void main(){z=aW;vec4 mv=modelViewMatrix*vec4(mix(position,aF,uSex),1.);gl_Position=projectionMatrix*mv;p=position;q=-mv.xyz;n=normalMatrix*aN;c=aC;l=aL;int L=int(aL+.5);float hot=step(.9,aH)*uF;k=hot;
  a=(L==0||L==6)?0.:max(hot,aO*uL[3]*.62*(1.-uF))*uG;if(aS>.5&&aS<1.5)a*=1.-uSex;if(aS>1.5)a*=uSex;if(a<.01)gl_Position=vec4(2.,2.,2.,1.);}`,
  fragmentShader:`varying vec3 n,q,p,c;varying float a,l,k,z;uniform float uT;
- float h(vec3 q){return fract(sin(dot(q,vec3(127.1,311.7,74.7)))*43758.5453);}float N(vec3 x){vec3 i=floor(x),u=fract(x);u=u*u*(3.-2.*u);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),u.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),u.x),u.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),u.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),u.x),u.y),u.z);}
- float F(vec3 x){return N(x)*.52+N(x*2.13)*.28+N(x*4.4)*.14+N(x*9.1)*.06;}
- /* branching surface vessels: soft raised ridges that fade in and out */
- float W(vec3 x){vec3 w=x*7.+.7*vec3(N(x*5.),N(x*5.+9.),N(x*5.+21.));float a=1.-abs(N(w*.55)*2.-1.),b=1.-abs(N(w*1.3+4.)*2.-1.),m=smoothstep(.3,.62,N(x*4.+3.));return max(pow(a,9.)*smoothstep(.25,.6,N(x*3.+7.)),pow(b,11.)*.6*m);}
- float T(vec3 x,int L){return L==1?N(x*46.)*.3+N(x*15.)*.5:L==2?N(vec3(x.x*52.,x.y*5.,x.z*52.))*.8+.3*N(x*20.):L==3?N(x*13.)*.8+N(x*31.)*.34:N(x*18.)*.3;}
+ /*NOISE*/
+ float N(vec3 x){return G4(x).x;}
+ float F(vec3 x){return N(x)*.6+N(x*2.6)*.4;}
  void main(){vec3 V=normalize(q),m=normalize(n);if(dot(m,V)<0.)m=-m;int L=int(l+.5);float lod=1.-smoothstep(9.,24.,q.z);
- float ves=L==3?W(p)*z:0.,e=.0035+.00045*q.z,h0=T(p,L)+ves*.9;vec3 gr=vec3(T(p+vec3(e,0,0),L)+(L==3?W(p+vec3(e,0,0))*.9*z:0.)-h0,T(p+vec3(0,e,0),L)+(L==3?W(p+vec3(0,e,0))*.9*z:0.)-h0,T(p+vec3(0,0,e),L)+(L==3?W(p+vec3(0,0,e))*.9*z:0.)-h0)/e;gr=(viewMatrix*vec4(gr,0.)).xyz;gr-=m*dot(gr,m);m=normalize(m-gr*(L==1?.016:L==2?.012:.026)*lod);
+ vec3 gr=vec3(0.);float ves=0.,tx=1.;vec4 n1,n2;
+ if(L==3){n1=G4(p*13.);n2=G4(p*31.);gr=n1.yzw*10.4+n2.yzw*10.5*lod;vec3 w=p*7.+.7*vec3(N(p*5.),N(p*5.+9.3),N(p*5.+21.7));n1=G4(w*.55);n2=G4(w*1.3+4.);float u=1.-abs(n1.x*2.-1.),v=1.-abs(n2.x*2.-1.),k1=smoothstep(.25,.6,N(p*3.+7.)),k2=.6*smoothstep(.3,.62,N(p*4.+3.));float e1=pow(u,8.),e2=pow(v,10.);ves=max(e1*u*k1,e2*v*k2)*z;gr+=(e1*u*k1>e2*v*k2?-sign(n1.x-.5)*9.*e1*k1*n1.yzw*7.7:-sign(n2.x-.5)*11.*e2*k2*n2.yzw*18.2)*.6*z;}
+ else if(L==1){n1=G4(p*15.);n2=G4(p*46.);gr=n1.yzw*7.5+n2.yzw*13.8*lod;tx=n2.x;}
+ else if(L==2){vec3 c2=vec3(52.,5.,52.);n1=G4(p*c2);n2=G4(p*20.);gr=n1.yzw*c2*.8*lod+n2.yzw*6.;tx=n1.x;}
+ else{n1=G4(p*18.);gr=n1.yzw*5.4;}
+ gr=(viewMatrix*vec4(gr,0.)).xyz;gr-=m*dot(gr,m);m=normalize(m-gr*(L==1?.016:L==2?.012:.026)*mix(.25,1.,lod));
  float nv=max(0.,dot(m,V)),fr=pow(1.-nv,2.6);vec3 l1=normalize(vec3(-.42,.62,.72)),l2=normalize(vec3(.75,.15,.35));float d=max(0.,dot(m,l1)),d2=max(0.,dot(m,l2));vec3 H1=normalize(l1+V),H2=normalize(l2+V);
  float s1=pow(max(0.,dot(m,H1)),110.),s2=pow(max(0.,dot(m,H1)),16.),s3=pow(max(0.,dot(m,H2)),44.);float tn=.72+.56*F(p*6.);
  vec3 deep=L==1?vec3(.78,.7,.6):L==2?vec3(.62,.1,.09):L==5?vec3(.86,.7,.3):mix(c*c*.7,vec3(.46,.07,.055),.55);
  vec3 o=deep*tn*(.075+.8*d+.2*d2*vec3(.5,.7,1.3));if(L==3){o=mix(o,vec3(.42,.015,.03)*(.25+.9*d),ves*.85);o+=vec3(1.,.16,.12)*ves*(.09+.07*sin(uT*1.7+p.y*6.))*lod;}
- if(L==2)o*=.7+.5*N(vec3(p.x*52.,p.y*5.,p.z*52.));if(L==1)o*=.86+.2*F(p*46.);
+ if(L==2)o*=.7+.5*tx;if(L==1)o*=.86+.2*tx;
  float wet=L==1?.28:L==2?.6:1.;o+=vec3(1.,.95,.92)*(s1*.85+s2*.13)*wet+vec3(.55,.75,1.)*s3*.3*wet;o+=mix(c,vec3(.45,.65,1.),.45)*fr*(L==1?.28:.8);
- o=o*(1.+o*.25)/(1.+o*.55);gl_FragColor=vec4(o*mix(.8,1.12,k),a);}`});
+ o=o*(1.+o*.25)/(1.+o*.55);gl_FragColor=vec4(o*mix(.8,1.12,k),a);}`.replace('/*NOISE*/',NZ)});
  /* neuron picture far behind the body, drifting a little as the view turns */
  bq=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({depthWrite:false,depthTest:false,uniforms:{t:{value:null},k:{value:0},a:{value:1},o:{value:new THREE.Vector2}},vertexShader:`varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}`,
  fragmentShader:`varying vec2 u;uniform sampler2D t;uniform float k,a;uniform vec2 o;void main(){vec2 q=u-.5;if(a>1.6)q.y*=1.6/a;else q.x*=a/1.6;gl_FragColor=vec4(vec3(.016,.012,.039)*(1.-k)+texture2D(t,q*.94+.5+o).rgb*k,1.);}`}));bq.frustumCulled=false;bq.renderOrder=-10;bq.visible=false;scene.add(bq);
 }
-const nim=new Image;nim.onload=()=>{if(R){const t=new THREE.Texture(nim);t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;bq.material.uniforms.t.value=t;bq.visible=true}else soft.fresh()};nim.src='neurons.jpg';
+const nim=new Image;nim.onload=()=>{if(R){const t=new THREE.Texture(nim);t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;bq.material.uniforms.t.value=t;bq.visible=true}else soft.fresh()};nim.src='neurons.jpg?v=dede51c0';
 
 /* ---------- camera ---------- */
 const HOME={x:0,y:0,z:0,d:36,yaw:0,pit:0},C={...HOME},G={...HOME};let ox=0,oy=0,gx=0,gy=0,W=1,Hh=1,idle=true,zoomed=false,morphing=0;
@@ -252,7 +272,7 @@ function size(){W=innerWidth;Hh=innerHeight;shift();if(!zoomed)G.d=homeD();if(!R
 const gx0=w=>(W-Math.min(w?720:440,W*(w?.62:.44))-16)/2;function shift(){const o=B.classList.contains('open'),w=B.classList.contains('wide');$('dock').style.left=o&&(w?W>1560:W>1130)?gx0(w)+'px':'';if(W<=760){gx=0;gy=o?Hh*(w?.44:.3):B.classList.contains('pre')?0:Hh*.05}else{gx=o?Math.min(w?720:440,W*(w?.62:.44))/2:B.classList.contains('pre')?-W*.16:0;gy=0}if(!B.classList.contains('pre')&&W>760&&!o)gy=Hh*.055;if(B.classList.contains('pre')&&W<=760)gy=Hh*.12}
 function home(){if(cell)return cellHome();zoomed=false;Object.assign(G,{x:0,y:0,z:0,d:homeD(),pit:0})}
 let last=0,sway=0,slowN=0;
-function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000);last=t;/* slow graphics: draw fewer pixels rather than fewer frames */if(R&&ready&&!document.hidden){slowN=dt>.03?slowN+1:Math.max(0,slowN-2);if(slowN>40&&prK>.45){prK*=.82;slowN=0;size()}}step(dt)}
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000);last=t;/* slow graphics: draw fewer pixels rather than fewer frames */if(R&&ready&&!document.hidden){slowN=dt>.045?slowN+1:Math.max(0,slowN-2);if(slowN>60&&prK>.72){prK*=.86;slowN=0;size()}}step(dt)}
 function step(dt){
  U.uT.value+=calm?0:dt;const e=1-Math.exp(-dt*4.2);
  if(morphing){U.uM.value=Math.min(1,U.uM.value+dt/(calm?.01:3.2));if(U.uM.value>=1)morphing=0}
@@ -393,11 +413,12 @@ const LB=[['skull',0,'22 bones around the brain','Right parietal'],['trachea-and
 LC=[['dendrites',0,'Receive the signal','Dendrites A'],['cell-body-of-the-neuron',0,'Adds up the inputs','body A'],['axon-hillock',0,'Starts the action potential','hillock A'],['myelin-sheath',0,'Insulates the axon','Myelin A2'],['nucleus-of-the-neuron',1,'Holds the DNA','Nucleus A'],['node-of-ranvier',1,'Signal jumps from here','Node A1'],['axon-terminal-and-synapse',1,'Hands the signal over','Terminals'],['neurotransmitter',1,'Chemical messenger','Trans'],['axon',1,'Carries it onward','^cell:Axon B']];
 let LS=null;
 function labels(){const L=cell?LC:LB;LS=mic?SC[mic].lab.filter(l=>ent[l[0]]).map(([id,sd,t,c])=>({id,sd,t,c:[...c]})):L.filter(l=>W>760||cell||!/trachea|radius|tarsal|cerebell|carotid|patella/.test(l[0])).map(([id,sd,t,re])=>{const ps=[...parts].filter(p=>p.m==id&&(!re||new RegExp(re,'i').test(p.n)));let x=0,y=0,z=0,n=0;const P=me.sex?fem:pos;for(const p of ps)for(let i=p.o;i<p.o+p.k;i+=3){x+=P[3*i];y+=P[3*i+1];z+=P[3*i+2];n++}n=n||1;let c=[x/n,y/n,z/n];if(/^(dendrites)$/.test(id)&&ps[0]){const i=ps[0].o+40;c=[P[3*i],P[3*i+1],P[3*i+2]]}return{id,sd,t,c}});
- const wide=W>1000,wd=mic&&W>1000?1.12:1,lw=W>760?Math.min(168,W*.15):88,cx=W/2,off=mic&&W>1120?Math.min(W*.33,Hh*.62):W>1120?Math.min(W*.34,Hh*.4+30,W/2-Math.max(W*.02,16)-Math.max(170,Math.min(230,W*.15))-lw-22):W>760?Math.min(W*.34,Hh*.4+30,W/2-lw-20):W/2-24;document.documentElement.style.setProperty('--lw',lw+'px');
- $('labs').innerHTML=LS.map(l=>`<button class="${l.sd?'r':'l'}" data-h="e-${l.id}"><b>${esc(ent[l.id].n.replace(' of the neuron','').replace(' and synapse',''))}</b><span>${esc(l.t)}</span></button>`).join('');$('lines').innerHTML=LS.map(()=>'<path fill="none" stroke="rgba(140,225,240,.62)"/><circle r="3.4" fill="#ff5fb8"/>').join('');
- const v=view(),f=v.f/(cell?G.d:homeD());[0,1].forEach(sd=>{const S=LS.filter(l=>l.sd==sd),g=W>1120?47:W>760?Math.min(62,(Hh-256)/8):34;S.forEach(l=>l.y=Hh/2-gy-(l.c[1]-(cell?CC.y:0))*f);S.sort((a,b)=>a.y-b.y);const top=W>760?(sd||cell||W<=1120?96:30):cell?84:100,bot=Hh-(cell&&W<=760?270:cell&&!sd?W>1180?275:340:W>1120?110:160);let p=top-g;S.forEach(l=>{l.y=Math.max(l.y-12,p+g);p=l.y});let q=bot+g;[...S].reverse().forEach(l=>{l.y=Math.min(l.y,q-g);q=l.y});S.forEach(l=>{const i=LS.indexOf(l),b=$('labs').children[i];l.x=sd?cx+off-(W>760?0:74):cx-off+(W>760?0:74);b.style.left=(sd?l.x+8:cell?l.x-8-b.offsetWidth+18:l.x-lw-8)+'px';b.style.top=l.y+'px'})})}
+ const wide=W>1000,wd=mic&&W>1000?1.12:1,lw=W>760?Math.min(168,W*.15):88,cx=W/2,off=mic&&W>1120?Math.min(W*.33,Hh*.62):W>1120?Math.min(W*.34,Hh*.4+30,W/2-Math.max(W*.02,16)-Math.max(170,Math.min(230,W*.15))-lw-44):W>760?Math.min(W*.34,Hh*.4+30,W/2-lw-42):W/2-24;document.documentElement.style.setProperty('--lw',lw+'px');
+ $('labs').innerHTML=LS.map((l,i)=>`<button class="${l.sd?'r':'l'}" style="--c:var(--${ent[l.id].t});--i:${i%9};--sx:${l.sd?-14:14}px" data-h="e-${l.id}"><b>${esc(ent[l.id].n.replace(' of the neuron','').replace(' and synapse',''))}</b><span>${esc(l.t)}</span></button>`).join('');$('lines').innerHTML=LS.map((l,i)=>`<g class="ln" style="--c:var(--${ent[l.id].t});--i:${i}"><path/><path class="pu" pathLength="1"/><g class="rt"><path class="rg" d="M-7 -3.2V-7H-3.2M3.2 -7H7V-3.2M7 3.2V7H3.2M-3.2 7H-7V3.2"/><path d="M-2.6 0H2.6M0 -2.6V2.6"/></g></g>`).join('');
+ const v=view(),f=v.f/(cell?G.d:homeD());[0,1].forEach(sd=>{const S=LS.filter(l=>l.sd==sd),g=W>760?Math.min(56,(Hh-(W>1120?206:256))/8):34;S.forEach(l=>l.y=Hh/2-gy-(l.c[1]-(cell?CC.y:0))*f);S.sort((a,b)=>a.y-b.y);const top=W>760?(sd||cell||W<=1120?96:30):cell?84:100,bot=Hh-(cell&&W<=760?270:cell&&!sd?W>1180?275:340:W>1120?110:160);let p=top-g;S.forEach(l=>{l.y=Math.max(l.y-12,p+g);p=l.y});let q=bot+g;[...S].reverse().forEach(l=>{l.y=Math.min(l.y,q-g);q=l.y});S.forEach(l=>{const i=LS.indexOf(l),b=$('labs').children[i];l.x=sd?cx+off-(W>760?0:74):cx-off+(W>760?0:74);b.style.left=(sd?l.x+8:l.x-8-b.offsetWidth)+'px';b.style.top=l.y+'px'})})}
 function tick(){const o=B.classList.contains('open'),ok=ready&&U.uM.value>=1&&!zoomed&&!B.classList.contains('pre')&&(!o||cell&&W>1500),near=Math.abs(C.d-G.d)<1.2&&Math.abs(C.x-G.x)<.3&&(!hl||mic);B.classList.toggle('chart',ok&&!cell&&!o&&W>0);const t=ok&&near&&!o;if(t&&(!B.classList.contains('tags')||!LS))labels();B.classList.toggle('tags',t);if(!t||!LS)return;
- const v=view(),K=$('lines').children;LS.forEach((l,i)=>{const x=l.c[0]-C.x,y=l.c[1]-C.y,z=l.c[2]-C.z,w=C.d-(x*v.bx+y*v.by+z*v.bz),X=W/2-ox+(x*v.rx+z*v.rz)*v.f/w,Y=Hh/2-oy-(x*v.ux+y*v.uy+z*v.uz)*v.f/w,e=cell&&W<=760?l.x:l.x+(l.sd?22:-22)*-1,ly=l.y+13;K[2*i].setAttribute('d',`M${l.x} ${ly}H${e}L${X.toFixed(1)} ${Y.toFixed(1)}`);K[2*i+1].setAttribute('cx',X);K[2*i+1].setAttribute('cy',Y)})}
+ const v=view(),K=$('lines').children;LS.forEach((l,i)=>{const x=l.c[0]-C.x,y=l.c[1]-C.y,z=l.c[2]-C.z,w=C.d-(x*v.bx+y*v.by+z*v.bz),X=W/2-ox+(x*v.rx+z*v.rz)*v.f/w,Y=Hh/2-oy-(x*v.ux+y*v.uy+z*v.uz)*v.f/w,e=cell&&W<=760?l.x:l.x+(l.sd?22:-22)*-1,ly=l.y+13;const g=K[i].children,d=`M${l.x+(l.sd?8:-8)} ${ly}H${e}L${X.toFixed(1)} ${Y.toFixed(1)}`;g[0].setAttribute('d',d);g[1].setAttribute('d',d);g[2].setAttribute('transform',`translate(${X.toFixed(1)} ${Y.toFixed(1)})`)})}
+$('labs').onpointerover=$('labs').onpointerout=e=>{const b=e.target.closest('button');if(b)$('lines').children[[...$('labs').children].indexOf(b)]?.classList.toggle('hi',e.type=='pointerover')};
 $('labs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.h)};
 /* small close-up pictures drawn once by the same renderer */
 const FR=[['Skeleton','s-anatomy',{x:0,y:3.6,z:0,d:16,yaw:0},[.55,1,0,0,0,0,0]],['Blood vessel','vessel',0],['Heart and airways','e-heart',{x:.1,y:4.1,z:.3,d:6.2,yaw:.25},[.5,.35,0,1,1,.2,0]],['Nerve meets muscle','nmj',0]];
