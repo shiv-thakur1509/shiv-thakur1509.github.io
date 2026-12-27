@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- security:start -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2G9KNMYS8PF7tqNul5pN79cecDyGQNOaKYx69E03yT4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-adyDPMnGedlyEkrYx8Ox9M8jx57WGgeVrdJLs7yGMpo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- security:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,6 +38,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="liquid.css">
+<link rel="stylesheet" href="world.css">
 </head>
 <body>
 
@@ -122,7 +123,7 @@ header.top{position:fixed;inset:0 0 auto 0;z-index:12;height:92px;display:flex;a
 @media(max-width:760px){.ft-cta{gap:12px}.status,.ruler,.lline,.hn,.hide-m{display:none}header.top{height:76px;padding:0 14px;gap:12px}.hc{width:34px;height:34px}.hc.tl,.hc.tr{top:76px}.hl.t{top:76px;left:56px;right:56px}.hl.b{left:56px;right:56px}}
 </style>
 <header class="top"><a class="mk1" href="#launch" data-go="launch" aria-label="The Transcendence, home"><svg width="38" height="38" viewBox="150 50 758 778" aria-hidden="true"><g stroke="#ffe6c4" stroke-width="16" stroke-linejoin="round"><path d="M353,143L543,195L566,428L397,590L210,530L190,306z" fill="#4a1a52"/><path d="M543,195L685,123L850,266L877,487L737,568L566,428z" fill="#7a4484"/><path d="M500,70L685,123L543,195L353,143z" fill="#c9a6d0"/><path d="M210,530L397,590L568,730L548,807L365,745L200,608z" fill="#35102f"/><path d="M568,730L737,568L877,487L850,568L687,725L548,807z" fill="#3a1242"/><path d="M190,306L210,530L200,608L180,390z" fill="#220820"/><path d="M566,428L737,568L568,730L397,590z" fill="#9a62a6"/></g></svg></a>
-<nav class="tn" aria-label="Main"><button data-go="launch" data-n="launch">Home</button><button data-go="services" data-n="services">Services</button><button data-go="work" data-n="work">Work</button><button data-open-contact>Contact</button></nav>
+<nav class="tn" aria-label="Main"><button data-go="launch" data-n="launch">Home</button><button data-go="services" data-n="services">Services</button><a href="services/websites.html#work">Work</a><button data-open-contact>Contact</button></nav>
 <a class="mid" href="#launch" data-go="launch" tabindex="-1"><span>The</span>Transcendence</a>
 <a class="lgn" href="https://tropical-buddy-api.onrender.com/portal/" rel="noopener" aria-label="Client login"><span class="l1">Client login</span><span class="l2">Log in</span></a><!-- portal address: change here and in the menu below --><button class="brg" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button></header>
 <i class="rt" id="rTick" aria-hidden="true"></i>
@@ -190,13 +191,14 @@ main{position:relative;z-index:4}
 .real-s small{display:block;color:var(--mut);font-size:14px;margin-top:6px}
 @media(max-width:760px){.hero-side{left:5.5vw;right:auto;width:52vw;bottom:25vh}.hero-side p{font-size:14px}.start{bottom:13vh}.hero-t{top:19vh;font-size:clamp(40px,12vw,64px)}.stat{grid-template-columns:minmax(0,1fr);gap:4px}.stats{top:16vh;bottom:13vh;width:72vw}.join{top:15vh;max-width:86vw}.join p{font-size:15.5px;margin-top:12px}.hero-side{width:84vw;bottom:21.5vh}.hero-t{top:15vh}}
 </style>
+<div class="aur" aria-hidden="true"><i></i><i></i><i></i></div><div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <main id="main">
 
 <section class="act pinned" id="launch" aria-label="Introduction">
 <div class="pin">
 <div class="home" data-t="0,.27" data-mode="hero"><i class="hv" aria-hidden="true"></i>
 <div class="hm-t"><p>Websites and marketing</p><h1>We launch<br>your brand</h1></div>
-<div class="hm-b"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500"/></svg>What we do</h2><p>We design and build your website, then run the ads, content and follow-ups that bring customers to it.</p><div class="hm-a"><button class="hm-c" data-open-contact>Start a project</button><button class="hm-c alt" data-go="work">See our work</button></div></div>
+<div class="hm-b"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500"/></svg>What we do</h2><p>We design and build your website, then run the ads, content and follow-ups that bring customers to it.</p><div class="hm-a"><button class="hm-c" data-open-contact>Start a project</button><a class="hm-c alt" href="services/websites.html#work">See our work</a></div></div>
 <button class="hm-n" id="startBtn">See what we deliver<i></i></button></div>
 <div class="deck" id="deck" data-t=".37,.58" role="group" aria-roledescription="carousel" aria-label="Our services">
 <h2 class="dk-h">What we deliver</h2>
@@ -295,9 +297,6 @@ main{position:relative;z-index:4}
 @keyframes wcUp{from{transform:rotateX(-24deg) translateY(50px) scale(.93)}to{transform:none}}
 @media(max-width:760px){#work{padding:84px 0 4vh}.wk-h{margin-bottom:26px}.wk-g{grid-template-columns:minmax(0,1fr);gap:34px}.wc,.wc:nth-child(n){grid-column:1/-1}.wc-i,.wc:nth-child(5) .wc-i{height:58vw}}
 </style>
-<section id="work" aria-label="Our work"><div class="wrap">
-<div class="wk-h"><h2>See our work</h2><p>Five concept sites we designed and built. Open one and look around.</p></div>
-<div class="wk-g" id="wkG"></div></div></section>
 <style>
 #platforms{padding:22vh 0 26vh;overflow:hidden}
 .pl-t{text-align:center;font-size:clamp(34px,5vw,80px);margin-bottom:8vh}
@@ -347,7 +346,7 @@ body::after{content:"";position:fixed;left:0;right:0;top:0;height:84px;z-index:4
 <div class="ft-info">
 <div class="fa"><p class="fb">The <br>Transcendence</p><p class="fs">Websites, 3D and marketing for businesses anywhere, from India.</p></div>
 <div class="fc" id="ftC"></div>
-<nav class="fl" aria-label="Footer"><a href="#services" data-go="services">Services</a><a href="#work" data-go="work">Our work</a><a href="crm/">CRM demo</a><a href="bookings/">Booking demo</a><a href="#contact" data-open-contact>Contact</a></nav>
+<nav class="fl" aria-label="Footer"><a href="#services" data-go="services">Services</a><a href="services/websites.html#work">Our work</a><a href="crm/">CRM demo</a><a href="bookings/">Booking demo</a><a href="#contact" data-open-contact>Contact</a></nav>
 <div class="copy"><span>© 2026 The Transcendence. All rights reserved.</span><span>Space photo: <a href="https://www.vecteezy.com/free-photos" rel="noopener" target="_blank">Vecteezy</a></span></div>
 </div>
 </footer>
@@ -518,10 +517,9 @@ function workVis(w,i){if(w.img)return `<div class="wk"><img src="${esc(w.img)}" 
 
 
 
-$('#wkG').innerHTML=WORKS.map(w=>`<a class="wc" href="${esc(w.url)}"><span class="wc-i"><img src="${esc(w.img)}" alt="${esc(w.alt)}" loading="lazy" decoding="async"></span><span class="wc-t"><span><b>${esc(w.n)}</b><span>${esc(w.m.replace(' · ',': ').replace(/: Website/,': website'))}</span></span><i>Open site</i></span></a>`).join('');
 if(!RM&&matchMedia('(pointer:fine)').matches)document.querySelectorAll('.wc-i').forEach(e=>{e.addEventListener('pointermove',v=>{const r=e.getBoundingClientRect(),x=(v.clientX-r.left)/r.width,y=(v.clientY-r.top)/r.height;e.style.cssText=`--ry:${((x-.5)*9).toFixed(1)}deg;--rx:${((.5-y)*8).toFixed(1)}deg;--mx:${(x*100).toFixed(0)}%;--my:${(y*100).toFixed(0)}%`});e.addEventListener('pointerleave',()=>e.style.cssText='')});
 $('#ctChips').innerHTML=SERVICES.map((s,i)=>`<label><input type="checkbox" name="services" value="${esc(s.k)}"><span>${esc(s.k)}</span></label>`).join('');
-$('#mlinks').innerHTML=`<li><a href="#launch" data-go="launch">Home</a></li><li><a href="#work" data-go="work">Our work</a></li>`+SERVICES.map((s,i)=>`<li><a href="services/${SLUG[i]}.html">${esc(s.k)}</a></li>`).join('')
+$('#mlinks').innerHTML=`<li><a href="#launch" data-go="launch">Home</a></li><li><a href="services/websites.html#work">Our work</a></li>`+SERVICES.map((s,i)=>`<li><a href="services/${SLUG[i]}.html">${esc(s.k)}</a></li>`).join('')
 $('#ftC').innerHTML=`<a href="https://wa.me/${esc(CONFIG.whatsapp)}" target="_blank" rel="noopener"><span>WhatsApp or call</span>${esc(CONFIG.phone)}</a><a href="mailto:${esc(CONFIG.email)}"><span>Email</span>${esc(CONFIG.email)}</a>`;
 
 /* ================= procedural textures ================= */
@@ -662,7 +660,7 @@ vec3 pj(vec3 p,vec2 w){float a[5];p*=.4472;w*=.72*uOp;p.xy=p.xy;vec2 k=ro(uT*.9)
 const ACTS=['launch','real','contact'].map(id=>({id,el:document.getElementById(id),top:0,h:0,pin:document.getElementById(id).classList.contains('pinned')}));
 const TEXTS=ACTS.map(a=>[...a.el.querySelectorAll('[data-t]')].filter(el=>el.closest('.act')===a.el).map(el=>{const [x,y]=el.dataset.t.split(',').map(Number);return {el,a:x,b:y,mode:el.dataset.mode||''}}));
 let H=innerHeight,W=innerWidth;
-let workTop=1e9;function measure(){workTop=$('#work').getBoundingClientRect().top+scrollY;H=innerHeight;W=innerWidth;const y=scrollY;ACTS.forEach(a=>{const r=a.el.getBoundingClientRect();a.top=r.top+y;a.h=r.height});docH=Math.max(1,document.documentElement.scrollHeight-H)}
+let workTop=1e9;function measure(){H=innerHeight;W=innerWidth;const y=scrollY;ACTS.forEach(a=>{const r=a.el.getBoundingClientRect();a.top=r.top+y;a.h=r.height});docH=Math.max(1,document.documentElement.scrollHeight-H)}
 // the services deck gets its own long stretch of the first act
 const DA=80/420,DB=375/420,m0=r=>r<DA?r/DA*.37:r<DB?.37+(r-DA)/(DB-DA)*.21:.58+(r-DB)/(1-DB)*.42;
 const rawT=(a,y)=>clamp((y-a.top)/Math.max(1,a.h-H)),loc=(a,y)=>a.pin?(a.id==='launch'?m0(rawT(a,y)):rawT(a,y)):clamp((y+H*.5-a.top)/a.h);
@@ -695,7 +693,7 @@ function tick(now){const dt=Math.min(.033,(now-lastT)/1000);lastT=now;adapt(now)
 
 
  // HUD
- const prog=clamp(y/docH);put(E_.ru,'transform',`translate3d(0,${(prog*(H-240)).toFixed(1)}px,0)`);const wk=sy+H*.5,nv=a.id==='launch'?(t>.33?'services':'launch'):wk>=workTop&&wk<ACTS[2].top?'work':'';if(nv!==navOn){navOn=nv;$$('.tn [data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===nv))}
+ const prog=clamp(y/docH);put(E_.ru,'transform',`translate3d(0,${(prog*(H-240)).toFixed(1)}px,0)`);const wk=sy+H*.5,nv=a.id==='launch'?(t>.33?'services':'launch'):'';if(nv!==navOn){navOn=nv;$$('.tn [data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===nv))}
  if(a.id==='launch'&&t>.36&&t<.6)deckTick(rawT(a,y),dt);
  const o=stateFor(a,t,G);const fe=x=>1-Math.pow(1-x,dt*60);const k=fe(a.pin?.3:.07),kb=fe(.12);
  S.sky=lerp(S.sky,o.sky,kb);S.neb=lerp(S.neb,o.neb,kb);S.cl=a.pin?o.cl:lerp(S.cl,o.cl,kb);S.stars=lerp(S.stars,o.stars,kb);
@@ -825,7 +823,7 @@ async function boot(){measure();milkyBg();groundBg();onP(.03);
  onP(1,'Ready for launch');await new Promise(r=>setTimeout(r,650));
  started=true;ldNum.textContent='100';ldBar.style.width='100%';$('#loader').classList.add('done');document.body.classList.add('lit');
  measure();if(0){for(let i=0;i<5;i++){const an=i/5*6.28;FL.splat(.5+Math.cos(an)*.05,.42+Math.sin(an)*.05,Math.cos(an)*1500,Math.sin(an)*1500,[.09,.09,.095])}}
- lastT=performance.now();requestAnimationFrame(tick);if(location.hash==='#services')go('services');if(location.hash==='#work')go('work')}
+ lastT=performance.now();requestAnimationFrame(tick);if(location.hash==='#services')go('services');if(location.hash==='#work')location.replace('services/websites.html#work')}
 addEventListener('resize',()=>{measure();if(G)G.size();});
 addEventListener('load',measure);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
