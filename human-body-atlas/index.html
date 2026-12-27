@@ -423,9 +423,9 @@ $('labs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.h)};
 /* small close-up pictures drawn once by the same renderer */
 const FR=[['Skeleton','s-anatomy',{x:0,y:3.6,z:0,d:16,yaw:0},[.55,1,0,0,0,0,0]],['Blood vessel','vessel',0],['Heart and airways','e-heart',{x:.1,y:4.1,z:.3,d:6.2,yaw:.25},[.5,.35,0,1,1,.2,0]],['Nerve meets muscle','nmj',0]];
 function frames(){if(!ready||W<=1120||cell)return;const box=$('frames');if(!box.children.length){box.innerHTML=FR.map((f,i)=>`<button data-h="${f[1]}"><canvas></canvas><span>${f[0]}</span></button>`).join('');box.onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.h)}}
- const sv={W,Hh,ox,oy,C:{...C},l:[...U.uL.value],m:U.uM.value,g:U.uG.value,f:U.uF.value,h:hl};ox=oy=0;W=460;Hh=380;U.uM.value=U.uG.value=1;U.uF.value=0;hl=null;
+ const bv=bq&&bq.visible;if(bq)bq.visible=false;const sv={W,Hh,ox,oy,C:{...C},l:[...U.uL.value],m:U.uM.value,g:U.uG.value,f:U.uF.value,h:hl};ox=oy=0;W=460;Hh=380;U.uM.value=U.uG.value=1;U.uF.value=0;hl=null;
  FR.forEach((f,i)=>{if(!f[2]){const c=box.children[i].firstChild,im=new Image;im.onload=()=>{c.width=460;c.height=380;const z=380/im.naturalHeight,a=im.naturalWidth*z;c.getContext('2d').drawImage(im,(460-a)/2,0,a,380)};im.src=f[1]+'.jpg';return}Object.assign(C,{pit:0},f[2]);U.uL.value.splice(0,7,...f[3]);const c=box.children[i].firstChild;c.width=W;c.height=Hh;if(R){R.setPixelRatio(1);R.setSize(W,Hh,false);U.uPx.value=1;U.uH.value=Hh;cam.aspect=W/Hh;place();R.render(scene,cam)}else{soft.reset();soft.draw()}const x=c.getContext('2d');x.drawImage($('gl'),0,0,W,Hh);x.globalCompositeOperation='lighter';x.filter='blur(7px)';x.globalAlpha=.6;x.drawImage(c,0,0)});
- ({W,Hh,ox,oy}=sv);Object.assign(C,sv.C);U.uL.value.splice(0,7,...sv.l);U.uM.value=sv.m;U.uG.value=sv.g;U.uF.value=sv.f;hl=sv.h;size()}
+ ({W,Hh,ox,oy}=sv);Object.assign(C,sv.C);U.uL.value.splice(0,7,...sv.l);U.uM.value=sv.m;U.uG.value=sv.g;U.uF.value=sv.f;hl=sv.h;if(bq)bq.visible=bv;size()}
 
 /* ---------- content ---------- */
 const ent={},dep={},reg={};let D=[],E=[],Q=[],rx=null,names={};
