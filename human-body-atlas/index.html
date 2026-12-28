@@ -28,8 +28,10 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
 #gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
 #gl.drag{cursor:grabbing}#gl.hit{cursor:pointer}
 #tip{position:fixed;z-index:3;pointer-events:none;padding:5px 11px;border-radius:99px;font-size:14px;transform:translate(-50%,-150%);white-space:nowrap}
+#dna{position:fixed;inset:-3%;width:106%;height:106%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .9s}.flat #gl{mix-blend-mode:screen}.flat #dna{opacity:.5}.flat.open #dna{opacity:.3}.flat.focus #dna{opacity:.2}.flat.cell #dna{opacity:0}.flat.pre #dna{opacity:.9}
 #bl{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.36;filter:blur(8px) saturate(1.4)}
 </style>
+<video id="dna" muted loop playsinline preload="auto" poster="dna.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
 <canvas id="gl" aria-label="3D human body. Tap any part to study it. The Departments button lists everything as text."></canvas>
 <canvas id="bl" aria-hidden="true"></canvas>
 <div id="tip" class="glass" hidden></div>
@@ -242,7 +244,7 @@ if(R){
  a*=mix(1.,.05,uF*(1.-min(1.,aH*2.)));float hh=step(.9,aH);a=max(a,hh*uF*mix(L==0?.16:0.,.95,ln)*(aS<.5?1.:(aS<1.5?1.-uSex:uSex)));
  float tw=.75+.25*sin(uT*1.6+aX*90.);float big=step(.994,aX);
  vec3 cy=mix(vec3(.18,.62,.72),vec3(.75,.97,1.),pow(aX,3.));
- float da=.3+.7*big;a=mix(da,a,m)*mix(1.,tw,.5);
+ float da=(.3+.7*big)*smoothstep(.0,.16,uM);a=mix(da,a,m)*mix(1.,tw,.5);
  vec3 c=mix(cy,L==0?mix(vec3(.2,.72,.82),vec3(.8,1.,1.),rim*aX):aC,m);
  c=mix(c,vec3(1.),max(hh*uF*.3*ln,sp*.7));
  float s=mix(.03+.09*big,(L==0?.036+.03*step(.985,aX):(ln>.5?(L==6?.017+.03*sp:.027+.035*sp):.03)),m)*(1.+hh*uF*.35);
@@ -313,10 +315,15 @@ if(R){
  {const m=new THREE.Mesh(new THREE.PlaneGeometry(9,9),new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,depthTest:false,side:THREE.DoubleSide,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcColorFactor,extensions:{derivatives:true},vertexShader:'varying vec2 u;void main(){u=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:'varying vec2 u;uniform float uT,uF,uG;uniform float uL[7];float rg(float r,float a,float w){return 1.-smoothstep(w,w+fwidth(r)*1.5,abs(r-a));}void main(){float r=length(u),a=atan(u.y,u.x),i=rg(r,2.2,.012)+.8*rg(r,2.75,.03)*step(.18,fract(a*1.2732+uT*.05))+.55*rg(r,3.3,.05)*step(.5,fract(a*11.459-uT*.12))+.5*rg(r,3.9,.01);float w=fract(uT*.22);i+=.7*rg(r,1.+3.*w,.02)*(1.-w);i+=.22*exp(-r*r*.35);gl_FragColor=vec4(vec3(.2,.85,1.)*i*.62*uG*(1.-uF)*max(uL[0],uL[1])*(1.-smoothstep(3.9,4.4,r)),1.);}'}));m.rotation.x=-Math.PI/2;m.position.y=-8.2;m.renderOrder=-5;m.frustumCulled=false;scene.add(m)}
  /* neuron picture far behind the body, drifting a little as the view turns */
- bq=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({depthWrite:false,depthTest:false,uniforms:{t:{value:null},k:{value:0},a:{value:1},o:{value:new THREE.Vector2}},vertexShader:`varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}`,
- fragmentShader:`varying vec2 u;uniform sampler2D t;uniform float k,a;uniform vec2 o;void main(){vec2 q=u-.5;if(a>1.6)q.y*=1.6/a;else q.x*=a/1.6;gl_FragColor=vec4(vec3(.016,.012,.039)*(1.-k)+texture2D(t,q*.94+.5+o).rgb*k,1.);}`}));bq.frustumCulled=false;bq.renderOrder=-10;bq.visible=false;scene.add(bq);
+ bq=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({depthWrite:false,depthTest:false,uniforms:{t:{value:null},k:{value:0},a:{value:1},o:{value:new THREE.Vector2},h:{value:0},l:{value:0}},vertexShader:`varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+ fragmentShader:`varying vec2 u;uniform sampler2D t;uniform float k,a,h,l;uniform vec2 o;void main(){vec2 q=u-.5;if(a>1.6)q.y*=1.6/a;else q.x*=a/1.6;gl_FragColor=vec4(vec3(.016,.012,.039)*(1.-k)+texture2D(t,q*.93+.5+o).rgb*k*mix(1.,.30+.70*smoothstep(.03,.19,abs((u.x-.5)*min(a,1.6)/1.6)),h)*mix(1.,.12+.88*smoothstep(.18,.62,u.x),l),1.);}`}));bq.frustumCulled=false;bq.renderOrder=-10;bq.visible=false;scene.add(bq);
 }
-const nim=new Image;nim.onload=()=>{if(R){const t=new THREE.Texture(nim);t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;bq.material.uniforms.t.value=t;bq.visible=true}else soft.fresh()};nim.src='neurons.jpg?v=dede51c0';
+const dna=$('dna'),dtx={};let mpx=0,mpy=0;dna.src=innerWidth*Math.min(2,devicePixelRatio||1)>1100||innerWidth>760?'dna.mp4':'dna-s.mp4';
+const roll=()=>{if(calm)return;const p=dna.play();if(p)p.catch(()=>{})};roll();for(const n of['pointerdown','keydown'])addEventListener(n,()=>{if(dna.paused)roll()},{passive:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden)roll()});
+addEventListener('pointermove',e=>{mpx=e.clientX/innerWidth-.5;mpy=e.clientY/innerHeight-.5},{passive:true});if(!R)document.body.classList.add('flat');
+/* background picture: the moving DNA, its first frame until the film is ready, neurones behind the nerve cell */
+function bgTex(n){const T=(k,f)=>dtx[k]||(dtx[k]=f()),pic=k=>T(k,()=>{const t=new THREE.TextureLoader().load(k);t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;return t});if(n)return pic('neurons.jpg');if(dna.readyState>=2&&!calm)return T('v',()=>{const t=new THREE.VideoTexture(dna);t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;return t});return pic('dna.jpg')}
+if(R)bq.visible=true;
 
 /* ---------- camera ---------- */
 const HOME={x:0,y:0,z:0,d:36,yaw:0,pit:0},C={...HOME},G={...HOME};let ox=0,oy=0,gx=0,gy=0,W=1,Hh=1,idle=true,zoomed=false,morphing=0;
@@ -334,7 +341,7 @@ function step(dt){
  for(const k in C)C[k]+=(G[k]-C[k])*e;ox+=(gx-ox)*e;oy+=(gy-oy)*e;
  U.uSex.value+=((me.sex?1:0)-U.uSex.value)*e;U.uF.value+=((hl?1:0)-U.uF.value)*e*1.4;U.uF.value=Math.min(1,U.uF.value);U.uR.value=calm?1:Math.min(1,U.uR.value+dt/1.7);{const fi=fibre&&brainOn;U.uW.value+=((scan||fi?1:0)-U.uW.value)*e;U.uK.value+=((glow?1:0)-U.uK.value)*e;U.uI.value+=((fi?1:0)-U.uI.value)*e;if(FB3)FB3.visible=U.uI.value>.01&&!cell;if(TH3)TH3.visible=cell==='cell'}
  for(let i=0;i<7;i++)U.uL.value[i]+=(vis(i)-U.uL.value[i])*e;
- U.uG.value=Math.max(0,Math.min(1,(U.uM.value-.72)/.28));glowHeart();if(mic){if(!micro3()){tick();return}}else if(R){place();const q=bq.material.uniforms;q.a.value=W/Hh;q.k.value+=((cell?.22:B.classList.contains('open')?.14:NB)-q.k.value)*e;q.o.value.set(Math.sin(C.yaw)*.02,-C.pit*.02);R.render(scene,cam)}else if(!soft.draw()){tick();return}bloom();tick()}
+ U.uG.value=Math.max(0,Math.min(1,(U.uM.value-.72)/.28));glowHeart();if(mic){if(!micro3()){tick();return}}else if(R){place();const q=bq.material.uniforms;q.a.value=W/Hh;{const c=B.classList,pre=c.contains('pre'),op=c.contains('open');q.t.value=bgTex(cell==='cell');q.k.value+=((cell?.22:pre?.95:c.contains('focus')?.2:op?.36:.72)-q.k.value)*e*.6;q.h.value+=((pre||op||cell?0:1)-q.h.value)*e*.6;q.l.value+=((pre&&W>760?1:0)-q.l.value)*e*.6;q.o.value.x+=(Math.sin(C.yaw)*.014+mpx*.02-q.o.value.x)*e*.3;q.o.value.y+=(-C.pit*.014-mpy*.02-q.o.value.y)*e*.3;}R.render(scene,cam)}else if(!soft.draw()){tick();return}bloom();tick()}
 /* close-ups: live 3D with WebGL, a still picture without it */
 const pic={};let pk='',cvm='',cvn=0;
 function glowHeart(){if(!HG||!ME)return;const h=HG.c||(HG.c=(g=>{if(!g)return null;const s=[0,0,0];for(let i=g.vo;i<g.vo+g.vk;i++)for(let e=0;e<3;e++)s[e]+=ME.P[3*i+e]/g.vk;return s})(ME.parts.find(g=>g.p.n=='Wall of heart')));if(!h)return;const t=calm?0:U.uT.value%1.15,b=Math.exp(-Math.pow((t-.12)*11,2))+.55*Math.exp(-Math.pow((t-.42)*10,2)),v=cell?0:Math.max(0,1-U.uF.value*1.6)*U.uG.value*Math.min(1,U.uL.value[3]+.15);HG.forEach((m,i)=>{m.position.set(h[0],h[1],h[2]+.1);m.scale.setScalar(m.userData.k*(1+b*(i?.10:.16)));m.material.opacity=v*(i?.20+.10*b:.50+.32*b);m.visible=v>.01})}
@@ -354,7 +361,7 @@ const soft=(()=>{let ctx,img,px,p32,bg,w,h,k=1,kq=1,skip=1,slow=0,key='',lum=new
  for(let i=0;i<N;i++)lum[i]=Math.pow(A.aX[i],3);
  const ker=[];let hi=false,rest=0;const cfg={};for(let R2=1;R2<=16;R2++){const rad=R2/2,m=Math.ceil(rad),a=[];for(let y=-m;y<=m;y++)for(let x=-m;x<=m;x++){const d=Math.hypot(x,y)/(rad+.35);if(d<1){const t=Math.min(1,(1-d)/.75);a.push(x,y,t*t*(3-2*t))}}ker.push(a)}
  function size(){const c=$('gl'),pr=devicePixelRatio||1;k=hi?Math.min(pr,2,Math.sqrt(4.5e6/(W*Hh))):Math.min(Math.min(pr,1.6),Math.sqrt(1.7e6/(W*Hh)))*kq;const id=W+'x'+Hh+'@'+k.toFixed(3),q0=cfg[hi];if(q0&&q0.id==id){c.width=w=q0.w;c.height=h=q0.h;ctx=c.getContext('2d',{alpha:false});({bg,img,px,p32}=q0);key='';return}w=c.width=Math.max(2,Math.round(W*k));h=c.height=Math.max(2,Math.round(Hh*k));ctx=c.getContext('2d',{alpha:false});
-  ctx.fillStyle='#04030a';ctx.fillRect(0,0,w,h);if(nim.complete&&nim.naturalWidth){const z=Math.max(w/nim.naturalWidth,h/nim.naturalHeight),a=nim.naturalWidth*z,b=nim.naturalHeight*z;ctx.globalAlpha=NB;ctx.drawImage(nim,(w-a)/2,(h-b)/2,a,b);ctx.globalAlpha=1}
+  ctx.fillStyle='#000';ctx.fillRect(0,0,w,h);
   bg=new Uint32Array(ctx.getImageData(0,0,w,h).data.buffer.slice(0));img=ctx.createImageData(w,h);px=img.data;p32=new Uint32Array(px.buffer);key='';cfg[hi]={id,w,h,bg,img,px,p32}}
  const mix=(a,b,t)=>a+(b-a)*t,cl=x=>x<0?0:x>1?1:x,ss=x=>{x=cl(x);return x*x*(3-2*x)};
  let vx,vy,vz,vr,vg,vb,zb;
@@ -402,7 +409,7 @@ const soft=(()=>{let ctx,img,px,p32,bg,w,h,k=1,kq=1,skip=1,slow=0,key='',lum=new
     if(m>0){const fc=(Nn[j]*v.bx+Nn[j+1]*v.by+Nn[j+2]*v.bz)/127,fr=fc>0;
      if(L==0){const q=1-Math.min(1,fc<0?-fc:fc);rim=q*q;a=.1+1.15*rim+(fr?.2:0)}else a=L==1?(fr?.8:.16):L==2?(fr?.85:.05):L==3?(fr?.42:.06):0;const sk=ln&&x0>.982;if(ln)a=((L==5?.3:L==4?.32:L==6?.3:.5)+(sk?.5:0))*mix(1,L==5?.27:L==4?.34:.56,ss((wz-8)/22));else a*=1-G2;
      a*=la*sv*mix(1,.11,F*(1-Math.min(1,hx*2)));if(hh){const q=F*(ln?.95:L==0?.16:0)*sv;if(q>a)a=q}}
-    if(m<1)a=mix(.3+.7*big,a,m);
+    if(m<1)a=mix((.3+.7*big)*Math.min(1,M/.16),a,m);
     let r,g,b;if(m>0){if(L==0){const q=rim*x0;r=51+153*q;g=184+71*q;b=209+46*q}else{r=Cc[j];g=Cc[j+1];b=Cc[j+2]}}else r=g=b=0;
     if(m<1){const q=lum[i];r=mix(46+145*q,r,m);g=mix(158+89*q,g,m);b=mix(184+71*q,b,m)}
     if(ln&&m>0&&(hh||x0>.982)){const q=Math.max(hh?F*.3:0,x0>.982?.7*m:0);r+=(255-r)*q;g+=(255-g)*q;b+=(255-b)*q}
