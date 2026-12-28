@@ -174,7 +174,8 @@ details dl{margin:0 0 18px}details dt:first-child{margin-top:0}
 <aside id="panel" class="glass" aria-label="Study panel"><div id="bar"><button id="back">Back</button><button id="close">Close</button></div><div id="body" tabindex="-1"></div></aside>
 
 <script src="three.min.js"></script>
-<script src="figs.js?v=be208e44"></script>
+<script src="figs.js?v=cd34ff1f"></script>
+<script src="chap.js?v=39fdb499"></script>
 <script src="scenes.js?v=2c3f20a9"></script>
 <script>
 {
@@ -485,7 +486,7 @@ const zl=(k,t)=>`<a class="go2" href="#${k}"><b>${t}</b><span>${R?'A 3D close-up
 {const L=$('look').children;[...L].forEach((b,i)=>b.onclick=()=>{scan=i==1;fibre=i==2;[...L].forEach((x,j)=>x.setAttribute('aria-pressed',i==j))});if(!R)$('look').remove()}
 $('cap').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.h)};
 function mbbs(){if(ready){light(null);home()}show(`<h2>MBBS course</h2><p class="sub">Subjects by year, following the NMC 2024 curriculum. The number is how many topics are here so far.</p>${YEARS.map(y=>`<section class="yr${me.dep==y.id?' my':''}" id="${y.id}"><h3>${y.n}</h3><p class="sub">${y.t}</p>${y.s?`<div class="chips">${y.s.map(slink).join('')}</div>`:y.g.map(([t,l])=>`<p class="sub" style="margin-top:14px">${t}</p><div class="chips">${l.map(slink).join('')}</div>`).join('')}</section>`).join('')}<p class="note">Revision notes, not a replacement for textbooks. Laws, programmes and treatment change, so check the latest official documents.</p>`,1);const y=me.dep&&me.dep!='y1'&&$(me.dep);if(y)y.scrollIntoView({block:'start'})}
-const DEEP=["cardiac-cycle", "cardiac-output", "ecg-basis", "blood-pressure-regulation", "shock-physiology"],HL={'cardiac-cycle':'heart','cardiac-output':'heart','ecg-basis':'cardiac-conduction-system','blood-pressure-regulation':'common-carotid-artery','shock-physiology':'heart'};let deepD=null;
+const DEEP=["cardiac-cycle", "cardiac-output", "ecg-basis", "blood-pressure-regulation", "shock-physiology", "mechanics-of-breathing", "gas-exchange-and-transport", "control-of-breathing", "glomerular-filtration", "tubular-function", "acid-base-balance", "micturition"],HL={"cardiac-cycle": "heart", "cardiac-output": "heart", "ecg-basis": "cardiac-conduction-system", "blood-pressure-regulation": "common-carotid-artery", "shock-physiology": "heart", "mechanics-of-breathing": "lungs", "gas-exchange-and-transport": "lungs", "control-of-breathing": "brainstem", "glomerular-filtration": "kidneys", "tubular-function": "kidneys", "acid-base-balance": "kidneys", "micturition": "urinary-bladder"};let deepD=null;
 const topic=e=>DEEP.includes(e.id.slice(2))?`<a class="full" href="#${e.id}">${esc(e.n)}<span>Full chapter</span></a>`:`<details><summary>${esc(e.n)}</summary>${fields(e)}</details>`;
 const TEETH=['incisors','canines','premolars','molars'];const partsOf=e=>new Set(parts.filter(p=>(p.m==e.id||e.id=='brain'&&BRAIN.includes(p.m)||e.id=='teeth'&&TEETH.includes(p.m))&&(!p.s||(p.s=='f')==!!me.sex)));
 let ctx={};
@@ -496,7 +497,7 @@ const views={
  t(id){const e=ent['t-'+id];if(!e)return mbbs();if(ready){const o=ent[HL[id]],set=o&&partsOf(o);if(set&&set.size){const g=light(set);fly(g,yawFor(g.c));G.d*=1.5}else if(HL[id]){const h=light(partsOf(ent.heart));fly(h,0);G.d*=1.5}else{light(null);home()}}
   const i=DEEP.indexOf(id),head=`<span class="kind">${esc(e.sub)}, ${esc(e.sec)}</span><h2>${esc(e.n)}</h2>`;if(i<0)return show(head+(TZ[e.id]?zl(...TZ[e.id]):'')+fields(e),1);
   const put=()=>{if(cur!='#t-'+id)return;const x=deepD.find(d=>d.id==id),lk=(k,t)=>k?`<a href="#t-${k}">${t}${esc(ent['t-'+k].n)}</a>`:'<span></span>';show(`<div class="dp">${head}${x.html}<div class="nx">${lk(DEEP[i-1],'Previous: ')}${lk(DEEP[i+1],'Next: ')}</div><p class="note">For study only. Not yet reviewed by a teacher. Compare with your textbook.</p></div>`,1);figs.mount($('body'));if(HL[id])shift()};
-  if(deepD)put();else{show(head+'<p class="sub">Opening the chapter</p>',1);get('deep.json?v=3203d0f1',()=>{}).then(j=>{deepD=j;put()}).catch(()=>{if(cur=='#t-'+id)$('body').insertAdjacentHTML('beforeend','<p>The chapter could not load. Check your connection and open it again.</p>')})}},
+  if(deepD)put();else{show(head+'<p class="sub">Opening the chapter</p>',1);get('deep.json?v=00a4ebdd',()=>{}).then(j=>{deepD=j;put()}).catch(()=>{if(cur=='#t-'+id)$('body').insertAdjacentHTML('beforeend','<p>The chapter could not load. Check your connection and open it again.</p>')})}},
  s(id){const all=E.filter(e=>e.sub&&sid(e.sub)==id);if(!all.length)return mbbs();if(ready){light(null);home()}const y=YEARS.find(y=>(y.s||[]).includes(all[0].sub)),secs=[...new Set(all.map(e=>e.sec))];
   const body=id=='anatomy'?`<h4 class="sec">In the 3D body</h4>`+PLURAL.map(([t,l])=>{const x=E.filter(e=>e.t==t);return`<details><summary>${l} (${x.length})</summary><div style="padding-bottom:16px">${chips(x)}</div></details>`}).join(''):'';
   show(`<span class="kind">MBBS ${y?y.n:''}</span><h2>${esc(all[0].sub)}</h2><p class="sub">${all.length} topics in ${secs.length} sections. Tap a topic to open it.</p>${secs.map(s=>`<h4 class="sec">${esc(s)}</h4>`+all.filter(e=>e.sec==s).map(topic).join('')).join('')}${body}<p class="note">For study only. Check against your textbook, current guidelines and Indian law.</p>`,1)},
