@@ -107,7 +107,7 @@ h4{color:var(--fg);font-weight:500;letter-spacing:1.1px;font-size:11.5px}
 .tabs{background:#12121cd9;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}.tabs button{box-shadow:none;padding:12px 2px}.tabs button.on{color:#fff;box-shadow:inset 0 -2px #7d74ff}
 .card{border-radius:12px;box-shadow:inset 0 1px 0 #ffffff1c}
 .box{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:inset 0 1px 0 #ffffff24}.box h4{margin:0 0 6px}
-.box label{display:block;color:var(--mut);font-size:12px;margin:9px 0 4px}.box .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.box label.ck{display:flex;gap:8px;align-items:center}.box .go{width:100%;margin-top:10px}
+.box label{display:block;color:var(--mut);font-size:12px;margin:9px 0 4px}.box .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.box label.ck{display:flex;gap:8px;align-items:center}.box .go{width:100%;margin-top:10px}.box output{float:right;color:var(--fg)}#cw{max-height:220px;overflow:auto;line-height:2;margin-top:8px}#cw button{padding:2px 5px;margin:0 1px;min-height:0;background:none;border:0;box-shadow:none;font-size:14px}#cw button[aria-pressed=true]{text-decoration:line-through;text-decoration-color:#ff8f9e;color:var(--mut)}
 #ruler{background:#12121c59}.tick{color:#c9c6dc}.tick{border-color:#ffffff33}#labels div,.rowbg{border-color:#ffffff12}.rowbg:nth-child(odd){background:#ffffff08}#labels{border-color:#ffffff1c}
 #tc{color:#fff}
 .clip{border-radius:10px;border:1px solid #ffffff3b;box-shadow:inset 0 1px 0 #ffffff4d}.clip.sel{border:2px solid #fff;box-shadow:0 0 18px #8a6bff99}
@@ -175,10 +175,29 @@ body.mL #left,body.mR #right{display:block}
       <div class="box"><h4>Text to audio</h4>
         <div class="note">Type your lines. The voice is added at the playhead.</div>
         <label for="vText">Text</label><textarea id="vText" rows="5" maxlength="3000" placeholder="Welcome to our store. Today everything is half price."></textarea>
-        <div class="r2"><div><label for="vVoice">Voice</label><select id="vVoice"><option value="af_heart">English, woman</option><option value="am_michael">English, man</option><option value="hf_alpha">Hindi, woman 1</option><option value="hf_beta">Hindi, woman 2</option><option value="hm_omega">Hindi, man</option></select></div>
-        <div><label for="vSpeed">Pace</label><select id="vSpeed"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option><option value="1.3">Faster</option></select></div></div>
+        <label for="vVoice">Voice</label><select id="vVoice"></select>
+        <div class="r2"><div><label for="vType">Type</label><select id="vType"></select></div><div><label for="vAge">Age</label><select id="vAge"></select></div></div>
+        <label for="vPace">Speed <output></output></label><input type="range" id="vPace" data-u="x" min="0.7" max="1.5" step="0.05" value="1">
+        <label for="vPitch">Pitch <output></output></label><input type="range" id="vPitch" min="-6" max="6" step="0.5" value="0">
+        <label for="vRest">Pauses <output></output></label><input type="range" id="vRest" data-u="x" min="0" max="2.5" step="0.1" value="1">
         <label class="ck"><input type="checkbox" id="vCap" checked> Add captions too</label>
         <button class="pri go" id="bTTS">Create voice</button>
+      </div>
+      <div class="box"><h4>Change a voice</h4>
+        <div class="note">Select a voice, audio or video clip. You can change it again or go back at any time.</div>
+        <label for="xPitch">Pitch <output></output></label><input type="range" id="xPitch" min="-6" max="6" step="0.5" value="0">
+        <div id="xSpeedW"><label for="xSpeed">Speed <output></output></label><input type="range" id="xSpeed" data-u="x" min="0.6" max="1.8" step="0.05" value="1"></div>
+        <label for="xFx">Effect</label><select id="xFx"></select>
+        <label class="ck"><input type="checkbox" id="xNoise"> Remove background noise</label>
+        <label class="ck"><input type="checkbox" id="xClear"> Clearer speech</label>
+        <label class="ck"><input type="checkbox" id="xEven" checked> Even volume</label>
+        <button class="pri go" id="bVox">Apply to clip</button><button id="bVoxOff" style="width:100%;margin-top:6px" disabled>Use the original sound</button>
+      </div>
+      <div class="box"><h4>Cut by words</h4>
+        <div class="note">Select a clip with speech in Hindi, Hinglish or English. Tap words to cross them out, then cut them from the clip.</div>
+        <button id="bWords" style="width:100%">Show the words</button>
+        <div id="cwW" hidden><div id="cw"></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button id="cwUm">Cross out um and uh</button></div>
+        <label class="ck"><input type="checkbox" id="cwP"> Shorten long pauses too</label><button class="pri go" id="cwGo">Cut from the clip</button></div>
       </div>
       <div class="note">Runs on this device. Your audio and text are not uploaded. The first use loads 80 to 110 MB for each tool, so use Wi-Fi.</div>
     </div>
@@ -294,9 +313,9 @@ async function demoBeat(){
 }
 
 /* =============== media import =============== */
-async function importFile(f){
+async function importFile(f,part){ // part: a helper sound that belongs to a clip, not shown in the media list
   const kind=f.type.startsWith('video')?'video':f.type.startsWith('audio')?'audio':'image';
-  const m={id:uid(),kind,name:f.name,url:URL.createObjectURL(f),dur:4,w:0,h:0,blob:f};media[m.id]=m;
+  const m={id:uid(),kind,name:f.name,url:URL.createObjectURL(f),dur:4,w:0,h:0,blob:f,part};media[m.id]=m;
   if(kind==='image'){const im=new Image();im.src=m.url;await im.decode().catch(()=>{});m.img=im;m.w=im.naturalWidth;m.h=im.naturalHeight;m.thumb=m.url;}
   else{
     const e=document.createElement(kind==='video'?'video':'audio');e.preload='metadata';e.src=m.url;
@@ -312,7 +331,7 @@ async function importFile(f){
   await saveMedia(m);renderMedia();return m;
 }
 function renderMedia(){
-  $('#mlist').innerHTML=Object.values(media).map(m=>`<div class="card"><div class="th" style="${m.thumb?`background-image:url(${m.thumb})`:''}">${m.kind==='audio'?'🎵':''}</div><div class="nm">${esc(m.name)} · ${m.dur.toFixed(1)}s</div><div class="ab"><button data-addm="${m.id}">＋ Add</button>${m.kind!=='audio'?`<button data-ovm="${m.id}">Overlay</button>`:''}</div></div>`).join('')||'<div class="note" style="grid-column:1/3">No media yet. Import a file, or try "Make demo beat" or a background.</div>';
+  $('#mlist').innerHTML=Object.values(media).filter(m=>!m.part).map(m=>`<div class="card"><div class="th" style="${m.thumb?`background-image:url(${m.thumb})`:''}">${m.kind==='audio'?'🎵':''}</div><div class="nm">${esc(m.name)} · ${m.dur.toFixed(1)}s</div><div class="ab"><button data-addm="${m.id}">＋ Add</button>${m.kind!=='audio'?`<button data-ovm="${m.id}">Overlay</button>`:''}</div></div>`).join('')||'<div class="note" style="grid-column:1/3">No media yet. Import a file, or try "Make demo beat" or a background.</div>';
 }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function mainEnd(row){return P.clips.filter(c=>c.row===row).reduce((m,c)=>Math.max(m,c.start+c.dur),0);}
@@ -766,8 +785,8 @@ let DB=null,pid=null,saved='';
 const rq=r=>new Promise((a,b)=>{r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error);});
 const store=(n,w)=>DB.transaction(n,w?'readwrite':'readonly').objectStore(n);
 const state=()=>JSON.stringify({name:P.name,s:snap()});
-async function saveMedia(m){if(!DB)return;const {id,kind,name,dur,w,h,thumb,blob}=m;
-  try{await rq(store('media',1).put({id,pid,kind,name,dur,w,h,thumb:kind==='video'?thumb:null,blob}));}catch(e){$('#exst').textContent='⚠ File not saved (storage full?)';}}
+async function saveMedia(m){if(!DB)return;const {id,kind,name,dur,w,h,thumb,blob,part}=m;
+  try{await rq(store('media',1).put({id,pid,kind,name,dur,w,h,thumb:kind==='video'?thumb:null,blob,part}));}catch(e){$('#exst').textContent='⚠ File not saved (storage full?)';}}
 async function saveProject(){if(!DB||!pid)return;const s=state();if(s===saved)return;
   try{await rq(store('projects',1).put({id:pid,name:P.name,updated:Date.now(),data:snap()}));saved=s;if(!exporting)$('#exst').textContent='Saved ✓';}catch(e){$('#exst').textContent='⚠ Project not saved';}}
 async function listProjects(){const l=(await rq(store('projects').getAll())).sort((a,b)=>b.updated-a.updated);
@@ -899,15 +918,74 @@ async function textToAudio(){
   if(busy||exporting||VR)return;const text=$('#vText').value.trim(),voice=$('#vVoice').value,hi=voice[0]==='h',dev=/[\u0900-\u097F]/.test(text);
   if(!text){toast('Type some text first');$('#vText').focus();return;}
   if(hi&&!dev){toast('For a Hindi voice, type in Hindi letters: नमस्ते');return;}if(!hi&&dev){toast('Choose a Hindi voice for this text');return;}
-  const at=time;let tick=0;busyOpen('Starting the voice');
+  const at=time,type=$('#vType').value,pitch=+$('#vPitch').value;let tick=0;busyOpen('Starting the voice');
   try{
-    const r=await speech({t:'tts',text,voice,speed:+$('#vSpeed').value},[],d=>{if(d.t==='load')return loadMsg(d);clearInterval(tick);const t0=performance.now();tick=setInterval(()=>{if(busy)busyStep('Creating the voice',Math.min(.99,d.p+(1-Math.exp((t0-performance.now())/(text.length*d.k*130)))*d.k));},200);busyStep('Creating the voice',d.p);});
-    const n=Object.values(media).filter(m=>m.name.startsWith('AI voice')).length+1,m=await importFile(new File([wav(r.pcm,r.sr)],'AI voice '+n+'.wav',{type:'audio/wav'}));
-    checkpoint();const c=newClip({type:'audio',row:3,start:at,dur:m.dur,media:m.id,text:m.name});P.clips.push(c);
+    const V=await VOX,D=await DSP,r=await V.speak(m=>speech(m,[],d=>{if(d.t==='load')return loadMsg(d);clearInterval(tick);const t0=performance.now();tick=setInterval(()=>{if(busy)busyStep('Creating the voice',Math.min(.99,d.p+(1-Math.exp((t0-performance.now())/(text.length*d.k*130)))*d.k));},200);busyStep('Creating the voice',d.p);}),
+      {text,voice,type,age:$('#vAge').value,pace:+$('#vPace').value,pause:+$('#vRest').value});
+    clearInterval(tick);busyStep('Finishing the sound',.99);const set={...V.FLAT,...r.type.set};set.pitch+=pitch;const raw=r.type.air?D.whisper(r.pcm,V.SR):r.pcm,out=await voxRender(raw,set);
+    const n=Object.values(media).filter(m=>/^AI voice \d+\.wav$/.test(m.name)).length+1,base=await importFile(new File([wav(raw,V.SR)],'AI voice base.wav',{type:'audio/wav'}),1),m=await importFile(new File([wav(out,V.SR)],'AI voice '+n+'.wav',{type:'audio/wav'}));
+    checkpoint();const c=newClip({type:'audio',row:3,start:at,dur:m.dur,media:m.id,text:m.name,vo:{base:base.id,set}});P.clips.push(c);
     if($('#vCap').checked)addCaps(r.segs.map(x=>({text:x.text,a:at+x.a,b:at+x.b})),+$('#sWords').value,c.id);
     sel=c.id;renderAll();toast('Voice added to the Audio row');
   }catch(e){toast(e.message);}clearInterval(tick);busyClose();
 }
+/* ---- voice sound: pitch, speed, effects. Always worked out again from the first sound, so nothing is lost ---- */
+const VOX=import(new URL('speech/voice.js',location.href)),DSP=import(new URL('speech/dsp.js',location.href));
+VOX.then(V=>{V.fillVoices($('#vVoice'),$('#vType'),$('#vAge'));for(const [k,n] of Object.entries(V.FX))$('#xFx').append(new Option(n,k));});
+const outs=()=>$('#t4').querySelectorAll('input[type=range]').forEach(e=>{const o=$(`label[for=${e.id}] output`),v=+e.value;o.textContent=e.dataset.u?v.toFixed(2).replace(/0$/,'')+'x':(v>0?'+':'')+v;});
+$('#t4').addEventListener('input',outs);outs();paintR($('#t4'));
+async function voxRender(pcm,set){
+  const V=await VOX,w=new Worker(new URL('speech/render.js',location.href),{type:'module'});
+  try{const x=await new Promise((ok,no)=>{if(busy)busy.stop=()=>no(new Error('Cancelled'));w.onerror=()=>no(new Error('The sound tool could not start in this browser'));w.onmessage=({data:d})=>d.err?no(new Error(d.err)):ok(d.x);
+    w.postMessage({pcm,sr:V.SR});w.postMessage({id:1,noise:set.noise?.7:0,keep:[[0,pcm.length/V.SR]],pitch:set.pitch+(set.fx==='deep'?-3:0),speed:set.speed});});return await V.effects(x,set);}finally{w.terminate();if(busy)busy.stop=null;}
+}
+const soundClip=()=>{const c=sel&&getClip(sel);return c&&(c.type==='audio'||c.type==='video')?c:null;};
+let voxFor;function voxShow(){const c=soundClip(),k=c?c.id+c.media+(c.vo?JSON.stringify(c.vo.set):''):'';if(k===voxFor)return;voxFor=k;const s=c&&c.vo?c.vo.set:{pitch:0,speed:1,fx:'none',noise:false,clear:false,even:true};
+  $('#xPitch').value=s.pitch;$('#xSpeed').value=s.speed;$('#xFx').value=s.fx;$('#xNoise').checked=s.noise;$('#xClear').checked=s.clear;$('#xEven').checked=s.even;$('#xSpeedW').hidden=!!c&&c.type==='video';$('#bVoxOff').disabled=!(c&&c.vo);outs();paintR($('#t4'));}
+async function changeVoice(){
+  if(busy||exporting||VR)return;const c=soundClip();if(!c){toast('Select a voice, audio or video clip first');return;}
+  const set={pitch:+$('#xPitch').value,speed:c.type==='video'?1:+$('#xSpeed').value,fx:$('#xFx').value,noise:$('#xNoise').checked,clear:$('#xClear').checked,even:$('#xEven').checked};
+  busyOpen('Changing the voice');
+  try{
+    const V=await VOX,src=media[c.vo?c.vo.base:c.media],buf=src&&await getBuf(src);if(!buf)throw new Error('This clip has no sound');if(buf.duration>600)throw new Error('This clip is longer than 10 minutes. Trim and export it first');
+    busyStep('Changing the voice',.2);const oc=new OfflineAudioContext(1,Math.ceil(buf.duration*V.SR),V.SR),b=oc.createBufferSource();b.buffer=buf;b.connect(oc.destination);b.start();
+    const out=await voxRender((await oc.startRendering()).getChannelData(0).slice(),set);busyStep('Changing the voice',.9);
+    const m=await importFile(new File([wav(out,V.SR)],'Changed voice.wav',{type:'audio/wav'}),1);if(!getClip(c.id))throw new Error('The clip is no longer there');checkpoint();
+    if(c.type==='video'){ // the picture stays as it is; its new sound goes on the Audio row
+      const a=newClip({type:'audio',row:3,start:c.start,dur:c.dur,in:c.in,speed:c.speed,vol:c.vol,fadeIn:c.fadeIn,fadeOut:c.fadeOut,media:m.id,text:'Voice of '+c.text,vo:{base:c.media,set}});c.vol=0;P.clips.push(a);sel=a.id;
+    }else{const k=(c.vo?c.vo.set.speed:1)/set.speed;P.clips.forEach(x=>{if(x.capOf===c.id){x.start=c.start+(x.start-c.start)*k;x.dur*=k;}});c.vo={base:src.id,set};c.media=m.id;c.in*=k;c.dur*=k;}
+    renderAll();toast('Voice changed');
+  }catch(e){toast(e.message);}busyClose();
+}
+function voiceOriginal(){const c=soundClip();if(!c||!c.vo)return;checkpoint();const k=c.vo.set.speed;P.clips.forEach(x=>{if(x.capOf===c.id){x.start=c.start+(x.start-c.start)*k;x.dur*=k;}});c.media=c.vo.base;c.in*=k;c.dur*=k;c.vo=null;renderAll();toast('Original sound is back');}
+/* ---- cut by words ---- */
+let CW=null;
+async function showWords(){
+  if(busy||exporting||VR)return;const c=soundClip();if(!c){toast('Select a clip with speech first');return;}
+  busyOpen('Reading the audio');
+  try{const buf=await getBuf(media[c.media]);if(!buf)throw new Error('This clip has no sound');const len=Math.min(c.dur*c.speed,buf.duration-c.in);if(len<=.1)throw new Error('This clip has no sound');
+    const pcm=await mono16k(buf,c.in,len),copy=pcm.slice(),r=await speech({t:'stt',pcm:copy,lang:'hindi'},[copy.buffer],d=>d.t==='load'?loadMsg(d):busyStep('Listening to the audio',d.p));
+    const ws=r.segs.map(x=>({t:x.text.trim(),a:clamp(x.a,0,len),b:clamp(x.b,0,len),cut:false})).filter(x=>x.t);if(!ws.length)throw new Error('No speech found in this clip');ws.forEach((x,i)=>{if(i&&x.a<ws[i-1].b)x.a=ws[i-1].b;if(x.b<=x.a)x.b=Math.min(len,x.a+.05);});
+    CW={id:c.id,key:cwKey(c),pcm,len,ws};drawWords();toast(ws.length+' words found');
+  }catch(e){toast(e.message);}busyClose();
+}
+const cwKey=c=>[c.media,c.in,c.dur,c.speed].join();
+function drawWords(){$('#cwW').hidden=!CW;$('#cw').innerHTML=CW?CW.ws.map((w,i)=>`<button data-w="${i}" aria-pressed="${w.cut}">${esc(w.t)}</button>`).join(' '):'';}
+$('#cw').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const w=CW.ws[+b.dataset.w];w.cut=!w.cut;b.setAttribute('aria-pressed',w.cut);};
+$('#cwUm').onclick=()=>{let n=0;CW.ws.forEach(w=>{if(!w.cut&&/^(u+m+|u+h+m*|h+m+|m{2,}|e+r+m*|a+h+)$/i.test(w.t.replace(/[^\p{L}\p{M}]/gu,''))){w.cut=true;n++;}});drawWords();toast(n?n+' crossed out':'No um or uh found');};
+async function cutWords(){
+  const c=CW&&getClip(CW.id);if(!c||cwKey(c)!==CW.key){CW=null;drawWords();toast('The clip has changed. Show the words again');return;}
+  const {quiet,speechParts}=await DSP,w=CW.ws,D=CW.len,cuts=[],q=t=>quiet(CW.pcm,16000,t);
+  for(let i=0;i<w.length;i++)if(w[i].cut){let j=i;while(j+1<w.length&&w[j+1].cut)j++;const a=i?q((w[i-1].b+w[i].a)/2):Math.max(0,w[i].a-.03),b=j<w.length-1?q((w[j].b+w[j+1].a)/2):Math.min(D,w[j].b+.1);if(b>a)cuts.push([a,b]);i=j;}
+  if($('#cwP').checked){let p=0;for(const [a,b] of [...speechParts(CW.pcm,16000),[D,D]]){if(a-p>.45)cuts.push([p?p+.14:0,a>=D?D-.05:a-.12]);p=b;}}
+  cuts.sort((x,y)=>x[0]-y[0]);const keep=[];let p=0;for(const [a,b] of cuts){if(a-p>.06)keep.push([p,a]);p=Math.max(p,b);}if(D-p>.06)keep.push([p,D]);
+  if(!cuts.length){toast('Tap the words you want to cut first');return;}if(!keep.length){toast('This would cut the whole clip. Delete the clip instead');return;}
+  checkpoint();const sp=c.speed,end=c.start+c.dur,to=t=>{let o=0;for(const [a,b] of keep){if(t<=a)break;o+=Math.min(t,b)-a;if(t<=b)break;}return c.start+o/sp;};let o=c.start;
+  const parts=keep.map(([a,b],i)=>{const n=JSON.parse(JSON.stringify(c)),last=i===keep.length-1;if(i)n.id=uid();n.start=o;n.in=c.in+a;n.dur=(b-a)/sp;n.kf=shiftKf(c.kf,a/sp);if(i){n.fadeIn=0;n.tin='none';}if(!last){n.fadeOut=0;n.tout='none';}o+=n.dur;return n;}),gone=end-o,first=c.start;
+  P.clips=P.clips.flatMap(x=>{if(x.id===c.id)return parts;if(x.capOf===c.id){const a=(x.start-first)*sp,b=a+x.dur*sp,m=(a+b)/2;if(!keep.some(k=>m>=k[0]&&m<=k[1]))return [];const s=to(a);x.dur=Math.max(.1,to(b)-s);x.start=s;return [x];}if(x.row===c.row&&x.start>=end-.01)x.start-=gone;return [x];});
+  CW=null;drawWords();sel=parts[0].id;renderAll();toast('Cut. The clip is '+gone.toFixed(1)+' s shorter');
+}
+$('#bWords').onclick=showWords;$('#cwGo').onclick=cutWords;$('#bVox').onclick=changeVoice;$('#bVoxOff').onclick=voiceOriginal;setInterval(voxShow,250);
 $('#bSTT').onclick=audioToText;$('#bTTS').onclick=textToAudio;
 $('#bCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#sOut').value);toast('Text copied');}catch(e){$('#sOut').select();toast('Press Ctrl+C or Cmd+C to copy');}};
 

@@ -31,4 +31,10 @@ function num(n){if(n<100)return D[n];for(const [k,w] of [[1e7,'करोड़']
 export const spell=t=>t.replace(/[०-९]/g,x=>x.charCodeAt(0)-0x966).replace(/(\d),(?=\d)/g,'$1').replace(/₹\s*(\d+)/g,'$1 रुपये').replace(/(\d+)\s*%/g,'$1 प्रतिशत')
   .replace(/(\d+)\.(\d+)/g,(m,a,b)=>a+' दशमलव '+[...b].join(' ')).replace(/\d+/g,m=>m.length>9?[...m].map(x=>D[+x]).join(' '):num(+m));
 // words in Latin letters go to the English rules
-export async function phrase(t,english){const o=[];for(const w of t.trim().split(/\s+/))if(w)o.push(/[\u0900-\u097F]/.test(w)?word(w.replace(/[^\u0900-\u097F]/g,'')):(await english(w)).join(' ').replace(/tʃ/g,'ʧ').replace(/dʒ/g,'ʤ'));return o.join(' ');}
+// Small words lean on the word before them, as in natural speech: no stress and no gap ("dukaan ko", not "dukaan, ko")
+const LEAN=new Set('का की के को में से पर ने तक है हैं हूँ हूं हो था थी थे थीं ही भी तो लिए वाला वाली वाले जी'.split(' '));
+const SOFT=new Set('रहा रही रहे गया गई गए दिया दी दिए लिया ली कि और या जो यह वह ये वो एक न ना मैं हम आप तुम इस उस इन उन'.split(' ')); // unstressed, but a word of their own
+export async function phrase(t,english){let o='';for(const w of t.trim().split(/\s+/)){if(!w)continue;let p,lean=false;
+    if(/[\u0900-\u097F]/.test(w)){const k=w.replace(/[^\u0900-\u097F]/g,'');p=word(k);lean=!!o&&LEAN.has(k);if(lean||SOFT.has(k))p=p.replace('ˈ','');}
+    else p=(await english(w)).join(' ').replace(/tʃ/g,'ʧ').replace(/dʒ/g,'ʤ');
+    o+=(o&&!lean?' ':'')+p;}return o;}
