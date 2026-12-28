@@ -318,7 +318,9 @@ if(R){
  bq=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({depthWrite:false,depthTest:false,uniforms:{t:{value:null},k:{value:0},a:{value:1},o:{value:new THREE.Vector2},h:{value:0},l:{value:0}},vertexShader:`varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}`,
  fragmentShader:`varying vec2 u;uniform sampler2D t;uniform float k,a,h,l;uniform vec2 o;void main(){vec2 q=u-.5;if(a>1.6)q.y*=1.6/a;else q.x*=a/1.6;gl_FragColor=vec4(vec3(.016,.012,.039)*(1.-k)+texture2D(t,q*.93+.5+o).rgb*k*mix(1.,.30+.70*smoothstep(.03,.19,abs((u.x-.5)*min(a,1.6)/1.6)),h)*mix(1.,.12+.88*smoothstep(.18,.62,u.x),l),1.);}`}));bq.frustumCulled=false;bq.renderOrder=-10;bq.visible=false;scene.add(bq);
 }
-const dna=$('dna'),dtx={};let mpx=0,mpy=0;dna.src=innerWidth*Math.min(2,devicePixelRatio||1)>1100||innerWidth>760?'dna.mp4':'dna-s.mp4';
+const dtx={};let dna=$('dna'),mpx=0,mpy=0;dna.src='dna-s.mp4';
+/* the light film starts at once; the sharp one is fetched whole after the body has loaded and takes over at the same moment of the turn */
+function sharpDna(){if(calm||innerWidth<=760||navigator.connection&&navigator.connection.saveData)return;fetch('dna.mp4').then(r=>r.ok?r.blob():Promise.reject()).then(b=>{const v=dna.cloneNode(false);v.src=URL.createObjectURL(b);v.oncanplay=()=>{v.oncanplay=null;v.currentTime=(dna.currentTime+.12)%10;v.onseeked=()=>{v.onseeked=null;const go=()=>{const o=dna;dna=v;delete dtx.v;o.replaceWith(v);roll();setTimeout(()=>{o.removeAttribute('src');o.load()},300)};const q=v.play();q?q.then(go,go):go()}};v.load()}).catch(()=>{})}
 const roll=()=>{if(calm)return;const p=dna.play();if(p)p.catch(()=>{})};roll();for(const n of['pointerdown','keydown'])addEventListener(n,()=>{if(dna.paused)roll()},{passive:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden)roll()});
 addEventListener('pointermove',e=>{mpx=e.clientX/innerWidth-.5;mpy=e.clientY/innerHeight-.5},{passive:true});if(!R)document.body.classList.add('flat');
 /* background picture: the moving DNA, its first frame until the film is ready, neurones behind the nerve cell */
@@ -656,7 +658,7 @@ Promise.all([get('content.json?v=535a62f9',n=>{got.a=n;prog()}),get('body.json?v
  const skip=/^(skin|colon|pons|axis|atlas|lens|ribs?|teeth|pelvis|spinalis|brachium|insula|penis|vagina|white matter|eye|ear)$/i;
  for(const e of E)for(const n of[e.n,...e.al])if(n.length>4&&!skip.test(n)||/^(heart|lung|lungs|liver|femur|tibia|ulna)$/i.test(n))names[n.toLowerCase()]??=e.id;
  rx=new RegExp('\\b('+Object.keys(names).sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')s?\\b','gi');
- setBody(b,m);deps();$('load').hidden=true;setTimeout(frames,60);
+ setBody(b,m);deps();setTimeout(sharpDna,1500);$('load').hidden=true;setTimeout(frames,60);
  if(want||me.done){$('intro').hidden=me.done&&!want;begin()}
 }).catch(()=>{$('lt').textContent='The body could not load. Check your connection and reload the page.'});
 window.__t={step,soft,U,G,C,get ready(){return ready}};
