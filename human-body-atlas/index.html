@@ -188,7 +188,7 @@ details dl{margin:0 0 18px}details dt:first-child{margin-top:0}
 <script src="figs.js?v=cd34ff1f"></script>
 <script src="chap.js?v=cd25c863"></script>
 <script src="scenes.js?v=d470ad1d"></script>
-<script src="scenes2.js?v=f3059b4e"></script>
+<script src="scenes2.js?v=cbd3e33b"></script>
 <script src="cards.js?v=51910039"></script>
 <script>
 {
@@ -328,7 +328,7 @@ function step(dt){
  U.uG.value=Math.max(0,Math.min(1,(U.uM.value-.72)/.28));glowHeart();if(mic){if(!micro3()){tick();return}}else if(R){place();const q=bq.material.uniforms;q.a.value=W/Hh;q.k.value+=((cell?.22:B.classList.contains('open')?.14:NB)-q.k.value)*e;q.o.value.set(Math.sin(C.yaw)*.02,-C.pit*.02);R.render(scene,cam)}else if(!soft.draw()){tick();return}bloom();tick()}
 /* close-ups: live 3D with WebGL, a still picture without it */
 const pic={};let pk='',cvm='',cvn=0;
-function glowHeart(){if(!HG||!ME)return;const h=HG.c||(HG.c=(ME.parts.find(g=>g.p.n=='Wall of heart')||{p:{}}).p.c);if(!h)return;const t=calm?0:U.uT.value%1.15,b=Math.exp(-Math.pow((t-.12)*11,2))+.55*Math.exp(-Math.pow((t-.42)*10,2)),v=cell?0:Math.max(0,1-U.uF.value*1.6)*U.uG.value*Math.min(1,U.uL.value[3]+.15);HG.forEach((m,i)=>{m.position.set(h[0],h[1],h[2]+.1);m.scale.setScalar(m.userData.k*(1+b*(i?.10:.16)));m.material.opacity=v*(i?.20+.10*b:.50+.32*b);m.visible=v>.01})}
+function glowHeart(){if(!HG||!ME)return;const h=HG.c||(HG.c=(g=>{if(!g)return null;const s=[0,0,0];for(let i=g.vo;i<g.vo+g.vk;i++)for(let e=0;e<3;e++)s[e]+=ME.P[3*i+e]/g.vk;return s})(ME.parts.find(g=>g.p.n=='Wall of heart')));if(!h)return;const t=calm?0:U.uT.value%1.15,b=Math.exp(-Math.pow((t-.12)*11,2))+.55*Math.exp(-Math.pow((t-.42)*10,2)),v=cell?0:Math.max(0,1-U.uF.value*1.6)*U.uG.value*Math.min(1,U.uL.value[3]+.15);HG.forEach((m,i)=>{m.position.set(h[0],h[1],h[2]+.1);m.scale.setScalar(m.userData.k*(1+b*(i?.10:.16)));m.material.opacity=v*(i?.20+.10*b:.50+.32*b);m.visible=v>.01})}
 function micro3(){if(R){if(!ms3){if(!micro.has(mic)){const c=$('cov');if(cvm!=mic){cvm=mic;cvn=0;c.style.backgroundImage=`url(${mic}.jpg)`;c.className='on'}if(cvn++<4)return false}micro.body=ME;ms3=micro.get(mic,R);cvn=0;setTimeout(()=>{$('cov').className='';cvm=''},120)}const u=ms3.userData,t=calm?3:U.uT.value;u.now=t;{const x=C.d-SC[mic].cam.d;if(x>0){ms3.fog.near=u.fog[0]+x;ms3.fog.far=u.fog[1]+x}}for(const f of u.tick)f(t,calm);micro.size(ms3,Hh*R.getPixelRatio());place();micro.render(R,ms3,cam);if(LS&&u.live)for(const l of LS)if(u.live[l.id]){const p=u.live[l.id]();l.c=[p.x,p.y,p.z]}return true}
  const m=mic,im=pic[m]||(pic[m]=Object.assign(new Image,{src:m+'.jpg',onload(){pk=''}})),c=$('gl'),pr=Math.min(devicePixelRatio||1,2),w=Math.round(W*pr),h=Math.round(Hh*pr),M=SC[m].cam;C.yaw=G.yaw=M.yaw;C.pit=G.pit=M.pit;const k=[m,w,h,C.x,C.y,C.z,C.d,ox,oy].map(v=>v.toFixed?v.toFixed(3):v).join();if(k==pk)return false;pk=k;if(c.width!=w||c.height!=h){c.width=w;c.height=h}
  const x=c.getContext('2d',{alpha:false});x.fillStyle='#04030a';x.fillRect(0,0,w,h);if(!im.naturalWidth){pk='';return true}const v=view(),dx=M.x-C.x,dy=M.y-C.y,dz=M.z-C.z,z=v.f/C.d,q=z*M.d/(3.4874*1080/2),iw=im.naturalWidth*q,ih=im.naturalHeight*q,X=W/2-ox+(dx*v.rx+dz*v.rz)*z;let Y=Hh/2-oy-(dx*v.ux+dy*v.uy+dz*v.uz)*z;if(zoomed&&W>760&&ih>Hh)Y=Math.max(Hh-ih/2,Math.min(ih/2,Y));x.imageSmoothingQuality='high';x.drawImage(im,(X-iw/2)*pr,(Y-ih/2)*pr,iw*pr,ih*pr);
