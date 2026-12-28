@@ -1,5 +1,5 @@
 /* Sound for the site. Web Audio only. Nothing is created or loaded until sound is on.
-   Sound.page(hash, kind)  the page that is open now: kind is body, chapter, dept or list
+   Sound.page(hash, kind)  the page that is open now: kind is body, chapter, dept, list or login
    Sound.quiz(true|false)  call when a quiz starts and ends; the music fades out and back in */
 (()=>{
 const LEVEL={ambient:.25,focus:.18,intro:.35},FILE={ambient:'ambient.mp3',focus:'focus-music.mp3'},
@@ -23,12 +23,12 @@ function stopMusic(sec){const m=music;if(!m)return;music=null;const t=ctx.curren
 async function play(name,sec,after=0){if(music&&music.name==name)return;stopMusic(Math.min(sec,1.2));const my=turn,raw=await load(FILE[name]);if(!raw||my!=turn||!live||music)return;
  const b=seamless(raw),src=ctx.createBufferSource(),f=fader(duck.g,0),t=Math.max(ctx.currentTime+.02,after),off=(pos[name]||0)%b.duration;src.buffer=b;src.loop=true;src.connect(f.g);src.start(t,off);f.to(LEVEL[name],sec,t);music={name,src,f,t0:t,off,len:b.duration}}
 function stopIntro(sec=.6){const i=intro;if(!i)return false;intro=null;const t=ctx.currentTime;i.src.onended=null;if(t<i.t){try{i.src.stop()}catch{}i.src.disconnect();mark(i.dept,0);return true}i.f.to(0,sec);i.src.stop(t+sec+.02);busyTill=t+sec+.05;return true}
-async function open(dept){const my=turn,f=`intro-${INTRO[dept]||'common'}.mp3`,t0=ctx.currentTime;stopMusic(1);load(FILE.focus);const b=await load(f);if(my!=turn||!live)return;if(!b)return play('focus',3);
- const src=ctx.createBufferSource(),g=fader(duck.g,LEVEL.intro),t=Math.max(ctx.currentTime+.02,t0+1,busyTill);src.buffer=b;src.connect(g.g);src.start(t);intro={src,f:g,t,dept};mark(dept,1);src.onended=()=>{if(my==turn&&live){intro=null;play('focus',3)}}}
+async function open(dept){const my=turn,f=`intro-${INTRO[dept]||'common'}.mp3`,t0=ctx.currentTime,next=now.kind=='login'?'ambient':'focus';stopMusic(1);load(FILE[next]);const b=await load(f);if(my!=turn||!live)return;if(!b)return play(next,3);
+ const src=ctx.createBufferSource(),g=fader(duck.g,LEVEL.intro),t=Math.max(ctx.currentTime+.02,t0+1,busyTill);src.buffer=b;src.connect(g.g);src.start(t);intro={src,f:g,t,dept};mark(dept,1);src.onended=()=>{if(my==turn&&live){intro=null;play(next,3)}}}
 /* decide what this page should sound like */
 function apply(){if(!live)return;turn++;const cut=stopIntro(),{hash,kind}=now,d=hash.slice(3);if(quiz)return play(kind=='chapter'||kind=='dept'?'focus':'ambient',1.5);
- if(kind=='dept'&&!heard.has(d))return open(d);
- play(kind=='list'?(music?music.name:cut?'focus':'ambient'):kind=='body'?'ambient':'focus',cut?3:1.5,cut?busyTill:0)}
+ if(kind=='dept'&&!heard.has(d))return open(d);if(kind=='login'&&!heard.has('login'))return open('login');
+ play(kind=='list'?(music?music.name:cut?'focus':'ambient'):kind=='body'||kind=='login'?'ambient':'focus',cut?3:1.5,cut?busyTill:0)}
 
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function start(){if(!on)return;clearTimeout(offT);if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ctx=new C;master=fader(ctx.destination,0);duck=fader(master.g,quiz?0:1)}
@@ -42,7 +42,7 @@ const S=window.Sound={page(hash,kind){if(hash==now.hash&&kind==now.kind)return;n
 /* button and slider */
 const $=i=>document.getElementById(i),box=$('snd'),btn=$('sndB'),rng=$('sndV'),off=$('sndO'),msg=$('sndM');
 const small=()=>innerWidth<=760;
-function ui(){box.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'Sound is on':'Sound is off');btn.title=on?'Sound on':'Sound off';rng.value=Math.round(vol*100);rng.style.setProperty('--v',vol*100+'%');const b=blocked(),k=now.kind=='body'||now.kind=='list'?'ambient':'focus';box.classList.toggle('wait',!!b);msg.textContent=b?'Click anywhere to start':err[FILE[k]]?'Music could not load':'';msg.hidden=!msg.textContent||!on;fit()}
+function ui(){box.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'Sound is on':'Sound is off');btn.title=on?'Sound on':'Sound off';rng.value=Math.round(vol*100);rng.style.setProperty('--v',vol*100+'%');const b=blocked(),k=now.kind!='chapter'&&now.kind!='dept'?'ambient':'focus';box.classList.toggle('wait',!!b);msg.textContent=b?'Click anywhere to start':err[FILE[k]]?'Music could not load':'';msg.hidden=!msg.textContent||!on;fit()}
 function fit(){const p=$('sndP');p.style.marginLeft='';if(small()&&box.classList.contains('open')&&on)p.style.marginLeft=Math.min(0,innerWidth-12-p.getBoundingClientRect().right)+'px'}
 const set=v=>{on=v;ls('sound',v?'1':'0');ui();v?start():stop()};
 let armed=0;/* the click that unlocks the sound must not also switch it off */

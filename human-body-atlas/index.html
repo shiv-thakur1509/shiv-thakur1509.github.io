@@ -82,6 +82,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
 #sndM{position:absolute;left:0;top:calc(100% + 7px);white-space:nowrap;font-size:14px;color:#cfeef4;text-shadow:0 0 8px #000,0 0 4px #000}
 @media(max-width:760px){.focus #who{display:none}.on #sndP{display:none}.open.on #sndP{display:flex;position:absolute;left:0;top:calc(100% + 8px);padding:8px 8px 8px 16px;border-radius:14px;background:#111a2b;border:1px solid rgba(111,230,242,.45);box-shadow:0 12px 34px rgba(0,0,0,.6)}#sndO{display:block;min-height:44px;padding:0 14px;border-radius:10px;background:rgba(111,230,242,.16);white-space:nowrap;font-size:15px}#sndV{width:120px;height:44px}#snd.open #sndM{top:calc(100% + 76px)}}
 @media(prefers-reduced-motion:reduce){#snd .w{animation:none!important}}
+.pre #top{opacity:1!important;visibility:visible!important;z-index:7}.pre #who{display:none}
 #hint{position:fixed;z-index:3;right:max(16px,2vw);top:22px;margin:0;color:#b9d8de;font-size:15px;text-align:end;pointer-events:none;max-width:215px;text-shadow:0 0 8px #000,0 0 8px #000}
 @media(max-width:760px){
  #layers{top:auto;bottom:86px;left:12px;right:12px;transform:none;display:flex;overflow-x:auto;padding:4px;border-radius:16px}
@@ -194,7 +195,7 @@ details dl{margin:0 0 18px}details dt:first-child{margin-top:0}
 <script src="three.min.js"></script>
 <script src="figs.js?v=cd34ff1f"></script>
 <script src="chap.js?v=cd25c863"></script>
-<script src="sound.js?v=547a48a8"></script>
+<script src="sound.js?v=5d0909b7"></script>
 <script src="scenes.js?v=d470ad1d"></script>
 <script src="scenes2.js?v=bd6f1658"></script>
 <script src="cards.js?v=51910039"></script>
@@ -587,7 +588,7 @@ $('layers').onclick=e=>{const b=e.target.closest('button');if(b){if(b.id=='bCell
 const sx=()=>{for(const b of $('sex').children)b.setAttribute('aria-pressed',b.dataset.s==(me.sex?1:0))};sx();
 $('sex').onclick=e=>{const b=e.target.closest('button');if(b){me.sex=+b.dataset.s;store.set(me);sx();B.classList.remove('tags');LS=null;setTimeout(frames,1500);if(location.hash.length>1)route()}};
 const who=()=>{$('who').children[0].textContent=me.name||'Student';$('who').children[1].textContent=(D.find(d=>d.id==me.dep)||YEARS.find(y=>y.id==me.dep)||{n:'All subjects'}).n};
-$('who').onclick=()=>{location.hash='body';$('f1').hidden=false;$('f2').hidden=true;$('name').value=me.name||'';B.classList.add('pre');$('intro').hidden=false;$('intro').classList.remove('out');morphing=0;U.uM.value=0;shift();Object.assign(G,HOME);C.yaw=G.yaw=0;$('name').focus()};
+$('who').onclick=()=>{location.hash='body';if(window.Sound)Sound.page('#login','login');$('f1').hidden=false;$('f2').hidden=true;$('name').value=me.name||'';B.classList.add('pre');$('intro').hidden=false;$('intro').classList.remove('out');morphing=0;U.uM.value=0;shift();Object.assign(G,HOME);C.yaw=G.yaw=0;$('name').focus()};
 
 /* ---------- opening ---------- */
 let want=false;
@@ -613,6 +614,7 @@ function refine(q,ix,rg,ps,ok){const Q=[],X=[],G=[],out=[];let nv=0,nt=0;
    for(let t=0;t<T.length;t+=3){const x=n+et[t],y=n+et[t+1],z=n+et[t+2];N.push(T[t],x,z,x,T[t+1],y,z,y,T[t+2],x,y,z)}P=R;g=h;T=N}
   out.push([i,nv,g.length,nt,T.length/3]);Q.push(P);X.push(T);G.push(g);nv+=g.length;nt+=T.length/3}
  const a=new Float32Array(nv*3),b=new Uint16Array(nt*3),c=new Uint8Array(nv);out.forEach(([,vo,,to],k)=>{a.set(Q[k],vo*3);b.set(X[k],to*3);c.set(G[k],vo)});return{q:a,ix:b,reg:c,parts:out}}
+if(window.Sound&&!me.done)Sound.page('#login','login');
 function setBody(j,mj){
  let nq=0;const q=new Int16Array(dec(j.pos));if(q.length!=N*3)throw 1;pos=A.position;fem=A.aF;const nn=new Int8Array(dec(j.nrm)),cn=A.aN,aC=A.aC,aL=A.aL,aS=A.aS;aH=A.aH;aR=new Uint8Array(dec(j.reg));
  regs=j.regions.map(i=>reg[i]);
