@@ -1,4 +1,5 @@
 // Speech tools for the video editor. Everything runs on the visitor's device from the files in this folder.
+import './safari.js';
 import {env,pipeline,WhisperTextStreamer,StyleTextToSpeech2Model,Tensor} from './lib/transformers.web.min.js';
 import {phonemize} from './lib/phonemizer.js';
 import {phrase,spell} from './hindi.js';
