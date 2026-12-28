@@ -21,11 +21,12 @@ async function stt({pcm,lang}){
   while(at<total-.1){ // one window at a time, cut at the quietest spot so words stay whole
     let end=Math.min(total,at+WIN);
     if(end<total){let best=Infinity,bt=end;for(let t=end-6;t<end;t+=.05){let e=0;const i0=Math.floor(t*SR);for(let i=i0;i<i0+1600;i+=4)e+=Math.abs(pcm[i]||0);if(e<best){best=e;bt=t+.05;}}end=bt;}
-    const part=pcm.slice(Math.floor(at*SR),Math.floor(end*SR)),span=end-at;let mx=0;for(const v of part)if(Math.abs(v)>mx)mx=Math.abs(v);
+    const PAD=.4,cut=pcm.subarray(Math.floor(at*SR),Math.floor(end*SR)),part=new Float32Array(cut.length+PAD*SR),span=end-at;part.set(cut,PAD*SR); // without a short silence first the model often misses the first word
+    let mx=0;for(const v of part)if(Math.abs(v)>mx)mx=Math.abs(v);
     if(mx>.004){
       const o={return_timestamps:hi?'word':true,language:hi?'en':lang,task:'transcribe',max_new_tokens:220,streamer:new WhisperTextStreamer(asr.tokenizer,{callback_function:()=>{},on_chunk_start:x=>post({t:'work',p:Math.min(.99,(at+Math.min(x,span))/total)})})};
       const r=await asr(part,o);
-      for(const c of r.chunks||[]){const a=at+(c.timestamp[0]??0),b=at+Math.min(c.timestamp[1]??span,span);if(c.text.trim()&&a<end)segs.push({text:c.text,a,b:Math.max(b,a+(hi?.08:.3))});}
+      for(const c of r.chunks||[]){const a=at+Math.max(0,(c.timestamp[0]??0)-PAD),b=at+Math.min((c.timestamp[1]??span+PAD)-PAD,span);if(c.text.trim()&&a<end)segs.push({text:c.text,a,b:Math.max(b,a+(hi?.08:.3))});}
     }
     at=end;post({t:'work',p:Math.min(.99,at/total)});
   }
