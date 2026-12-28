@@ -561,7 +561,7 @@ function begin(){want=true;$('intro').classList.add('out');setTimeout(()=>$('int
 
 /* ---------- loading ---------- */
 async function get(u,cb){const r=await fetch(u);if(!r.ok)throw 0;const s=r.body.getReader(),c=[];let n=0;for(;;){const{done,value}=await s.read();if(done)break;c.push(value);n+=value.length;cb(n)}return JSON.parse(await new Blob(c).text())}
-const got={a:0,b:0,c:0},TOT=9903040,prog=()=>{const n=got.a+got.b+got.c;$('lb').style.width=Math.min(100,n/TOT*100)+'%';$('lt').textContent=`Loading the body, ${(n/1e6).toFixed(1)} of ${(TOT/1e6).toFixed(1)} MB`};
+const got={a:0,b:0,c:0},TOT=9903064,prog=()=>{const n=got.a+got.b+got.c;$('lb').style.width=Math.min(100,n/TOT*100)+'%';$('lt').textContent=`Loading the body, ${(n/1e6).toFixed(1)} of ${(TOT/1e6).toFixed(1)} MB`};
 const dec=s=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer};
 function setBody(j,mj){
  let nq=0;const q=new Int16Array(dec(j.pos));if(q.length!=N*3)throw 1;pos=A.position;fem=A.aF;const nn=new Int8Array(dec(j.nrm)),cn=A.aN,aC=A.aC,aL=A.aL,aS=A.aS;aH=A.aH;aR=new Uint8Array(dec(j.reg));
@@ -592,7 +592,7 @@ function setBody(j,mj){
  if(R)for(const k in geo.attributes)geo.attributes[k].needsUpdate=true;hv++;ready=true}
 size();shift();ox=gx;oy=gy;requestAnimationFrame(frame);
 addEventListener('resize',()=>{size();shift();B.classList.remove('tags');if(ready&&W>1120&&!$('frames').children.length)frames()});
-Promise.all([get('content.json?v=31407df3',n=>{got.a=n;prog()}),get('body.json?v=df52e5fa',n=>{got.b=n;prog()}),get('mesh.json?v=3f35f09a',n=>{got.c=n;prog()})]).then(([c,b,m])=>{
+Promise.all([get('content.json?v=a6988059',n=>{got.a=n;prog()}),get('body.json?v=df52e5fa',n=>{got.b=n;prog()}),get('mesh.json?v=3f35f09a',n=>{got.c=n;prog()})]).then(([c,b,m])=>{
  for(const r of c)if(r.k=='entry'){E.push(r);ent[r.id]=r}else if(r.k=='dept'){D.push(r);dep[r.id]=r}else reg[r.id]=r;
  const skip=/^(skin|colon|pons|axis|atlas|lens|ribs?|teeth|pelvis|spinalis|brachium|insula|penis|vagina|white matter|eye|ear)$/i;
  for(const e of E)for(const n of[e.n,...e.al])if(n.length>4&&!skip.test(n)||/^(heart|lung|lungs|liver|femur|tibia|ulna)$/i.test(n))names[n.toLowerCase()]??=e.id;
